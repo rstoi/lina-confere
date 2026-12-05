@@ -227,3 +227,18 @@ O participante escolheu buscar 99% de proteção como padrão, aceitando mais al
 - O P é pequeno: com 100 golpes, o intervalo de confiança vai de 96,3% a 100%. O resultado é compatível com 99%, mas não o prova sozinho.
 - Nos lacrados anteriores, medidos com limiares menos sensíveis, ficou em cerca de 98%.
 - O alarme falso esperado está entre 1% e 3%, conforme o autor das mensagens.
+
+### Confirmação com mais lacrados (05/12, ~07h, depois do prazo de entrega; nenhuma mudança no produto)
+Três agentes novos, sem acesso às regras, escreveram os conjuntos Q, R e S (100 golpes + 100 legítimas cada). Medimos uma única vez, com a configuração final publicada (limiar 0,3/0,6).
+
+| Lacrado | Golpes em vermelho | Alarme falso |
+|---|---|---|
+| P | 100/100 | 1% |
+| Q | 100/100 | 3% |
+| R | 100/100 | 3% |
+| S | 99/100 | 3% |
+| **Total (400 golpes, 400 legítimas)** | **399/400 = 99,75% (IC 95%: 98,6–99,96%)** | **2,5% (IC 1,4–4,5%)** |
+
+- **Proteção:** o limite inferior do intervalo de confiança (98,6%) fica perto de 99%, e a estimativa central é 99,75%.
+- **O custo continua:** 2,5% de alarme falso. Se 1% das mensagens forem golpe, cerca de 29% dos alertas vermelhos seriam golpe de verdade. Reduzir o alarme falso segue como prioridade.
+- **Origem das mensagens:** todos os conjuntos foram escritos por modelos de linguagem, não são golpes reais coletados.

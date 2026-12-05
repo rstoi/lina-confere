@@ -1,42 +1,45 @@
 {
-  "geradoEm": "2026-12-05T09:30:40.895Z",
+  "geradoEm": "2026-12-05T09:55:53.911Z",
   "metodo": "Wilson 95%; PPV = recall·p / (recall·p + alarmeFalso·(1−p)), p = 1% e 0,1%",
   "agregadoOutrosAutores": {
     "regras": {
-      "protecao": 0.83,
+      "protecao": 0.815,
       "protecaoIC": [
-        0.7445,
-        0.8911
+        0.774,
+        0.85
       ],
-      "alarmeFalso": 0,
+      "alarmeFalso": 0.02,
       "alarmeFalsoIC": [
-        0,
-        0.037
+        0.0102,
+        0.039
       ],
-      "golpes": 100,
-      "legitimas": 100,
-      "ppv1": 1,
-      "ppv01": 1
+      "golpes": 400,
+      "legitimas": 400,
+      "ppv1": 0.2916,
+      "ppv01": 0.0392
     },
     "padrao": {
-      "protecao": 1,
+      "protecao": 0.9975,
       "protecaoIC": [
-        0.963,
-        1
+        0.986,
+        0.9996
       ],
-      "alarmeFalso": 0.01,
+      "alarmeFalso": 0.025,
       "alarmeFalsoIC": [
-        0.0018,
-        0.0545
+        0.0136,
+        0.0454
       ],
-      "golpes": 100,
-      "legitimas": 100,
-      "ppv1": 0.5025,
-      "ppv01": 0.091
+      "golpes": 400,
+      "legitimas": 400,
+      "ppv1": 0.2873,
+      "ppv01": 0.0384
     }
   },
   "agregadoInclui": [
-    "P (lacrado)"
+    "P (lacrado)",
+    "Q (lacrado)",
+    "R (lacrado)",
+    "S (lacrado)"
   ],
   "conjuntos": [
     {
@@ -421,6 +424,111 @@
         ],
         "ppv1": 0.5025,
         "ppv01": 0.091
+      },
+      "usadoNoTreino": false
+    },
+    {
+      "conjunto": "Q (lacrado)",
+      "origem": "outro autor (modelo de linguagem sem acesso às regras)",
+      "golpes": 100,
+      "legitimas": 100,
+      "regras": {
+        "protecao": 0.79,
+        "protecaoIC": [
+          0.7002,
+          0.8583
+        ],
+        "alarmeFalso": 0.03,
+        "alarmeFalsoIC": [
+          0.0103,
+          0.0845
+        ],
+        "ppv1": 0.2101,
+        "ppv01": 0.0257
+      },
+      "padrao": {
+        "protecao": 1,
+        "protecaoIC": [
+          0.963,
+          1
+        ],
+        "alarmeFalso": 0.03,
+        "alarmeFalsoIC": [
+          0.0103,
+          0.0845
+        ],
+        "ppv1": 0.2519,
+        "ppv01": 0.0323
+      },
+      "usadoNoTreino": false
+    },
+    {
+      "conjunto": "R (lacrado)",
+      "origem": "outro autor (modelo de linguagem sem acesso às regras)",
+      "golpes": 100,
+      "legitimas": 100,
+      "regras": {
+        "protecao": 0.86,
+        "protecaoIC": [
+          0.7786,
+          0.9147
+        ],
+        "alarmeFalso": 0.03,
+        "alarmeFalsoIC": [
+          0.0103,
+          0.0845
+        ],
+        "ppv1": 0.2245,
+        "ppv01": 0.0279
+      },
+      "padrao": {
+        "protecao": 1,
+        "protecaoIC": [
+          0.963,
+          1
+        ],
+        "alarmeFalso": 0.03,
+        "alarmeFalsoIC": [
+          0.0103,
+          0.0845
+        ],
+        "ppv1": 0.2519,
+        "ppv01": 0.0323
+      },
+      "usadoNoTreino": false
+    },
+    {
+      "conjunto": "S (lacrado)",
+      "origem": "outro autor (modelo de linguagem sem acesso às regras)",
+      "golpes": 100,
+      "legitimas": 100,
+      "regras": {
+        "protecao": 0.78,
+        "protecaoIC": [
+          0.6893,
+          0.85
+        ],
+        "alarmeFalso": 0.02,
+        "alarmeFalsoIC": [
+          0.0055,
+          0.07
+        ],
+        "ppv1": 0.2826,
+        "ppv01": 0.0376
+      },
+      "padrao": {
+        "protecao": 0.99,
+        "protecaoIC": [
+          0.9455,
+          0.9982
+        ],
+        "alarmeFalso": 0.03,
+        "alarmeFalsoIC": [
+          0.0103,
+          0.0845
+        ],
+        "ppv1": 0.25,
+        "ppv01": 0.032
       },
       "usadoNoTreino": false
     },

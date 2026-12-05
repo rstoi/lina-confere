@@ -37,7 +37,7 @@ function medir(nome, msgs, origem) {
 const TREINO = new Set(modelo.treino?.independentes || []);
 const conj = [];
 const ind = (f) => JSON.parse(readFileSync(new URL('../web/data/' + f, import.meta.url), 'utf8'));
-for (const [nome, f] of [['1º conjunto', 'independente.json'], ['C', 'independente-C.json'], ['D', 'independente-D.json'], ['E', 'independente-E.json'], ['F', 'independente-F.json'], ['G', 'independente-G.json'], ['H', 'independente-H.json'], ['I (desenvolvimento)', 'independente-I.json'], ['J (desenvolvimento)', 'independente-J.json'], ['K (validação do limiar)', 'independente-K.json'], ['P (lacrado)', 'independente-P.json']])
+for (const [nome, f] of [['1º conjunto', 'independente.json'], ['C', 'independente-C.json'], ['D', 'independente-D.json'], ['E', 'independente-E.json'], ['F', 'independente-F.json'], ['G', 'independente-G.json'], ['H', 'independente-H.json'], ['I (desenvolvimento)', 'independente-I.json'], ['J (desenvolvimento)', 'independente-J.json'], ['K (validação do limiar)', 'independente-K.json'], ['P (lacrado)', 'independente-P.json'], ['Q (lacrado)', 'independente-Q.json'], ['R (lacrado)', 'independente-R.json'], ['S (lacrado)', 'independente-S.json']])
   if (existsSync(new URL('../web/data/' + f, import.meta.url))) conj.push({ ...medir(nome, ind(f), 'outro autor (modelo de linguagem sem acesso às regras)'), usadoNoTreino: TREINO.has(f) });
 conj.push(medir('gerador 16010', generate({ seed: 16010, n: 6000, split: 'heldout', pack: 15 }), 'gerador próprio (lote reservado)'));
 const M = ind('messages.json').map((m) => ({ ...m, stage: 'ataque' }));
