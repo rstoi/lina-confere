@@ -3,6 +3,7 @@ import { loadRegistry, verifyItem } from './verifier.js';
 import { analyzeMessage } from './heuristics.js';
 import { decodeTransaction, explainForSenior } from './decoder.js';
 import { combine as combineCore } from './core.js';
+import { initSaturacao } from './saturacao-ui.js';
 const combine = (text) => combineCore(text, state.loaded);
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -291,7 +292,7 @@ async function boot() {
   initTx();
   await initStatic();
   initLab();
-  initMedidas();
+  initMedidas(); initSaturacao(document.getElementById('medidasContent')).catch((e) => console.warn(e));
   const h = location.hash.slice(1); if (h && document.getElementById('tab-' + h)) showTab(h);
   const q = new URLSearchParams(location.search).get('q'); if (q) { $('#confereInput').value = q; renderConfere(q); }
 }

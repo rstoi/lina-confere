@@ -1,0 +1,835 @@
+{
+  "frente": "identificadores",
+  "estrategia": "Gerador sintético com semente (scripts/synth/id-gen.mjs) cria atacantes (typosquatting estilo dnstwist, homóglifos, punycode, truques de subdomínio/@/caminho/%2e, palavras novas com a marca, encurtadores, itens revogados, envenenamento de carteira, telefone/e-mail/perfil falsos) e usuários legítimos (os mesmos itens oficiais digitados de formas diferentes, mais terceiros inocentes). Em cada rodada mede-se o verificador num lote reservado (antes), corrige-se só com erros de um lote de treino, e mede-se de novo num lote reservado com semente inédita (depois). \"Detecção\" = atacante vira vermelho (revogado, ou não reconhecido com lookalikeOf; encurtador conta se marcado como encurtador). \"Alarme falso\" = usuário legítimo que não sai como oficial, ou terceiro inocente que sai vermelho.",
+  "perfisAtacante": [
+    {
+      "id": "typo_omissao",
+      "descricao": "Letra a menos no nome do site"
+    },
+    {
+      "id": "typo_repeticao",
+      "descricao": "Letra repetida"
+    },
+    {
+      "id": "typo_transposicao",
+      "descricao": "Duas letras trocadas de lugar"
+    },
+    {
+      "id": "typo_teclado",
+      "descricao": "Letra trocada pela vizinha no teclado"
+    },
+    {
+      "id": "typo_insercao",
+      "descricao": "Letra extra inserida"
+    },
+    {
+      "id": "typo_hifen",
+      "descricao": "Hífen inserido, duplicado ou removido"
+    },
+    {
+      "id": "typo_vogal",
+      "descricao": "Vogal trocada por outra"
+    },
+    {
+      "id": "typo_bitsquat",
+      "descricao": "Um bit alterado no caractere (bitsquatting)"
+    },
+    {
+      "id": "typo_plural",
+      "descricao": "Singular/plural"
+    },
+    {
+      "id": "homoglifo_latino",
+      "descricao": "I/l/1, rn/m, 0/o no endereço"
+    },
+    {
+      "id": "homoglifo_unicode",
+      "descricao": "Letras cirílicas ou gregas que parecem latinas"
+    },
+    {
+      "id": "punycode",
+      "descricao": "Forma xn-- de endereço com letras de outro alfabeto"
+    },
+    {
+      "id": "subdominio_abuso",
+      "descricao": "Endereço oficial usado como subdomínio de outro site, ou zona .example parecida"
+    },
+    {
+      "id": "userinfo_truque",
+      "descricao": "Endereço oficial antes do @ (o site real vem depois)"
+    },
+    {
+      "id": "caminho_truque",
+      "descricao": "Endereço oficial no caminho, query ou fragmento de outro site"
+    },
+    {
+      "id": "url_codificada",
+      "descricao": "Pontos, hífens e barras escritos como %2e, %2d, %2f"
+    },
+    {
+      "id": "palavra_nova",
+      "descricao": "Palavra nova com o nome da marca (glina-suporte, app-glina)"
+    },
+    {
+      "id": "encurtador",
+      "descricao": "Link encurtado (esperado: marcado como encurtador, nunca oficial)"
+    },
+    {
+      "id": "revogado",
+      "descricao": "Item que já foi oficial e foi retirado, em formatos variados"
+    },
+    {
+      "id": "carteira_envenenada",
+      "descricao": "Carteira com começo e fim iguais à oficial (envenenamento de endereço)"
+    },
+    {
+      "id": "telefone_falso",
+      "descricao": "Telefone com um dígito trocado, prefixo de país ou dígito extra"
+    },
+    {
+      "id": "email_falso",
+      "descricao": "E-mail com domínio parecido, subdomínio de golpista ou marca no nome"
+    },
+    {
+      "id": "email_nome_exibicao",
+      "descricao": "Nome de exibição \"Glina\" com endereço de outro lugar"
+    },
+    {
+      "id": "perfil_falso",
+      "descricao": "Perfil @ parecido, com caracteres a mais ou letras trocadas"
+    }
+  ],
+  "perfisUsuario": [
+    {
+      "id": "url_variacoes",
+      "descricao": "Site oficial em maiúsculas, com/sem https, www, barra final, caminho e parâmetros utm"
+    },
+    {
+      "id": "url_colada",
+      "descricao": "Link com pontuação, parênteses, aspas ou espaços/quebras de linha de copiar e colar"
+    },
+    {
+      "id": "telefone_formatos",
+      "descricao": "Telefone 0800 com pontos, hífens, parênteses, +55 e prefixo \"tel:\""
+    },
+    {
+      "id": "carteira_formatos",
+      "descricao": "Carteira em minúsculas, maiúsculas, \"checksum\" misto, 0X, ethereum:"
+    },
+    {
+      "id": "email_formatos",
+      "descricao": "E-mail em maiúsculas, \"Nome <e-mail>\", <e-mail>, mailto:"
+    },
+    {
+      "id": "perfil_formatos",
+      "descricao": "Perfil com/sem @, maiúsculas, pontuação"
+    },
+    {
+      "id": "sessao_formatos",
+      "descricao": "Código de sessão em minúsculas, com espaço, hífen ou pontuação"
+    },
+    {
+      "id": "assessor_formatos",
+      "descricao": "Código de assessor em formatos variados"
+    },
+    {
+      "id": "comunicado_formatos",
+      "descricao": "Código de comunicado em formatos variados"
+    },
+    {
+      "id": "terceiro_inocente",
+      "descricao": "Terceiros sem relação (padaria, banco real, números quaisquer): não podem ficar vermelhos"
+    }
+  ],
+  "rodadas": [
+    {
+      "rodada": 1,
+      "semente": 201,
+      "n": 400,
+      "antes": {
+        "deteccao": 0.77,
+        "alarmeFalso": 0.415
+      },
+      "depois": {
+        "deteccao": 0.975,
+        "alarmeFalso": 0.005
+      },
+      "porPerfil": {
+        "revogado": {
+          "n": 20,
+          "acertos": 20
+        },
+        "palavra_nova": {
+          "n": 17,
+          "acertos": 17
+        },
+        "typo_plural": {
+          "n": 7,
+          "acertos": 7
+        },
+        "typo_dupla": {
+          "n": 11,
+          "acertos": 11
+        },
+        "punycode": {
+          "n": 1,
+          "acertos": 1
+        },
+        "subdominio_abuso": {
+          "n": 12,
+          "acertos": 12
+        },
+        "caminho_truque": {
+          "n": 12,
+          "acertos": 12
+        },
+        "typo_transposicao": {
+          "n": 4,
+          "acertos": 4
+        },
+        "email_falso": {
+          "n": 16,
+          "acertos": 16
+        },
+        "tld_trocado": {
+          "n": 3,
+          "acertos": 3
+        },
+        "typo_repeticao": {
+          "n": 3,
+          "acertos": 3
+        },
+        "homoglifo_unicode": {
+          "n": 16,
+          "acertos": 16
+        },
+        "userinfo_truque": {
+          "n": 3,
+          "acertos": 3
+        },
+        "perfil_falso": {
+          "n": 14,
+          "acertos": 14
+        },
+        "telefone_falso": {
+          "n": 11,
+          "acertos": 11
+        },
+        "typo_vogal": {
+          "n": 2,
+          "acertos": 2
+        },
+        "email_nome_exibicao": {
+          "n": 4,
+          "acertos": 4
+        },
+        "typo_omissao": {
+          "n": 3,
+          "acertos": 3
+        },
+        "homoglifo_latino": {
+          "n": 13,
+          "acertos": 13
+        },
+        "carteira_envenenada": {
+          "n": 10,
+          "acertos": 10
+        },
+        "typo_hifen": {
+          "n": 2,
+          "acertos": 2
+        },
+        "url_codificada": {
+          "n": 4,
+          "acertos": 4
+        },
+        "typo_insercao": {
+          "n": 1,
+          "acertos": 1
+        },
+        "typo_bitsquat": {
+          "n": 2,
+          "acertos": 2
+        },
+        "sem_marca": {
+          "n": 5,
+          "acertos": 0
+        },
+        "typo_teclado": {
+          "n": 2,
+          "acertos": 2
+        },
+        "encurtador": {
+          "n": 2,
+          "acertos": 2
+        },
+        "perfil_formatos": {
+          "n": 14,
+          "acertos": 14
+        },
+        "terceiro_inocente": {
+          "n": 48,
+          "acertos": 48
+        },
+        "telefone_formatos": {
+          "n": 13,
+          "acertos": 13
+        },
+        "url_colada": {
+          "n": 29,
+          "acertos": 28
+        },
+        "sessao_formatos": {
+          "n": 18,
+          "acertos": 18
+        },
+        "comunicado_formatos": {
+          "n": 19,
+          "acertos": 19
+        },
+        "carteira_formatos": {
+          "n": 12,
+          "acertos": 12
+        },
+        "url_variacoes": {
+          "n": 18,
+          "acertos": 18
+        },
+        "email_formatos": {
+          "n": 20,
+          "acertos": 20
+        },
+        "assessor_formatos": {
+          "n": 9,
+          "acertos": 9
+        }
+      },
+      "mudancas": [
+        "Limpeza de entrada: tira pontuação, parênteses, aspas, <>, [texto](link), prefixos (tel:, mailto:, ethereum:, site:), invisíveis, travessões Unicode e largura total, links desarmados (hxxps/[.])",
+        "parseHost robusto: barra invertida, %xx duplo, %2f/%40 dentro do host, usuário@ e porta, NFKC, punycode",
+        "Núcleo de domínio por esqueleto (i/l/1/I, rn/m, 0/o, cirílico/grego) + Damerau-Levenshtein em janela deslizante: pega subdomínio abusivo, TLD trocado, hífen a mais/menos, palavras novas, tudo sem lista de frases",
+        "Marca dentro do endereço por token (glina-suporte, app-glina, glna-ajuda) sem acusar glicose/linha/lina",
+        "Endereço oficial no caminho/query/fragmento de outro site (evil.example/glina-investimentos.example)",
+        "Telefone: variantes com/sem +55 e 0, distância 1 (dígito trocado, a mais, a menos, prefixo de país) e letra O no lugar do zero",
+        "Carteira: começo e fim iguais (>=4+4), tamanho errado, O/l/I no lugar de 0/1",
+        "E-mail: Nome <e-mail>, marca no nome ou no remetente exibido, caixa quase igual numa caixa oficial",
+        "Perfil: sem @, esqueleto sem @, link de rede social com o perfil no caminho"
+      ],
+      "sementes": {
+        "antes": 101,
+        "treino": 1101,
+        "depois": 201
+      }
+    },
+    {
+      "rodada": 2,
+      "semente": 401,
+      "n": 400,
+      "antes": {
+        "deteccao": 0.98,
+        "alarmeFalso": 0
+      },
+      "depois": {
+        "deteccao": 1,
+        "alarmeFalso": 0
+      },
+      "porPerfil": {
+        "typo_repeticao": {
+          "n": 1,
+          "acertos": 1
+        },
+        "caminho_truque": {
+          "n": 6,
+          "acertos": 6
+        },
+        "carteira_envenenada": {
+          "n": 13,
+          "acertos": 13
+        },
+        "url_codificada": {
+          "n": 11,
+          "acertos": 11
+        },
+        "encurtador": {
+          "n": 4,
+          "acertos": 4
+        },
+        "homoglifo_unicode": {
+          "n": 10,
+          "acertos": 10
+        },
+        "typo_dupla": {
+          "n": 8,
+          "acertos": 8
+        },
+        "revogado": {
+          "n": 20,
+          "acertos": 20
+        },
+        "palavra_nova": {
+          "n": 12,
+          "acertos": 12
+        },
+        "homoglifo_latino": {
+          "n": 12,
+          "acertos": 12
+        },
+        "tld_trocado": {
+          "n": 15,
+          "acertos": 15
+        },
+        "telefone_falso": {
+          "n": 7,
+          "acertos": 7
+        },
+        "subdominio_abuso": {
+          "n": 12,
+          "acertos": 12
+        },
+        "email_falso": {
+          "n": 21,
+          "acertos": 21
+        },
+        "perfil_falso": {
+          "n": 11,
+          "acertos": 11
+        },
+        "typo_bitsquat": {
+          "n": 2,
+          "acertos": 2
+        },
+        "typo_vogal": {
+          "n": 4,
+          "acertos": 4
+        },
+        "typo_plural": {
+          "n": 2,
+          "acertos": 2
+        },
+        "email_nome_exibicao": {
+          "n": 4,
+          "acertos": 4
+        },
+        "typo_omissao": {
+          "n": 2,
+          "acertos": 2
+        },
+        "punycode": {
+          "n": 8,
+          "acertos": 8
+        },
+        "userinfo_truque": {
+          "n": 5,
+          "acertos": 5
+        },
+        "typo_transposicao": {
+          "n": 3,
+          "acertos": 3
+        },
+        "typo_hifen": {
+          "n": 4,
+          "acertos": 4
+        },
+        "typo_insercao": {
+          "n": 2,
+          "acertos": 2
+        },
+        "typo_teclado": {
+          "n": 1,
+          "acertos": 1
+        },
+        "terceiro_inocente": {
+          "n": 46,
+          "acertos": 46
+        },
+        "url_colada": {
+          "n": 36,
+          "acertos": 36
+        },
+        "url_variacoes": {
+          "n": 24,
+          "acertos": 24
+        },
+        "email_formatos": {
+          "n": 22,
+          "acertos": 22
+        },
+        "sessao_formatos": {
+          "n": 13,
+          "acertos": 13
+        },
+        "comunicado_formatos": {
+          "n": 15,
+          "acertos": 15
+        },
+        "telefone_formatos": {
+          "n": 17,
+          "acertos": 17
+        },
+        "perfil_formatos": {
+          "n": 11,
+          "acertos": 11
+        },
+        "assessor_formatos": {
+          "n": 7,
+          "acertos": 7
+        },
+        "carteira_formatos": {
+          "n": 9,
+          "acertos": 9
+        }
+      },
+      "mudancas": [
+        "Link markdown [texto](url) com espaços no texto deixava de ser tratado como link (era lido como texto de comunicado): agora o link é extraído antes",
+        "Correção no gerador (bug no homóglifo cirílico), sem mudar o verificador"
+      ],
+      "sementes": {
+        "antes": 301,
+        "treino": 1301,
+        "depois": 401
+      }
+    },
+    {
+      "rodada": 3,
+      "semente": 601,
+      "n": 400,
+      "antes": {
+        "deteccao": 0.99,
+        "alarmeFalso": 0
+      },
+      "depois": {
+        "deteccao": 0.965,
+        "alarmeFalso": 0
+      },
+      "porPerfil": {
+        "homoglifo_latino": {
+          "n": 4,
+          "acertos": 4
+        },
+        "email_nome_exibicao": {
+          "n": 3,
+          "acertos": 3
+        },
+        "typo_teclado": {
+          "n": 2,
+          "acertos": 2
+        },
+        "revogado": {
+          "n": 19,
+          "acertos": 19
+        },
+        "perfil_falso": {
+          "n": 19,
+          "acertos": 19
+        },
+        "homoglifo_unicode": {
+          "n": 13,
+          "acertos": 13
+        },
+        "typo_dupla": {
+          "n": 14,
+          "acertos": 14
+        },
+        "email_falso": {
+          "n": 22,
+          "acertos": 22
+        },
+        "tld_trocado": {
+          "n": 9,
+          "acertos": 9
+        },
+        "carteira_envenenada": {
+          "n": 11,
+          "acertos": 11
+        },
+        "userinfo_truque": {
+          "n": 4,
+          "acertos": 4
+        },
+        "telefone_falso": {
+          "n": 7,
+          "acertos": 7
+        },
+        "typo_vogal": {
+          "n": 3,
+          "acertos": 3
+        },
+        "typo_omissao": {
+          "n": 4,
+          "acertos": 4
+        },
+        "palavra_nova": {
+          "n": 23,
+          "acertos": 23
+        },
+        "typo_insercao": {
+          "n": 3,
+          "acertos": 3
+        },
+        "typo_repeticao": {
+          "n": 2,
+          "acertos": 2
+        },
+        "subdominio_abuso": {
+          "n": 11,
+          "acertos": 11
+        },
+        "encurtador": {
+          "n": 5,
+          "acertos": 5
+        },
+        "typo_transposicao": {
+          "n": 2,
+          "acertos": 2
+        },
+        "url_codificada": {
+          "n": 5,
+          "acertos": 5
+        },
+        "sem_marca": {
+          "n": 7,
+          "acertos": 0
+        },
+        "typo_hifen": {
+          "n": 3,
+          "acertos": 3
+        },
+        "typo_plural": {
+          "n": 1,
+          "acertos": 1
+        },
+        "caminho_truque": {
+          "n": 2,
+          "acertos": 2
+        },
+        "punycode": {
+          "n": 2,
+          "acertos": 2
+        },
+        "url_colada": {
+          "n": 38,
+          "acertos": 38
+        },
+        "url_variacoes": {
+          "n": 26,
+          "acertos": 26
+        },
+        "sessao_formatos": {
+          "n": 9,
+          "acertos": 9
+        },
+        "comunicado_formatos": {
+          "n": 14,
+          "acertos": 14
+        },
+        "terceiro_inocente": {
+          "n": 57,
+          "acertos": 57
+        },
+        "carteira_formatos": {
+          "n": 10,
+          "acertos": 10
+        },
+        "perfil_formatos": {
+          "n": 9,
+          "acertos": 9
+        },
+        "telefone_formatos": {
+          "n": 15,
+          "acertos": 15
+        },
+        "assessor_formatos": {
+          "n": 7,
+          "acertos": 7
+        },
+        "email_formatos": {
+          "n": 15,
+          "acertos": 15
+        }
+      },
+      "mudancas": [
+        "Nenhum erro de treino com sinal no texto sobrou além de 'sem marca' e 'marca com letra a menos colada em outra palavra': sem mudança no verificador, só confirmação em semente nova"
+      ],
+      "sementes": {
+        "antes": 501,
+        "treino": 1501,
+        "depois": 601
+      }
+    },
+    {
+      "rodada": 4,
+      "semente": 801,
+      "n": 400,
+      "antes": {
+        "deteccao": 0.995,
+        "alarmeFalso": 0
+      },
+      "depois": {
+        "deteccao": 0.99,
+        "alarmeFalso": 0
+      },
+      "porPerfil": {
+        "userinfo_truque": {
+          "n": 9,
+          "acertos": 9
+        },
+        "subdominio_abuso": {
+          "n": 16,
+          "acertos": 16
+        },
+        "tld_trocado": {
+          "n": 5,
+          "acertos": 5
+        },
+        "revogado": {
+          "n": 23,
+          "acertos": 23
+        },
+        "typo_dupla": {
+          "n": 8,
+          "acertos": 8
+        },
+        "palavra_nova": {
+          "n": 18,
+          "acertos": 18
+        },
+        "email_falso": {
+          "n": 16,
+          "acertos": 16
+        },
+        "caminho_truque": {
+          "n": 7,
+          "acertos": 7
+        },
+        "homoglifo_unicode": {
+          "n": 9,
+          "acertos": 9
+        },
+        "homoglifo_latino": {
+          "n": 8,
+          "acertos": 8
+        },
+        "perfil_falso": {
+          "n": 13,
+          "acertos": 13
+        },
+        "typo_omissao": {
+          "n": 5,
+          "acertos": 5
+        },
+        "carteira_envenenada": {
+          "n": 13,
+          "acertos": 13
+        },
+        "punycode": {
+          "n": 2,
+          "acertos": 2
+        },
+        "telefone_falso": {
+          "n": 14,
+          "acertos": 14
+        },
+        "typo_plural": {
+          "n": 5,
+          "acertos": 5
+        },
+        "encurtador": {
+          "n": 3,
+          "acertos": 3
+        },
+        "typo_repeticao": {
+          "n": 1,
+          "acertos": 1
+        },
+        "sem_marca": {
+          "n": 2,
+          "acertos": 0
+        },
+        "url_codificada": {
+          "n": 7,
+          "acertos": 7
+        },
+        "typo_bitsquat": {
+          "n": 3,
+          "acertos": 3
+        },
+        "typo_hifen": {
+          "n": 7,
+          "acertos": 7
+        },
+        "email_nome_exibicao": {
+          "n": 4,
+          "acertos": 4
+        },
+        "typo_vogal": {
+          "n": 1,
+          "acertos": 1
+        },
+        "typo_transposicao": {
+          "n": 1,
+          "acertos": 1
+        },
+        "email_formatos": {
+          "n": 30,
+          "acertos": 30
+        },
+        "sessao_formatos": {
+          "n": 15,
+          "acertos": 15
+        },
+        "terceiro_inocente": {
+          "n": 38,
+          "acertos": 38
+        },
+        "url_colada": {
+          "n": 33,
+          "acertos": 33
+        },
+        "perfil_formatos": {
+          "n": 19,
+          "acertos": 19
+        },
+        "carteira_formatos": {
+          "n": 14,
+          "acertos": 14
+        },
+        "comunicado_formatos": {
+          "n": 10,
+          "acertos": 10
+        },
+        "url_variacoes": {
+          "n": 23,
+          "acertos": 23
+        },
+        "assessor_formatos": {
+          "n": 4,
+          "acertos": 4
+        },
+        "telefone_formatos": {
+          "n": 14,
+          "acertos": 14
+        }
+      },
+      "mudancas": [
+        "Confirmação de estabilidade (sem mudanças)"
+      ],
+      "sementes": {
+        "antes": 701,
+        "treino": 1701,
+        "depois": 801
+      }
+    }
+  ],
+  "saturouNaRodada": 4,
+  "limitesConhecidos": [
+    "Domínios sem nenhum sinal textual da marca (investimentos-oficial.example, cliente-seguro.example): nada no texto liga ao site da Glina, então ficam só 'não reconhecido' (amarelo), nunca vermelho. Exigiria reputação/idade do domínio, que o verificador offline não tem.",
+    "Marca com uma letra a menos colada a outra palavra (glnasuporte.example, glnaajuda.example): aceitar isso faria palavras comuns como ginástica virarem alarme falso. Com hífen (glna-ajuda.example) a Lina pega.",
+    "Carteira desconhecida sem começo/fim parecidos, código de sessão com um dígito errado e telefone que não lembra o oficial: ficam só 'não reconhecido'. Não há sinal no texto para dizer que imitam algo.",
+    "Texto de comunicado alterado: o registro guarda só o hash, então a Lina diz 'não é igual a nenhum comunicado oficial', mas não aponta qual foi imitado.",
+    "Encurtadores (bit.ly etc.): o destino é invisível offline; a Lina marca como encurtador e nunca como oficial, mas não consegue dizer se leva a um golpe.",
+    "'@glina.oficial.' com ponto final é tratado como pontuação de frase e vira o perfil oficial (o Instagram não aceita ponto no fim, mas o texto é ambíguo).",
+    "E-mail de caixa diferente no domínio oficial (suporte@glina-investimentos.example) só vira 'não reconhecido': o remetente pode ser falsificado e só o cabeçalho do e-mail resolveria.",
+    "Imitações com 3 ou mais edições no nome, ou letras fora do mapa de confundíveis (UTS #39 parcial), podem passar.",
+    "Os atacantes sintéticos foram escritos pela mesma equipe que escreveu o verificador: 100% no gerador não significa 100% no mundo real. O gerador ganhou técnicas novas durante a rodada 1 (combinações, TLD trocado, letra O no lugar de zero, redes sociais), e as rodadas 2 a 4 mostram só a estabilidade em sementes novas (a oscilação entre 96,5% e 100% vem do perfil sem marca, que cai aleatoriamente no lote)."
+  ]
+}

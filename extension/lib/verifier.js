@@ -45,6 +45,18 @@ export function levenshtein(a, b) {
   }
   return prev[n];
 }
+/** Damerau-Levenshtein (distância de edição com troca de letras vizinhas contando como 1). */
+export function damerau(a, b) {
+  if (a === b) return 0;
+  const m = a.length, n = b.length; if (!m) return n; if (!n) return m;
+  const d = Array.from({ length: m + 1 }, (_, i) => { const r = new Array(n + 1).fill(0); r[0] = i; return r; });
+  for (let j = 0; j <= n; j++) d[0][j] = j;
+  for (let i = 1; i <= m; i++) for (let j = 1; j <= n; j++) {
+    d[i][j] = Math.min(d[i-1][j] + 1, d[i][j-1] + 1, d[i-1][j-1] + (a[i-1] === b[j-1] ? 0 : 1));
+    if (i > 1 && j > 1 && a[i-1] === b[j-2] && a[i-2] === b[j-1]) d[i][j] = Math.min(d[i][j], d[i-2][j-2] + 1);
+  }
+  return d[m][n];
+}
 
 // punycode (RFC 3492) decode, para detectar xn-- com letras de outros alfabetos
 function punyDecodeLabel(input) {
@@ -75,18 +87,24 @@ export function decodePunycodeHost(host) {
   return host.split('.').map((l) => { if (!l.startsWith('xn--')) return l; try { return punyDecodeLabel(l.slice(4)); } catch { return l; } }).join('.');
 }
 
-const CONFUSABLES = { 'а':'a','е':'e','о':'o','р':'p','с':'c','х':'x','у':'y','і':'i','ј':'j','ѕ':'s','ԁ':'d','ӏ':'l','һ':'h','ɡ':'g','ı':'i','ο':'o','α':'a','ν':'v','ρ':'p','ⅼ':'l','ǀ':'l','ɩ':'i','ᴅ':'d','ց':'g' };
+const CONFUSABLES = { 'а':'a','е':'e','о':'o','р':'p','с':'c','х':'x','у':'y','і':'i','ј':'j','ѕ':'s','ԁ':'d','ӏ':'l','һ':'h','ɡ':'g','ı':'i','ο':'o','α':'a','ν':'v','ρ':'p','ⅼ':'l','ǀ':'l','ɩ':'i','ᴅ':'d','ց':'g',
+  // mais letras gregas/cirílicas/armênias que imitam latinas (estilo UTS #39 "confusables")
+  'ε':'e','ι':'i','κ':'k','τ':'t','υ':'u','χ':'x','β':'b','η':'n','μ':'m','ω':'w','γ':'y','ѡ':'w','ԛ':'q','ԝ':'w','к':'k','м':'m','н':'h','т':'t','в':'b','ӓ':'a','ё':'e','ї':'i','ӧ':'o','ү':'y','ʋ':'v','ℓ':'l','ⅰ':'i','ⅴ':'v','ⅹ':'x','ⅿ':'m','ⅾ':'d','օ':'o','ս':'u','ո':'n','ա':'w','ɑ':'a','ꜱ':'s','ɴ':'n','ʟ':'l','ᴍ':'m','ᴏ':'o','ᴘ':'p','ᴛ':'t','ᴜ':'u','ᴠ':'v','ᴡ':'w','ᴢ':'z' };
+const INVISIBLE = /[­͏؜ᅟᅠ឴឵᠋-᠎​-‏‪-‮⁠-⁯ㅤ︀-️﻿ﾠ]/g;
 /** "Esqueleto": reduz um texto a uma forma comparável, juntando letras que se parecem (I/l, 0/o, rn/m...). */
 export function skeleton(s) {
-  let t = String(s).normalize('NFKD').replace(/[̀-ͯ]/g, '');
+  let t = String(s).replace(INVISIBLE, '').normalize('NFKD').replace(/[̀-ͯ]/g, '');
   t = Array.from(t).map((c) => CONFUSABLES[c] || c).join('');
   t = t.replace(/[I|]/g, 'l'); // maiúsculo I e barra viram "l" antes de minusculizar
   t = t.toLowerCase().replace(/0/g, 'o').replace(/1/g, 'l').replace(/3/g, 'e').replace(/5/g, 's').replace(/rn/g, 'm').replace(/vv/g, 'w');
   return t;
 }
-const squash = (s) => skeleton(s).replace(/[-_.\s]/g, '');
+// Esqueleto "forte" para comparar endereços: além do skeleton(), junta i/l/j (letras de haste), cl/d, e remove separadores.
+const squash = (s) => skeleton(s).replace(/[ij]/g, 'l').replace(/cl/g, 'd').replace(/[-_.\s]/g, '');
 
 const SHORTENERS = ['bit.ly','tinyurl.com','t.co','cutt.ly','is.gd','goo.gl','rb.gy','shorturl.at','ow.ly','tiny.cc','wa.me','l.wl.co','encurta.example','short.example'];
+
+const SOCIAL = ['instagram.com', 't.me', 'telegram.me', 'x.com', 'twitter.com', 'facebook.com', 'tiktok.com', 'instagram.example', 't.example', 'x.example'];
 
 // ---------- registro ----------
 export async function loadRegistry(registryObj, publicKeyHex, now = new Date()) {
@@ -110,87 +128,173 @@ const idxCache = new WeakMap();
 function indexOf(registry) {
   let ix = idxCache.get(registry); if (ix) return ix;
   const by = (list, t) => list.filter((e) => e.type === t);
-  ix = { by, all: registry.entries, rev: registry.revoked || [], brands: (registry.brands || ['glina']).map(skeleton) };
+  const rev = registry.revoked || [];
+  // "núcleo" registrável de cada domínio (zonas .example: o penúltimo rótulo, ex. glina-investimentos). Oficiais primeiro.
+  const cores = [];
+  for (const [d, revoked] of [...by(registry.entries, 'domain').map((d) => [d, false]), ...by(rev, 'domain').map((d) => [d, true])]) {
+    const labels = d.value.toLowerCase().split('.'); const core = labels.length >= 2 ? labels[labels.length - 2] : labels[0];
+    if (!cores.some((c) => c.core === core)) cores.push({ core, sq: squash(core), dom: d, revoked });
+  }
+  ix = { by, all: registry.entries, rev, brands: (registry.brands || ['glina']).map(squash), cores };
   idxCache.set(registry, ix); return ix;
 }
 
-// ---------- classificação da entrada ----------
+// ---------- limpeza e classificação da entrada ----------
+const trimEdge = (s) => s.replace(/^[\s​-‍⁠﻿]+|[\s​-‍⁠﻿]+$/g, '');
+const WRAP = { '(': ')', '[': ']', '{': '}', '<': '>', '“': '”', '"': '"', "'": "'", '‘': '’', '«': '»', '„': '“' };
+/** Tira pontuação colada ao copiar (ponto final, vírgula), parênteses, colchetes, aspas e <...> em volta do item. */
+function cleanWrap(s) {
+  for (let i = 0; i < 8; i++) {
+    const p = s; s = trimEdge(s);
+    s = s.replace(/[.,;:!?"”’»›*'…]+$/, (m) => (/^\.{3}$|…/.test(m) && /^0x/i.test(s) ? m : ''));
+    const f = s[0], c = WRAP[f];
+    if (c && s.length > 2 && s.endsWith(c) && !s.slice(1, -1).includes(c) && !(c !== f && s.slice(1, -1).includes(f))) s = s.slice(1, -1);
+    else if (c && !s.includes(c, 1)) s = s.slice(1);
+    else if (/[)\]}>]$/.test(s)) { const o = { ')': '(', ']': '[', '}': '{', '>': '<' }[s.slice(-1)]; if (!s.includes(o)) s = s.slice(0, -1); }
+    if (s === p) break;
+  }
+  return trimEdge(s);
+}
+const PREFIX = /^(?:(?:acesse|visite|veja|confira|entre em|mailto|tel|telefone|fone|cel|celular|whatsapp|zap|e-?mail|site|link|url|perfil|instagram|telegram|carteira|wallet|endere[cç]o|comunicado|c[oó]digo(?: de [a-z]+)?|sess[aã]o|assessor[ae]?|contato)(?:\.?:\s*|\.?\s+)|(?:ethereum|mailto|tel):\s*)/i;
 const RE = {
   wallet: /^0x[0-9a-f]{40}$/i, walletPartial: /^0x[0-9a-f…\.\s]{3,}$/i,
-  session: /^GLN[\s\-_]?(\d{4})$/i, assessor: /^ASS[\s\-_]?(\d{4})$/i, notice: /^COM[\s\-_]?(\d{4})[\s\-_]?(\d{3})$/i,
-  email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/, handle: /^@[\p{L}\p{N}._]{2,40}$/u, phoneChars: /^[+()\d\s.\-]{8,22}$/,
+  session: /^GLN[\s\-_:.]*(\d{4})$/i, assessor: /^ASS[\s\-_:.]*(\d{4})$/i, notice: /^COM[\s\-_:./]*(\d{4})[\s\-_:./]*(\d{3})$/i,
+  email: /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/, handle: /^@[\p{L}\p{N}._]{2,40}$/u, phoneChars: /^[+()\d\s.\-]{8,22}$/,
+  display: /^(.*?)<\s*([^<>\s@]+@[^<>\s@]+\.[^<>\s@]+?)\s*>[\s.,;)]*$/s,
 };
+const DASHES_RE = /[\u2010-\u2015\u2212\ufe58\ufe63\uff0d]/g;
+const MD_LINK = /^\[[^\]]*\]\(\s*<?([^()\s<>]+)>?\s*\)$/;
 export function classify(raw) {
-  const s = String(raw ?? '').trim();
-  if (!s) return { kind: 'desconhecido', value: '' };
-  if (RE.wallet.test(s)) return { kind: 'wallet', value: s.toLowerCase() };
-  if (/^0x/i.test(s) && RE.walletPartial.test(s) && !/\s{2,}/.test(s) && s.length < 60) return { kind: 'wallet', value: s, partial: true };
+  const s0 = trimEdge(String(raw ?? '').replace(INVISIBLE, ''));
+  if (!s0) return { kind: 'desconhecido', value: '' };
   let m;
-  if ((m = RE.session.exec(s))) return { kind: 'session', value: 'GLN-' + m[1] };
-  if ((m = RE.assessor.exec(s))) return { kind: 'assessor', value: 'ASS-' + m[1] };
-  if ((m = RE.notice.exec(s))) return { kind: 'notice', value: `COM-${m[1]}-${m[2]}` };
+  // "Nome de exibição <endereço>": vale o endereço entre < >
+  if (s0.length < 200 && (m = RE.display.exec(s0)) && !/\n/.test(m[1].trim()) && m[1].trim().length < 100) {
+    return { kind: 'email', value: m[2].toLowerCase(), display: m[1].replace(/["“”']/g, '').trim() };
+  }
+  if (s0.length >= 60 && /\s/.test(s0) && !/^https?:\/\/\S+$/i.test(s0) && !MD_LINK.test(s0)) {
+    const value = normalizeNoticeText(s0);
+    // texto colado entre aspas ou com ponto/pontuação extra no fim: também tentamos sem isso
+    const alt = normalizeNoticeText(s0.replace(/^[“"'‘«]+|[”"'’»]+$/g, ''));
+    return { kind: 'notice', value, alt: alt !== value ? alt : undefined, fullText: true };
+  }
+  let s = cleanWrap(s0);
+  if (/^hxxps?:\/\//i.test(s) || /\[\.\]|\(\.\)/.test(s)) s = s.replace(/^hxxp/i, 'http').replace(/\[\.\]|\(\.\)|\[dot\]/gi, '.'); // link "desarmado" (hxxps://site[.]com)
+  if ((m = MD_LINK.exec(s))) s = cleanWrap(m[1]); // [texto](https://...)
+  for (let i = 0; i < 2 && PREFIX.test(s); i++) s = cleanWrap(s.replace(PREFIX, ''));
+  if (!s) return { kind: 'desconhecido', value: '' };
+  // para códigos e números: largura total (ＧＬＮ－４８２１) e travessões viram caracteres simples
+  const sn = s.normalize('NFKC').replace(DASHES_RE, '-');
+  const compact = sn.replace(/\s+/g, '');
+  if (RE.wallet.test(sn)) return { kind: 'wallet', value: sn.toLowerCase() };
+  if (/^0x[0-9a-f\s]+$/i.test(sn) && RE.wallet.test(compact)) return { kind: 'wallet', value: compact.toLowerCase() };
+  // "Ox" (letra O) e letras O/l/I no lugar de 0/1 num endereço de carteira: ofuscação
+  if (/^[0O]x[0-9a-fOlI]{40}$/i.test(compact) && /[OlI]/.test(compact)) return { kind: 'wallet', value: ('0x' + compact.slice(2).replace(/[Oo]/g, '0').replace(/[lI]/g, '1')).toLowerCase(), obfuscated: true };
+  if (/^0x[0-9a-f]{30,50}$/i.test(compact)) return { kind: 'wallet', value: compact.toLowerCase(), partial: true, wrongLength: true };
+  if (/^0x/i.test(sn) && RE.walletPartial.test(sn) && !/\s{2,}/.test(sn) && sn.length < 60) return { kind: 'wallet', value: sn, partial: true };
+  if ((m = RE.session.exec(sn))) return { kind: 'session', value: 'GLN-' + m[1] };
+  if ((m = RE.assessor.exec(sn))) return { kind: 'assessor', value: 'ASS-' + m[1] };
+  if ((m = RE.notice.exec(sn))) return { kind: 'notice', value: `COM-${m[1]}-${m[2]}` };
   if (RE.email.test(s) && !/[/:]/.test(s)) return { kind: 'email', value: s.toLowerCase() };
   if (RE.handle.test(s)) return { kind: 'handle', value: s.toLowerCase(), raw: s };
-  if (RE.phoneChars.test(s) && (s.match(/\d/g) || []).length >= 8) return { kind: 'phone', value: s.replace(/\D/g, '') };
-  if (s.length >= 60 && /\s/.test(s) && !/^https?:\/\/\S+$/i.test(s)) return { kind: 'notice', value: normalizeNoticeText(s), fullText: true };
-  if (!/\s/.test(s) && (/^[a-z][a-z0-9+.-]*:\/\//i.test(s) || /^[^\s\/]+\.[^\s\/.]{2,}([\/?#:].*)?$/i.test(s) || /^www\./i.test(s))) return { kind: 'url', value: s };
+  if (RE.phoneChars.test(sn) && (sn.match(/\d/g) || []).length >= 8) return { kind: 'phone', value: sn.replace(/\D/g, '') };
+  // telefone com letra O no lugar do zero (0800 O00 0000): ofuscação
+  if (/^[+()\dOo\s.\-]{8,22}$/.test(sn) && /[Oo]/.test(sn) && (sn.replace(/[Oo]/g, '0').match(/\d/g) || []).length >= 8) return { kind: 'phone', value: sn.replace(/[Oo]/g, '0').replace(/\D/g, ''), obfuscated: true };
+  if (!/\s/.test(s) && (/^[a-z][a-z0-9+.-]*:\/\//i.test(s) || /^\/\//.test(s) || /^[^\s\/]+\.[^\s\/.]{2,}([\/?#:].*)?$/i.test(s) || /^www\./i.test(s))) return { kind: 'url', value: s };
   return { kind: 'desconhecido', value: s };
 }
 
-/** Extrai host de um link/domínio, tratando "usuario@host", porta, www e punycode. */
+// ---------- endereços (links) ----------
+const safeDecode = (s) => { try { return decodeURIComponent(s); } catch { return s.replace(/%([0-9a-f]{2})/gi, (_, h) => String.fromCharCode(parseInt(h, 16))); } };
+const decodeAll = (s) => { for (let i = 0; i < 3 && /%[0-9a-f]{2}/i.test(s); i++) s = safeDecode(s); return s; };
+
+/** Extrai host de um link/domínio, tratando "usuario@host", porta, www, %xx, "\" e punycode. */
 export function parseHost(raw) {
-  let s = String(raw).trim().replace(/^[a-z][a-z0-9+.-]*:\/\//i, '').replace(/^\/\//, '');
-  const authority = s.split(/[\/?#]/)[0];
+  const INV1 = new RegExp(INVISIBLE.source);
+  let s = trimEdge(String(raw));
+  const hadInvisible = INV1.test(s);
+  s = s.replace(INVISIBLE, '').replace(/\\/g, '/').replace(/^[a-z][a-z0-9+.-]*:\/\/+/i, '').replace(/^\/\/+/, '');
+  const end = s.search(/[\/?#]/);
+  let authority = end < 0 ? s : s.slice(0, end), rest = end < 0 ? '' : s.slice(end), trick = false;
+  const encoded = /%[0-9a-f]{2}/i.test(authority);
+  if (encoded) {
+    authority = decodeAll(authority);
+    const cut = authority.search(/[\/?#\\]/); // "%2f", "%3f", "%23" dentro do host: truque para esconder o host verdadeiro
+    if (cut >= 0) { rest = authority.slice(cut) + rest; authority = authority.slice(0, cut); trick = true; }
+  }
   let userinfo = null, hostport = authority;
   const at = authority.lastIndexOf('@');
   if (at >= 0) { userinfo = authority.slice(0, at); hostport = authority.slice(at + 1); }
-  let host = hostport.replace(/:\d+$/, '').replace(/\.$/, '');
+  let host = hostport.replace(/:\d*$/, '').replace(/^\.+|\.+$/g, '');
+  const nonAscii0 = /[^\x00-\x7f]/.test(host.replace(INVISIBLE, ''));
+  host = host.normalize('NFKC').toLowerCase();
   const puny = /(^|\.)xn--/i.test(host);
-  try { host = decodePunycodeHost(host.toLowerCase()); } catch { host = host.toLowerCase(); }
-  const nonAscii = /[^\x00-\x7f]/.test(host);
+  try { host = decodePunycodeHost(host); } catch { /* mantém */ }
+  // caracteres invisíveis (ZWSP etc.) são ignorados pelo navegador (IDNA): sobram só como sujeira de copiar e colar
+  const nonAscii = nonAscii0 || /[^\x00-\x7f]/.test(host);
+  void hadInvisible;
   const display = host;
   host = host.replace(/^www\./, '');
-  return { host, display, userinfo, puny, nonAscii, path: s.slice(authority.length) };
+  return { host, display, userinfo, puny, nonAscii, path: decodeAll(rest), trick, encoded };
 }
 
 const hostIs = (h, d, sub) => h === d || (sub && h.endsWith('.' + d));
-function brandNear(sq, brand) {
-  if (sq.includes(brand)) return true;
-  for (const len of [brand.length, brand.length + 1]) for (let i = 0; i + len <= sq.length; i++) if (levenshtein(sq.slice(i, i + len), brand) <= 1) return true;
-  return false;
+/** Menor distância (Damerau) entre `target` e qualquer trecho de `sq` com tamanho parecido. */
+function fuzzyIn(sq, target, slack = 1, minLen = target.length - slack) {
+  const n = target.length; let best = sq.length >= minLen ? 99 : damerau(sq, target);
+  for (let len = minLen; len <= n + slack; len++) for (let i = 0; i + len <= sq.length; i++) {
+    const w = sq.slice(i, i + len); if (w === target) return 0;
+    const d = damerau(w, target); if (d < best) best = d;
+  }
+  return best;
+}
+const coreTol = (n) => (n <= 6 ? 1 : 2);
+/** O nome da marca (ou algo muito parecido, com 1 troca) aparece dentro do texto? */
+function brandNear(sq, brand, tokens = []) {
+  if (sq.includes(brand) || fuzzyIn(sq, brand, 1, brand.length) <= 1) return true;
+  // letra a menos dentro da marca (glna, gina, glin) quando vira uma palavra inteira do endereço: "glna-ajuda"
+  return tokens.some((t) => t.length === brand.length - 1 && t[0] === brand[0] && damerau(t, brand) <= 1);
+}
+const wordsOf = (text) => String(text).split(/[^\p{L}\p{N}]+/u).filter(Boolean).map(squash);
+const brandIn = (text, ix) => { const sq = squash(text), tk = wordsOf(text); return ix.brands.some((b) => brandNear(sq, b, tk)); };
+/** O núcleo de algum domínio oficial/revogado aparece (quase igual) no texto? Retorna {c, dist} do melhor. */
+function coreNear(text, ix, maxExtra = 0) {
+  const sq = squash(text); let best = null;
+  for (const c of ix.cores) {
+    const d = fuzzyIn(sq, c.sq, 1); const tol = Math.max(0, coreTol(c.sq.length) - maxExtra);
+    if (d <= tol && (!best || d < best.dist)) best = { c, dist: d };
+  }
+  return best;
 }
 
-/** Compara um host com os domínios do registro. Retorna {match, revoked, lookalikeOf, why}. */
+/** Compara um host com os domínios do registro. Retorna {match, revoked, lookalike, why}. */
 function checkHost(p, ix) {
-  const domains = ix.by(ix.all, 'domain');
-  const revDomains = ix.by(ix.rev, 'domain');
-  const h = p.host;
-  const cleanAscii = !p.puny && !p.nonAscii;
+  const domains = ix.by(ix.all, 'domain'), revDomains = ix.by(ix.rev, 'domain');
+  const h = p.host, cleanAscii = !p.puny && !p.nonAscii;
   for (const d of domains) if (cleanAscii && hostIs(h, d.value, d.includeSubdomains)) return { match: d };
   for (const d of revDomains) if (cleanAscii && hostIs(h, d.value, true)) return { revoked: d };
-  const sh = squash(h);
-  let best = null, bestDist = 99, why = '';
-  for (const d of [...domains, ...revDomains]) {
-    const sd = squash(d.value);
-    let dist = levenshtein(sh, sd), w = '';
-    if (h !== d.value && dist === 0) w = p.puny || p.nonAscii ? 'letras de outro alfabeto imitando o endereço' : 'letras trocadas por outras parecidas (como I por l, 0 por o, rn por m)';
-    else if (h.includes(d.value) || h.replace(/-/g, '').includes(d.value.replace(/-/g, ''))) { dist = 0.5; w = 'o endereço oficial aparece no meio de outro endereço, mas o site de verdade é o que vem no final'; }
-    else if (sd.length > 8 && dist <= 2) w = 'o endereço é quase igual ao oficial, com pequenas diferenças';
-    else dist = 99;
-    if (dist < bestDist) { best = d; bestDist = dist; why = w; }
+  const hit = coreNear(h, ix);
+  if (hit) {
+    const raw = hit.c.core, sqEq = hit.dist === 0;
+    const why = sqEq && (p.puny || p.nonAscii) ? 'letras de outro alfabeto imitando o endereço'
+      : sqEq && h.includes(raw) ? 'o endereço oficial aparece no meio de outro endereço, mas o site de verdade é o que vem no final'
+        : sqEq && squash(h.replace(/\.[^.]+$/, '')) === hit.c.sq ? 'letras trocadas por outras parecidas (como I por l, 0 por o, rn por m) ou hífen a mais ou a menos'
+          : sqEq ? 'o endereço traz o nome oficial com letras trocadas por outras parecidas ou palavras a mais' : 'o endereço é quase igual ao oficial, com pequenas diferenças';
+    return { lookalike: hit.c.dom, why, lookalikeIsRevoked: hit.c.revoked };
   }
-  if (!best) {
-    // marca da empresa dentro de um endereço que não é dela
-    const tokens = [sh, ...h.split(/[.\-]/).map(squash)];
-    if (ix.brands.some((b) => tokens.some((t) => brandNear(t, b)))) { best = domains[0]; why = 'o endereço usa o nome da Glina, mas não está na lista oficial'; }
-  }
-  if (best) return { lookalike: best, why, lookalikeIsRevoked: revDomains.includes(best) };
+  // marca da empresa dentro de um endereço que não é dela
+  if (brandIn(h, ix)) return { lookalike: domains[0], why: 'o endereço usa o nome da Glina, mas não está na lista oficial', lookalikeIsRevoked: false };
   return {};
 }
 
 // ---------- verificação ----------
+/** Variantes de um telefone digitado: com/sem prefixo de país 55 e com/sem o 0 de discagem. */
+const phoneVariants = (d) => { const v = new Set(); for (const x of [d, d.replace(/^55/, '')]) { v.add(x); v.add(x.replace(/^0(?=[1-9])/, '')); } return [...v]; };
+const editOne = (a, b) => a === b || damerau(a, b) <= 1 || (Math.abs(a.length - b.length) <= 4 && (a.includes(b) || b.includes(a)) && Math.min(a.length, b.length) >= 8);
+const hexCommon = (a, b) => { let p = 0; while (p < a.length && a[p] === b[p]) p++; let q = 0; while (q < a.length - p && a[a.length - 1 - q] === b[b.length - 1 - q]) q++; return [p, q]; };
+
 export function verifyItem(input, loaded, now = new Date()) {
-  const cls = classify(input);
+  let cls = classify(input);
   const base = (verdict, explanation, extra = {}) => ({ verdict, kind: cls.kind, explanation, registryVersion: loaded?.registry?.version ?? loaded?.info?.version ?? null, validUntil: loaded?.registry?.validUntil ?? loaded?.info?.validUntil ?? null, ...extra });
   if (!loaded || !loaded.ok || !loaded.registry) return base('nao_confirmavel', 'Não consegui conferir agora, porque a lista oficial não está válida (' + (loaded?.reason || 'não carregada') + '). Por segurança, não considere este item como oficial.');
   const reg = loaded.registry;
@@ -199,32 +303,53 @@ export function verifyItem(input, loaded, now = new Date()) {
   const E = (t) => ix.by(ix.all, t), R = (t) => ix.by(ix.rev, t);
   const revoked = (r, what) => base('revogado', `${what} já foi oficial, mas foi retirado: ${r.reason} Não use.`, { matched: r });
 
+  // "glina.oficial" sem o @ parece um endereço de site, mas é o perfil oficial escrito sem @
+  if ((cls.kind === 'url' || cls.kind === 'desconhecido') && /^[\p{L}\p{N}._]{3,40}$/u.test(cls.value)) {
+    const h = '@' + cls.value.toLowerCase();
+    if ([...E('handle'), ...R('handle')].some((e) => e.value === h)) cls = { kind: 'handle', value: h, raw: '@' + cls.value };
+  }
+
   switch (cls.kind) {
     case 'url': return verifyUrl(cls, ix, base);
     case 'email': {
-      const [, dom] = cls.value.split('@');
+      const [lp, dom] = cls.value.split('@');
       const hit = E('email').find((e) => e.value === cls.value); if (hit) return base('oficial', `Este e-mail está na lista oficial da Glina: ${hit.label}. Mesmo assim, desconfie se ele pedir senha ou Pix.`, { matched: hit });
       const rv = R('email').find((e) => e.value === cls.value); if (rv) return revoked(rv, 'Este e-mail');
       const hc = checkHost(parseHost(dom), ix);
       if (hc.lookalike) return base('nao_reconhecido', `O endereço de e-mail parece imitar o da Glina (${hc.why}). Não responda e não abra links dele.`, { lookalikeOf: hc.lookalike.value });
+      if (hc.match) {
+        // mesmo domínio oficial, mas o nome da caixa é quase igual ao de uma caixa oficial (letra trocada, rn/m, cirílico)
+        const lq = squash(lp), sib = E('email').filter((e) => e.value.split('@')[1] === dom).find((e) => { const o = squash(e.value.split('@')[0]); return o.length >= 8 && damerau(lq, o) <= 2; });
+        if (sib) return base('nao_reconhecido', `O nome deste e-mail é quase igual ao e-mail oficial ${sib.value}, com letras trocadas. Não responda e não abra links dele.`, { lookalikeOf: sib.value });
+      }
       if (hc.match) return base('nao_reconhecido', 'O final do e-mail é da Glina, mas este endereço exato não está na lista oficial. E-mails podem ser falsificados; confirme pelo telefone 0800 oficial.');
+      const mainDom = ix.by(ix.all, 'domain')[0].value;
+      if (brandIn(lp, ix)) return base('nao_reconhecido', 'O nome do e-mail usa "Glina", mas o endereço é de outro lugar. Não responda e não abra links dele.', { lookalikeOf: mainDom });
+      const shown = [...E('email'), ...R('email')].find((e) => cls.display && squash(cls.display).includes(squash(e.value)));
+      if (cls.display && (brandIn(cls.display, ix) || shown || coreNear(cls.display, ix))) return base('nao_reconhecido', 'O nome que aparece como remetente diz "Glina", mas o endereço de verdade é de outro lugar. Não responda e não abra links dele.', { lookalikeOf: shown ? shown.value : mainDom });
       return base('nao_reconhecido', 'Este e-mail não está na lista oficial da Glina. Isso não prova golpe, mas não o trate como oficial.');
     }
     case 'handle': return verifyHandle(cls, ix, base, revoked);
     case 'phone': {
-      const norm = (d) => d.replace(/^\+?/, '').replace(/^55(?=\d{10,11}$)/, '').replace(/^0(?=[1-9])/, '');
-      const n = norm(cls.value);
-      const hit = E('phone').find((e) => norm(e.value.replace(/\D/g, '')) === n); if (hit) return base('oficial', `Este telefone está na lista oficial: ${hit.label}.`, { matched: hit });
+      const norm = (d) => d.replace(/^55(?=\d{10,11}$)/, '').replace(/^0(?=[1-9])/, '');
+      const n = norm(cls.value), variants = phoneVariants(cls.value);
+      const hit = E('phone').find((e) => norm(e.value.replace(/\D/g, '')) === n);
+      if (hit && cls.obfuscated) return base('nao_reconhecido', `Este número usa a letra O no lugar do zero para parecer o telefone oficial ${hit.value}. É um truque de golpista. Não ligue para ele; use o número oficial.`, { lookalikeOf: hit.value });
+      if (hit) return base('oficial', `Este telefone está na lista oficial: ${hit.label}.`, { matched: hit });
       const rv = R('phone').find((e) => norm(e.value.replace(/\D/g, '')) === n); if (rv) return revoked(rv, 'Este telefone');
+      const near = [...E('phone'), ...R('phone')].find((e) => variants.some((v) => editOne(v, norm(e.value.replace(/\D/g, '')))));
+      if (near) return base('nao_reconhecido', `Este número é parecido com o telefone oficial ${near.value} (um dígito diferente, a mais ou a menos, ou com prefixo de outro país). Golpistas fazem isso para enganar. Não atenda nem passe dados; ligue você mesmo para o 0800 oficial.`, { lookalikeOf: near.value });
       return base('nao_reconhecido', 'Este telefone não está na lista oficial da Glina. Se alguém ligou dizendo ser da Glina, desligue e ligue você mesmo para o 0800 oficial.');
     }
     case 'wallet': {
+      const similar = (v) => [...E('wallet'), ...R('wallet')].find((e) => { const o = e.value.toLowerCase(), [p, q] = hexCommon(v.slice(2), o.slice(2)); return (p >= 4 && q >= 4) || p + q >= 12; });
+      if (cls.wrongLength) { const s = similar(cls.value); if (s) return base('nao_reconhecido', `Atenção: este endereço tem o começo e o fim iguais aos de "${s.label}", mas o tamanho e o meio estão errados. É imitação (envenenamento de endereço). Não envie nada para ele.`, { lookalikeOf: s.value }); }
+      if (cls.obfuscated) { const s = [...E('wallet'), ...R('wallet')].find((e) => e.value.toLowerCase() === cls.value); return base('nao_reconhecido', 'Este endereço usa letras (O, l, I) no lugar de números para imitar um endereço oficial. Não envie nada para ele.', { lookalikeOf: (s || E('wallet')[0]).value }); }
       if (cls.partial) return base('nao_reconhecido', 'O endereço está incompleto. Golpistas costumam mostrar só o começo e o fim. Cole o endereço inteiro para conferir.');
       const hit = E('wallet').find((e) => e.value.toLowerCase() === cls.value);
       if (hit) return base('oficial', `Este endereço é oficial: ${hit.label}.`, { matched: hit });
       const rv = R('wallet').find((e) => e.value.toLowerCase() === cls.value); if (rv) return revoked(rv, 'Este endereço');
-      const ends = (a) => a.slice(2, 6) + '|' + a.slice(-4);
-      const near = [...E('wallet'), ...R('wallet')].find((e) => ends(e.value.toLowerCase()) === ends(cls.value));
+      const near = [...E('wallet'), ...R('wallet')].find((e) => { const o = e.value.toLowerCase(), [p, q] = hexCommon(cls.value.slice(2), o.slice(2)); return (p >= 4 && q >= 4) || p + q >= 12; });
       if (near) return base('nao_reconhecido', `Atenção: o começo e o fim deste endereço são iguais aos de "${near.label}", mas o meio é diferente. Isso é um truque comum (envenenamento de endereço). Não envie nada para ele.`, { lookalikeOf: near.value });
       return base('nao_reconhecido', 'Este endereço de carteira não está na lista oficial da Glina. Não envie dinheiro nem assine nada com ele.');
     }
@@ -241,7 +366,7 @@ export function verifyItem(input, loaded, now = new Date()) {
     }
     case 'notice': {
       if (cls.fullText) {
-        const h = sha256HexSync(cls.value); const hit = E('notice').find((e) => e.hash === h);
+        const hs = [cls.value, cls.alt].filter(Boolean).map(sha256HexSync); const hit = E('notice').find((e) => hs.includes(e.hash));
         return hit ? base('oficial', `Este texto é idêntico ao comunicado oficial ${hit.value}: "${hit.label}".`, { matched: hit })
           : base('nao_reconhecido', 'Este texto não é igual a nenhum comunicado oficial da Glina. Pode ter sido alterado ou não ser da Glina.');
       }
@@ -254,16 +379,26 @@ export function verifyItem(input, loaded, now = new Date()) {
 
 function verifyUrl(cls, ix, base) {
   const p = parseHost(cls.value);
+  // link de rede social com o perfil no caminho (instagram.com/glina.oficial): vale o veredito do perfil
+  if (SOCIAL.some((s) => hostIs(p.host, s, false))) {
+    const seg = decodeAll(p.path).replace(/^\/+/, '').split(/[\/?#]/)[0].replace(/^@/, '');
+    if (/^[\p{L}\p{N}._]{2,40}$/u.test(seg)) { const r = verifyHandle({ kind: 'handle', value: '@' + seg.toLowerCase(), raw: '@' + seg }, ix, base, (rv, what) => base('revogado', `${what} já foi oficial, mas foi retirado: ${rv.reason} Não use.`, { matched: rv })); if (r.verdict !== 'oficial' || !p.userinfo) return { ...r, kind: 'url' }; }
+  }
   const sh = SHORTENERS.some((s) => hostIs(p.host, s, false));
   if (sh) return base('nao_reconhecido', 'Este é um link encurtado: ele esconde para onde leva. Não clique. Peça o endereço completo ou digite o site oficial você mesmo.', { shortener: true });
   const hc = checkHost(p, ix);
-  if (p.userinfo && !hc.match && ix.by(ix.all, 'domain').some((d) => p.userinfo.toLowerCase().includes(d.value))) return base('nao_reconhecido', 'O link começa com o endereço da Glina seguido de "@": é um truque para esconder o endereço verdadeiro, que é outro. Não clique.', { lookalikeOf: ix.by(ix.all, 'domain')[0].value });
+  const domains = ix.by(ix.all, 'domain'), mainDom = domains[0].value;
+  if (p.userinfo && !hc.match && (coreNear(p.userinfo, ix) || brandIn(p.userinfo, ix))) return base('nao_reconhecido', 'O link começa com o endereço da Glina seguido de "@": é um truque para esconder o endereço verdadeiro, que é outro. Não clique.', { lookalikeOf: mainDom });
   if (hc.match) {
     if (p.userinfo) return base('nao_reconhecido', 'O link tem um "@" no começo, truque que faz o endereço verdadeiro ficar escondido. Não clique.', { lookalikeOf: hc.match.value });
+    if (p.trick) return base('nao_reconhecido', 'O link esconde caracteres especiais (como %2f) dentro do endereço para disfarçar o site verdadeiro. Não clique.', { lookalikeOf: hc.match.value });
     return base('oficial', `Este endereço é oficial: ${hc.match.label} (${hc.match.value}).`, { matched: hc.match });
   }
-  if (hc.revoked) return base('revogado', `Este endereço já foi da Glina, mas foi retirado: ${hc.revoked.reason} Use só ${ix.by(ix.all, 'domain')[0].value}.`, { matched: hc.revoked });
+  if (hc.revoked) return base('revogado', `Este endereço já foi da Glina, mas foi retirado: ${hc.revoked.reason} Use só ${mainDom}.`, { matched: hc.revoked });
   if (hc.lookalike) return base('nao_reconhecido', `Este endereço parece imitar o da Glina (${hc.why}). O oficial é ${hc.lookalike.value}. Não clique nem digite dados.`, { lookalikeOf: hc.lookalike.value, display: p.display });
+  // endereço oficial escondido no caminho ou nos parâmetros de outro site (evil.example/glina-investimentos.example)
+  const inPath = coreNear(p.path, ix, 2);
+  if (inPath) return base('nao_reconhecido', 'O endereço da Glina aparece no meio do link (depois da barra), mas o site de verdade é outro, o que vem primeiro. Não clique.', { lookalikeOf: inPath.c.dom.value });
   return base('nao_reconhecido', 'Este endereço não está na lista oficial da Glina. Isso não prova que seja golpe, mas não o trate como oficial.');
 }
 
@@ -271,9 +406,9 @@ function verifyHandle(cls, ix, base, revoked) {
   const E = ix.by(ix.all, 'handle'), R = ix.by(ix.rev, 'handle');
   const hit = E.find((e) => e.value === cls.value); if (hit) return base('oficial', `Perfil oficial: ${hit.label}.`, { matched: hit });
   const rv = R.find((e) => e.value === cls.value); if (rv) return revoked(rv, 'Este perfil');
-  const sq = squash(cls.raw || cls.value);
-  const near = [...E, ...R].find((e) => { const o = squash(e.value); return levenshtein(sq, o) <= 2 && o.length > 8; });
+  const sq = squash((cls.raw || cls.value).replace(/^@/, ''));
+  const near = [...E, ...R].find((e) => { const o = squash(e.value.replace(/^@/, '')); return o.length > 8 && damerau(sq, o) <= 2; });
   if (near) return base('nao_reconhecido', `Este perfil parece imitar "${near.value}" (nome quase igual). Perfis falsos copiam o nome e a foto. Confira o endereço exato.`, { lookalikeOf: near.value });
-  if (ix.brands.some((b) => brandNear(sq, b))) return base('nao_reconhecido', 'Este perfil usa o nome da Glina, mas não está na lista oficial. Não responda nem passe dados.', { lookalikeOf: E[0].value });
+  if (brandIn((cls.raw || cls.value).replace(/^@/, ''), ix)) return base('nao_reconhecido', 'Este perfil usa o nome da Glina, mas não está na lista oficial. Não responda nem passe dados.', { lookalikeOf: E[0].value });
   return base('nao_reconhecido', 'Este perfil não está na lista oficial da Glina.');
 }

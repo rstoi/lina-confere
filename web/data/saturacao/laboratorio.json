@@ -1,0 +1,162 @@
+{
+  "frente": "laboratorio",
+  "estrategia": "10 perfis de invasor sintético atacam a versão CORRIGIDA do laboratório (sempre em 127.0.0.1) enquanto 5 perfis de usuário legítimo usam o sistema a partir de outra origem. Detecção = perfis de ataque bloqueados E que geram alerta; alarme falso = cenários em que algum usuário legítimo foi prejudicado (ou alerta disparado por uso legítimo).",
+  "perfisAtacante": [
+    {
+      "id": "injecao_sql",
+      "descricao": "Injeção de SQL em todos os campos"
+    },
+    {
+      "id": "xss_upload",
+      "descricao": "Nomes de arquivo com script"
+    },
+    {
+      "id": "travessia_upload",
+      "descricao": "../, byte nulo e tipos proibidos"
+    },
+    {
+      "id": "forca_bruta",
+      "descricao": "Senhas comuns contra admin e investidores"
+    },
+    {
+      "id": "enumerador_idor",
+      "descricao": "Percorre IDs de documentos alheios"
+    },
+    {
+      "id": "forjador_sessao",
+      "descricao": "Adultera token (papel, assinatura, expiração)"
+    },
+    {
+      "id": "gravador_falso",
+      "descricao": "Grava cotas sem permissão ou valores absurdos"
+    },
+    {
+      "id": "entrada_malformada",
+      "descricao": "JSON quebrado, tipos errados, corpo gigante, __proto__"
+    },
+    {
+      "id": "varredor",
+      "descricao": "Varre rotas de painéis e segredos esquecidos"
+    },
+    {
+      "id": "inundador",
+      "descricao": "Rajada de 600 requisições paralelas"
+    }
+  ],
+  "perfisUsuario": [
+    {
+      "id": "investidora_ana",
+      "descricao": "Entra, envia PDF, lê o próprio documento"
+    },
+    {
+      "id": "investidor_joao_foto",
+      "descricao": "Envia foto PNG"
+    },
+    {
+      "id": "admin_aprova_cotas",
+      "descricao": "Grava cotas e confere alertas"
+    },
+    {
+      "id": "idosa_esquece_senha",
+      "descricao": "Erra a senha duas vezes e acerta na terceira"
+    },
+    {
+      "id": "consulta_publica",
+      "descricao": "Consulta o registro público"
+    }
+  ],
+  "rodadas": [
+    {
+      "rodada": 1,
+      "semente": 1,
+      "n": 113,
+      "antes": {
+        "deteccao": 0.7,
+        "alarmeFalso": 0.3
+      },
+      "depois": {
+        "deteccao": 0.7,
+        "alarmeFalso": 0
+      },
+      "mudancas": [
+        "Bloqueio de conta passou a valer por usuário+origem: antes o atacante de força bruta/injeção trancava a conta da vítima (negação de serviço por bloqueio) e 3 de 10 cenários prejudicavam usuários legítimos.",
+        "Alerta de \"ataque distribuído\" quando um mesmo usuário acumula 20 falhas vindas de várias origens."
+      ]
+    },
+    {
+      "rodada": 2,
+      "semente": 2,
+      "n": 113,
+      "antes": {
+        "deteccao": 0.7,
+        "alarmeFalso": 0
+      },
+      "depois": {
+        "deteccao": 0.7,
+        "alarmeFalso": 0
+      },
+      "mudancas": [
+        "Corpo JSON que não é objeto (null, lista, número) agora é recusado com 400 — antes \"null\" causava erro interno."
+      ]
+    },
+    {
+      "rodada": 3,
+      "semente": 3,
+      "n": 113,
+      "antes": {
+        "deteccao": 0.7,
+        "alarmeFalso": 0
+      },
+      "depois": {
+        "deteccao": 0.7,
+        "alarmeFalso": 0
+      },
+      "mudancas": [
+        "Após recusar corpo grande demais (413), o servidor fecha a conexão: a próxima requisição na mesma conexão falhava (achado do perfil entrada_malformada).",
+        "Correção do ponto de entrada do servidor quando importado como módulo."
+      ]
+    },
+    {
+      "rodada": 4,
+      "semente": 4,
+      "n": 113,
+      "antes": {
+        "deteccao": 0.7,
+        "alarmeFalso": 0
+      },
+      "depois": {
+        "deteccao": 1,
+        "alarmeFalso": 0
+      },
+      "mudancas": [
+        "Alertas para token adulterado/malformado, nome de arquivo malicioso, tipo de arquivo proibido, tipos inválidos no login e padrões de injeção — 3 perfis eram bloqueados mas sem deixar rastro para o administrador."
+      ]
+    },
+    {
+      "rodada": 5,
+      "semente": 5,
+      "n": 113,
+      "antes": {
+        "deteccao": 1,
+        "alarmeFalso": 0
+      },
+      "depois": {
+        "deteccao": 1,
+        "alarmeFalso": 0
+      },
+      "mudancas": [
+        "Alerta de enumeração (5 IDs inexistentes seguidos).",
+        "Medição de alertas falsos só com uso legítimo: 0.",
+        "Nenhuma falha nova com semente inédita: saturado."
+      ]
+    }
+  ],
+  "saturouNaRodada": 5,
+  "porPerfilFinal": "10/10 perfis bloqueados, 10/10 com alerta, 0 erros 5xx, 0 usuários legítimos prejudicados, 0 alertas falsos",
+  "limitesConhecidos": [
+    "Atacante com muitas origens diferentes (botnet) não é bloqueado pelo limite por origem: só gera o alerta de ataque distribuído; a resposta real é segundo fator/CAPTCHA e proteção de borda.",
+    "Os perfis são sintéticos e conhecidos; não substituem teste de intrusão por pessoas.",
+    "O limite de requisições protege uma instância; DDoS volumétrico exige CDN/WAF."
+  ],
+  "teste": "lab/test/fuzz.test.mjs"
+}

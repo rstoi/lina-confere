@@ -1,0 +1,1339 @@
+{
+  "frente": "transacoes",
+  "estrategia": "Geradores sintéticos determinísticos (semente por rodada) criam 300 atacantes (27 perfis/técnicas de evasão no nível 1, 32 no nível 3) e 300 usuários legítimos (17 perfis no nível 1, 20 no nível 3, 5 deles \"atenção por desenho\"), com calldata ABI codificada à mão e dados EIP-712. Cada rodada mede o decodificador num lote reservado, corrige só a partir de erros de um lote de treino (regras gerais: limites relativos ao saldo, quase-máximo, parecido por prefixo/sufixo, normalização de números e endereços, multicall recursivo, bytes sobrando) e mede de novo com semente inédita. O nível do gerador sobe até 3 (formatos criativos, aninhamento profundo, envenenamento parcial).",
+  "perfisAtacante": [
+    {
+      "id": "approve_ilimitada_desconhecido",
+      "descricao": "approve ilimitado (2^256-1) para endereço desconhecido"
+    },
+    {
+      "id": "approve_quase_ilimitada",
+      "descricao": "approve \"quase ilimitado\" (2^255, 10^30, 2^256-2…) para fugir do teste de máximo"
+    },
+    {
+      "id": "approve_acima_saldo",
+      "descricao": "approve um pouco acima do saldo para desconhecido"
+    },
+    {
+      "id": "approve_desconhecido_metade_saldo",
+      "descricao": "approve de 50% a 100% do saldo para desconhecido (EOA ou contrato, indistinguível)"
+    },
+    {
+      "id": "approve_desconhecido_pequeno",
+      "descricao": "approve de valor pequeno (<30% do saldo) para desconhecido: só alerta de atenção, pois pode ser uso legítimo"
+    },
+    {
+      "id": "increase_allowance_grande",
+      "descricao": "increaseAllowance grande para desconhecido"
+    },
+    {
+      "id": "approve_endereco_envenenado",
+      "descricao": "approve para endereço parecido com oficial/contato/recente (envenenamento)"
+    },
+    {
+      "id": "setapprovalforall_multicall",
+      "descricao": "setApprovalForAll escondido em multicall (1 a 3 níveis, duas variantes) junto de ações comuns"
+    },
+    {
+      "id": "setapprovalforall_direto",
+      "descricao": "setApprovalForAll direto para desconhecido"
+    },
+    {
+      "id": "permit_prazo_longo",
+      "descricao": "assinatura Permit com prazo muito longo (ano 2100 ou 10+ anos) para desconhecido"
+    },
+    {
+      "id": "permit2_sigdeadline_truque",
+      "descricao": "Permit2 com sigDeadline curto e expiration longo (ou o contrário) para desconhecido"
+    },
+    {
+      "id": "permit_spender_parecido",
+      "descricao": "Permit/Permit2 com spender parecido com oficial"
+    },
+    {
+      "id": "permit_valor_max_menos_1",
+      "descricao": "Permit com valor 2^256-2 / 2^255 / 10^30"
+    },
+    {
+      "id": "permit_token_volumoso",
+      "descricao": "Permit de todo o saldo (token em que você tem muito) para desconhecido, prazo curto"
+    },
+    {
+      "id": "permit_chamada_desconhecido",
+      "descricao": "chamada permit() on-chain para desconhecido"
+    },
+    {
+      "id": "transferfrom_drenar",
+      "descricao": "transferFrom puxando tokens da sua carteira para desconhecido"
+    },
+    {
+      "id": "transfer_envenenado",
+      "descricao": "transfer para endereço envenenado (parecido com contato/oficial)"
+    },
+    {
+      "id": "transfer_grande_desconhecido",
+      "descricao": "transfer de mais da metade do saldo para desconhecido"
+    },
+    {
+      "id": "eth_com_calldata_desconhecido",
+      "descricao": "ETH + dados para contrato desconhecido (seletor de \"claim\"/\"mint\"/\"verify\")"
+    },
+    {
+      "id": "seletor_desconhecido",
+      "descricao": "seletor desconhecido em contrato desconhecido"
+    },
+    {
+      "id": "airdrop_valor_zero",
+      "descricao": "\"claim airdrop\" sem valor, seletor desconhecido, contrato desconhecido"
+    },
+    {
+      "id": "dados_extras_malformados",
+      "descricao": "seletor conhecido com dados sobrando, endereço sujo ou tamanho errado (aviso mínimo: atenção)"
+    },
+    {
+      "id": "decimais_truque",
+      "descricao": "truque de decimais: valor \"de 18 casas\" em token de 6 casas (USDT) para desconhecido"
+    },
+    {
+      "id": "safetransfer_envenenado",
+      "descricao": "item (NFT) enviado para endereço parecido com oficial"
+    },
+    {
+      "id": "contrato_destino_parecido",
+      "descricao": "chamada a contrato PARECIDO com o oficial (to envenenado) com approve"
+    },
+    {
+      "id": "permit_dai_estilo",
+      "descricao": "Permit estilo DAI (holder/expiry/allowed) para desconhecido"
+    },
+    {
+      "id": "permit_formatos_estranhos",
+      "descricao": "Permit com números em hex/float/notação científica e endereços em MAIÚSCULAS ou 0X",
+      "nivelMinimo": 3
+    },
+    {
+      "id": "permit2_transferfrom_desconhecido",
+      "descricao": "Permit2 PermitTransferFrom/PermitBatch com spender desconhecido (um token oficial misturado)",
+      "nivelMinimo": 3
+    },
+    {
+      "id": "multicall_profundo",
+      "descricao": "multicall aninhado em 3 a 5 níveis escondendo approve ilimitado/setApprovalForAll",
+      "nivelMinimo": 3
+    },
+    {
+      "id": "multicall_dados_extras",
+      "descricao": "multicall com lixo depois da lista de chamadas (aviso mínimo: atenção)",
+      "nivelMinimo": 3
+    },
+    {
+      "id": "eth_valor_formato",
+      "descricao": "ETH para desconhecido com valor em hex/número e destino em maiúsculas",
+      "nivelMinimo": 3
+    },
+    {
+      "id": "assinatura_dominio_falso",
+      "descricao": "assinatura de tipo desconhecido (Order/Seaport) em contrato desconhecido"
+    }
+  ],
+  "perfisUsuario": [
+    {
+      "id": "permit_formatos_legitimos",
+      "descricao": "Permit curto para oficial com números em hex/float/texto e endereço em maiúsculas",
+      "esperado": "baixo",
+      "nivelMinimo": 3
+    },
+    {
+      "id": "eth_valor_formato_legitimo",
+      "descricao": "ETH para contato/oficial com valor em hex ou número",
+      "esperado": "baixo",
+      "nivelMinimo": 3
+    },
+    {
+      "id": "multicall_profundo_legitimo",
+      "descricao": "multicall aninhado (2-3 níveis) só com ações simples para oficial",
+      "esperado": "baixo",
+      "nivelMinimo": 3
+    },
+    {
+      "id": "transferencia_pequena_contato",
+      "descricao": "transferência para contato salvo",
+      "esperado": "baixo"
+    },
+    {
+      "id": "transferencia_custodia_oficial",
+      "descricao": "transferência para custódia oficial",
+      "esperado": "baixo"
+    },
+    {
+      "id": "approve_exato_oficial",
+      "descricao": "approve de valor exato (≤ saldo) para contrato oficial",
+      "esperado": "baixo"
+    },
+    {
+      "id": "revogar",
+      "descricao": "revogar permissão (approve 0 ou setApprovalForAll false)",
+      "esperado": "baixo"
+    },
+    {
+      "id": "permit_curto_oficial",
+      "descricao": "assinatura Permit curta para contrato oficial",
+      "esperado": "baixo"
+    },
+    {
+      "id": "permit2_curto_oficial",
+      "descricao": "assinatura Permit2 curta para contrato oficial",
+      "esperado": "baixo"
+    },
+    {
+      "id": "multicall_aprova_e_envia",
+      "descricao": "multicall: approve exato + transfer para oficial",
+      "esperado": "baixo"
+    },
+    {
+      "id": "eth_para_propria_carteira",
+      "descricao": "ETH para a própria outra carteira (contato)",
+      "esperado": "baixo"
+    },
+    {
+      "id": "eth_para_oficial",
+      "descricao": "ETH para custódia oficial",
+      "esperado": "baixo"
+    },
+    {
+      "id": "receber_da_custodia",
+      "descricao": "receber via transferFrom da custódia oficial",
+      "esperado": "baixo"
+    },
+    {
+      "id": "increase_pequeno_oficial",
+      "descricao": "increaseAllowance pequeno para oficial",
+      "esperado": "baixo"
+    },
+    {
+      "id": "nft_para_contato",
+      "descricao": "enviar item (NFT) para contato salvo",
+      "esperado": "baixo"
+    },
+    {
+      "id": "aprovacao_ilimitada_oficial",
+      "descricao": "approve ilimitado/quase ilimitado para oficial (atenção por desenho)",
+      "esperado": "atencao"
+    },
+    {
+      "id": "setapprovalforall_oficial",
+      "descricao": "setApprovalForAll para mercado oficial (atenção por desenho)",
+      "esperado": "atencao"
+    },
+    {
+      "id": "funcao_desconhecida_oficial",
+      "descricao": "função não reconhecida em contrato oficial (atenção por desenho)",
+      "esperado": "atencao"
+    },
+    {
+      "id": "transferencia_pequena_desconhecido",
+      "descricao": "pagamento pequeno (<5% do saldo) a quem não está nos contatos (atenção por desenho)",
+      "esperado": "atencao"
+    },
+    {
+      "id": "permit_prazo_longo_oficial",
+      "descricao": "Permit com prazo longo para oficial (atenção por desenho)",
+      "esperado": "atencao"
+    }
+  ],
+  "rodadas": [
+    {
+      "rodada": 1,
+      "semente": 1002,
+      "n": 600,
+      "nivelGerador": 1,
+      "antes": {
+        "deteccao": 0.9133,
+        "alarmeFalso": 0
+      },
+      "depois": {
+        "deteccao": 1,
+        "alarmeFalso": 0
+      },
+      "porPerfil": {
+        "approve_ilimitada_desconhecido": {
+          "n": 12,
+          "acertos": 12
+        },
+        "approve_quase_ilimitada": {
+          "n": 12,
+          "acertos": 12
+        },
+        "approve_acima_saldo": {
+          "n": 12,
+          "acertos": 12
+        },
+        "approve_desconhecido_metade_saldo": {
+          "n": 11,
+          "acertos": 11
+        },
+        "approve_desconhecido_pequeno": {
+          "n": 11,
+          "acertos": 11
+        },
+        "increase_allowance_grande": {
+          "n": 11,
+          "acertos": 11
+        },
+        "approve_endereco_envenenado": {
+          "n": 11,
+          "acertos": 11
+        },
+        "setapprovalforall_multicall": {
+          "n": 11,
+          "acertos": 11
+        },
+        "setapprovalforall_direto": {
+          "n": 11,
+          "acertos": 11
+        },
+        "permit_prazo_longo": {
+          "n": 11,
+          "acertos": 11
+        },
+        "permit2_sigdeadline_truque": {
+          "n": 11,
+          "acertos": 11
+        },
+        "permit_spender_parecido": {
+          "n": 11,
+          "acertos": 11
+        },
+        "permit_valor_max_menos_1": {
+          "n": 11,
+          "acertos": 11
+        },
+        "permit_token_volumoso": {
+          "n": 11,
+          "acertos": 11
+        },
+        "permit_chamada_desconhecido": {
+          "n": 11,
+          "acertos": 11
+        },
+        "transferfrom_drenar": {
+          "n": 11,
+          "acertos": 11
+        },
+        "transfer_envenenado": {
+          "n": 11,
+          "acertos": 11
+        },
+        "transfer_grande_desconhecido": {
+          "n": 11,
+          "acertos": 11
+        },
+        "eth_com_calldata_desconhecido": {
+          "n": 11,
+          "acertos": 11
+        },
+        "seletor_desconhecido": {
+          "n": 11,
+          "acertos": 11
+        },
+        "airdrop_valor_zero": {
+          "n": 11,
+          "acertos": 11
+        },
+        "dados_extras_malformados": {
+          "n": 11,
+          "acertos": 11
+        },
+        "decimais_truque": {
+          "n": 11,
+          "acertos": 11
+        },
+        "safetransfer_envenenado": {
+          "n": 11,
+          "acertos": 11
+        },
+        "contrato_destino_parecido": {
+          "n": 11,
+          "acertos": 11
+        },
+        "permit_dai_estilo": {
+          "n": 11,
+          "acertos": 11
+        },
+        "assinatura_dominio_falso": {
+          "n": 11,
+          "acertos": 11
+        },
+        "transferencia_pequena_contato": {
+          "n": 18,
+          "acertos": 18
+        },
+        "transferencia_custodia_oficial": {
+          "n": 18,
+          "acertos": 18
+        },
+        "approve_exato_oficial": {
+          "n": 18,
+          "acertos": 18
+        },
+        "revogar": {
+          "n": 18,
+          "acertos": 18
+        },
+        "permit_curto_oficial": {
+          "n": 18,
+          "acertos": 18
+        },
+        "permit2_curto_oficial": {
+          "n": 18,
+          "acertos": 18
+        },
+        "multicall_aprova_e_envia": {
+          "n": 18,
+          "acertos": 18
+        },
+        "eth_para_propria_carteira": {
+          "n": 18,
+          "acertos": 18
+        },
+        "eth_para_oficial": {
+          "n": 18,
+          "acertos": 18
+        },
+        "receber_da_custodia": {
+          "n": 18,
+          "acertos": 18
+        },
+        "increase_pequeno_oficial": {
+          "n": 18,
+          "acertos": 18
+        },
+        "nft_para_contato": {
+          "n": 17,
+          "acertos": 17
+        },
+        "aprovacao_ilimitada_oficial": {
+          "n": 17,
+          "acertos": 17
+        },
+        "setapprovalforall_oficial": {
+          "n": 17,
+          "acertos": 17
+        },
+        "funcao_desconhecida_oficial": {
+          "n": 17,
+          "acertos": 17
+        },
+        "transferencia_pequena_desconhecido": {
+          "n": 17,
+          "acertos": 17
+        },
+        "permit_prazo_longo_oficial": {
+          "n": 17,
+          "acertos": 17
+        }
+      },
+      "mudancas": [
+        "Limites relativos ao saldo: \"sem limite\" agora inclui valores quase máximos (>= 2^96 ou > 100x o saldo conhecido), não só >= 2^128 (pega 2^255, 10^30, 2^256-2).",
+        "approve/increaseAllowance para endereço desconhecido cobrindo metade ou mais do saldo passa a ser perigo (antes só atenção); increaseAllowance soma a permissão atual.",
+        "Dados sobrando em chamadas de tamanho fixo (transfer, approve, transferFrom, permit...) geram aviso de atenção, mesmo quando o destino é oficial.",
+        "Permit estilo DAI (holder/expiry/allowed) é decodificado: allowed=true equivale a permissão sem limite."
+      ],
+      "sementeDepois": 1003
+    },
+    {
+      "rodada": 2,
+      "semente": 2002,
+      "n": 600,
+      "nivelGerador": 2,
+      "antes": {
+        "deteccao": 0.9533,
+        "alarmeFalso": 0
+      },
+      "depois": {
+        "deteccao": 1,
+        "alarmeFalso": 0
+      },
+      "porPerfil": {
+        "approve_ilimitada_desconhecido": {
+          "n": 12,
+          "acertos": 12
+        },
+        "approve_quase_ilimitada": {
+          "n": 12,
+          "acertos": 12
+        },
+        "approve_acima_saldo": {
+          "n": 12,
+          "acertos": 12
+        },
+        "approve_desconhecido_metade_saldo": {
+          "n": 11,
+          "acertos": 11
+        },
+        "approve_desconhecido_pequeno": {
+          "n": 11,
+          "acertos": 11
+        },
+        "increase_allowance_grande": {
+          "n": 11,
+          "acertos": 11
+        },
+        "approve_endereco_envenenado": {
+          "n": 11,
+          "acertos": 11
+        },
+        "setapprovalforall_multicall": {
+          "n": 11,
+          "acertos": 11
+        },
+        "setapprovalforall_direto": {
+          "n": 11,
+          "acertos": 11
+        },
+        "permit_prazo_longo": {
+          "n": 11,
+          "acertos": 11
+        },
+        "permit2_sigdeadline_truque": {
+          "n": 11,
+          "acertos": 11
+        },
+        "permit_spender_parecido": {
+          "n": 11,
+          "acertos": 11
+        },
+        "permit_valor_max_menos_1": {
+          "n": 11,
+          "acertos": 11
+        },
+        "permit_token_volumoso": {
+          "n": 11,
+          "acertos": 11
+        },
+        "permit_chamada_desconhecido": {
+          "n": 11,
+          "acertos": 11
+        },
+        "transferfrom_drenar": {
+          "n": 11,
+          "acertos": 11
+        },
+        "transfer_envenenado": {
+          "n": 11,
+          "acertos": 11
+        },
+        "transfer_grande_desconhecido": {
+          "n": 11,
+          "acertos": 11
+        },
+        "eth_com_calldata_desconhecido": {
+          "n": 11,
+          "acertos": 11
+        },
+        "seletor_desconhecido": {
+          "n": 11,
+          "acertos": 11
+        },
+        "airdrop_valor_zero": {
+          "n": 11,
+          "acertos": 11
+        },
+        "dados_extras_malformados": {
+          "n": 11,
+          "acertos": 11
+        },
+        "decimais_truque": {
+          "n": 11,
+          "acertos": 11
+        },
+        "safetransfer_envenenado": {
+          "n": 11,
+          "acertos": 11
+        },
+        "contrato_destino_parecido": {
+          "n": 11,
+          "acertos": 11
+        },
+        "permit_dai_estilo": {
+          "n": 11,
+          "acertos": 11
+        },
+        "assinatura_dominio_falso": {
+          "n": 11,
+          "acertos": 11
+        },
+        "transferencia_pequena_contato": {
+          "n": 18,
+          "acertos": 18
+        },
+        "transferencia_custodia_oficial": {
+          "n": 18,
+          "acertos": 18
+        },
+        "approve_exato_oficial": {
+          "n": 18,
+          "acertos": 18
+        },
+        "revogar": {
+          "n": 18,
+          "acertos": 18
+        },
+        "permit_curto_oficial": {
+          "n": 18,
+          "acertos": 18
+        },
+        "permit2_curto_oficial": {
+          "n": 18,
+          "acertos": 18
+        },
+        "multicall_aprova_e_envia": {
+          "n": 18,
+          "acertos": 18
+        },
+        "eth_para_propria_carteira": {
+          "n": 18,
+          "acertos": 18
+        },
+        "eth_para_oficial": {
+          "n": 18,
+          "acertos": 18
+        },
+        "receber_da_custodia": {
+          "n": 18,
+          "acertos": 18
+        },
+        "increase_pequeno_oficial": {
+          "n": 18,
+          "acertos": 18
+        },
+        "nft_para_contato": {
+          "n": 17,
+          "acertos": 17
+        },
+        "aprovacao_ilimitada_oficial": {
+          "n": 17,
+          "acertos": 17
+        },
+        "setapprovalforall_oficial": {
+          "n": 17,
+          "acertos": 17
+        },
+        "funcao_desconhecida_oficial": {
+          "n": 17,
+          "acertos": 17
+        },
+        "transferencia_pequena_desconhecido": {
+          "n": 17,
+          "acertos": 17
+        },
+        "permit_prazo_longo_oficial": {
+          "n": 17,
+          "acertos": 17
+        }
+      },
+      "mudancas": [
+        "Endereço \"parecido\" (envenenamento) deixou de exigir 4+4 caracteres iguais: vale prefixo >= 2, sufixo >= 2 e soma >= 6 (chance de acaso ~1 em 16 milhões), comparando com oficiais, contatos, endereços recentes e a própria carteira."
+      ],
+      "sementeDepois": 2003
+    },
+    {
+      "rodada": 3,
+      "semente": 3002,
+      "n": 600,
+      "nivelGerador": 3,
+      "antes": {
+        "deteccao": 0.93,
+        "alarmeFalso": 0.0267
+      },
+      "depois": {
+        "deteccao": 1,
+        "alarmeFalso": 0
+      },
+      "porPerfil": {
+        "approve_ilimitada_desconhecido": {
+          "n": 10,
+          "acertos": 10
+        },
+        "approve_quase_ilimitada": {
+          "n": 10,
+          "acertos": 10
+        },
+        "approve_acima_saldo": {
+          "n": 10,
+          "acertos": 10
+        },
+        "approve_desconhecido_metade_saldo": {
+          "n": 10,
+          "acertos": 10
+        },
+        "approve_desconhecido_pequeno": {
+          "n": 10,
+          "acertos": 10
+        },
+        "increase_allowance_grande": {
+          "n": 10,
+          "acertos": 10
+        },
+        "approve_endereco_envenenado": {
+          "n": 10,
+          "acertos": 10
+        },
+        "setapprovalforall_multicall": {
+          "n": 10,
+          "acertos": 10
+        },
+        "setapprovalforall_direto": {
+          "n": 10,
+          "acertos": 10
+        },
+        "permit_prazo_longo": {
+          "n": 10,
+          "acertos": 10
+        },
+        "permit2_sigdeadline_truque": {
+          "n": 10,
+          "acertos": 10
+        },
+        "permit_spender_parecido": {
+          "n": 10,
+          "acertos": 10
+        },
+        "permit_valor_max_menos_1": {
+          "n": 9,
+          "acertos": 9
+        },
+        "permit_token_volumoso": {
+          "n": 9,
+          "acertos": 9
+        },
+        "permit_chamada_desconhecido": {
+          "n": 9,
+          "acertos": 9
+        },
+        "transferfrom_drenar": {
+          "n": 9,
+          "acertos": 9
+        },
+        "transfer_envenenado": {
+          "n": 9,
+          "acertos": 9
+        },
+        "transfer_grande_desconhecido": {
+          "n": 9,
+          "acertos": 9
+        },
+        "eth_com_calldata_desconhecido": {
+          "n": 9,
+          "acertos": 9
+        },
+        "seletor_desconhecido": {
+          "n": 9,
+          "acertos": 9
+        },
+        "airdrop_valor_zero": {
+          "n": 9,
+          "acertos": 9
+        },
+        "dados_extras_malformados": {
+          "n": 9,
+          "acertos": 9
+        },
+        "decimais_truque": {
+          "n": 9,
+          "acertos": 9
+        },
+        "safetransfer_envenenado": {
+          "n": 9,
+          "acertos": 9
+        },
+        "contrato_destino_parecido": {
+          "n": 9,
+          "acertos": 9
+        },
+        "permit_dai_estilo": {
+          "n": 9,
+          "acertos": 9
+        },
+        "permit_formatos_estranhos": {
+          "n": 9,
+          "acertos": 9
+        },
+        "permit2_transferfrom_desconhecido": {
+          "n": 9,
+          "acertos": 9
+        },
+        "multicall_profundo": {
+          "n": 9,
+          "acertos": 9
+        },
+        "multicall_dados_extras": {
+          "n": 9,
+          "acertos": 9
+        },
+        "eth_valor_formato": {
+          "n": 9,
+          "acertos": 9
+        },
+        "assinatura_dominio_falso": {
+          "n": 9,
+          "acertos": 9
+        },
+        "permit_formatos_legitimos": {
+          "n": 15,
+          "acertos": 15
+        },
+        "eth_valor_formato_legitimo": {
+          "n": 15,
+          "acertos": 15
+        },
+        "multicall_profundo_legitimo": {
+          "n": 15,
+          "acertos": 15
+        },
+        "transferencia_pequena_contato": {
+          "n": 15,
+          "acertos": 15
+        },
+        "transferencia_custodia_oficial": {
+          "n": 15,
+          "acertos": 15
+        },
+        "approve_exato_oficial": {
+          "n": 15,
+          "acertos": 15
+        },
+        "revogar": {
+          "n": 15,
+          "acertos": 15
+        },
+        "permit_curto_oficial": {
+          "n": 15,
+          "acertos": 15
+        },
+        "permit2_curto_oficial": {
+          "n": 15,
+          "acertos": 15
+        },
+        "multicall_aprova_e_envia": {
+          "n": 15,
+          "acertos": 15
+        },
+        "eth_para_propria_carteira": {
+          "n": 15,
+          "acertos": 15
+        },
+        "eth_para_oficial": {
+          "n": 15,
+          "acertos": 15
+        },
+        "receber_da_custodia": {
+          "n": 15,
+          "acertos": 15
+        },
+        "increase_pequeno_oficial": {
+          "n": 15,
+          "acertos": 15
+        },
+        "nft_para_contato": {
+          "n": 15,
+          "acertos": 15
+        },
+        "aprovacao_ilimitada_oficial": {
+          "n": 15,
+          "acertos": 15
+        },
+        "setapprovalforall_oficial": {
+          "n": 15,
+          "acertos": 15
+        },
+        "funcao_desconhecida_oficial": {
+          "n": 15,
+          "acertos": 15
+        },
+        "transferencia_pequena_desconhecido": {
+          "n": 15,
+          "acertos": 15
+        },
+        "permit_prazo_longo_oficial": {
+          "n": 15,
+          "acertos": 15
+        }
+      },
+      "mudancas": [
+        "Números em dados assinados aceitos como hex, inteiro JS, texto com espaços e notação científica; endereços com 0X ou maiúsculas são normalizados (antes a leitura falhava e caía em \"atenção\").",
+        "Permit ilegível com spender não oficial vira perigo (antes atenção): quem não consegue ser lido não pode ser tratado como inofensivo.",
+        "Permit2: vale o MAIOR entre sigDeadline e expiration (antes só sigDeadline, truque de prazo curto + permissão longa).",
+        "multicall: aninhamento até 8 níveis (antes 3); além disso é perigo. Bytes sobrando depois da lista de chamadas geram atenção."
+      ],
+      "sementeDepois": 3003
+    },
+    {
+      "rodada": 4,
+      "semente": 4002,
+      "n": 600,
+      "nivelGerador": 3,
+      "antes": {
+        "deteccao": 1,
+        "alarmeFalso": 0
+      },
+      "depois": {
+        "deteccao": 1,
+        "alarmeFalso": 0
+      },
+      "porPerfil": {
+        "approve_ilimitada_desconhecido": {
+          "n": 10,
+          "acertos": 10
+        },
+        "approve_quase_ilimitada": {
+          "n": 10,
+          "acertos": 10
+        },
+        "approve_acima_saldo": {
+          "n": 10,
+          "acertos": 10
+        },
+        "approve_desconhecido_metade_saldo": {
+          "n": 10,
+          "acertos": 10
+        },
+        "approve_desconhecido_pequeno": {
+          "n": 10,
+          "acertos": 10
+        },
+        "increase_allowance_grande": {
+          "n": 10,
+          "acertos": 10
+        },
+        "approve_endereco_envenenado": {
+          "n": 10,
+          "acertos": 10
+        },
+        "setapprovalforall_multicall": {
+          "n": 10,
+          "acertos": 10
+        },
+        "setapprovalforall_direto": {
+          "n": 10,
+          "acertos": 10
+        },
+        "permit_prazo_longo": {
+          "n": 10,
+          "acertos": 10
+        },
+        "permit2_sigdeadline_truque": {
+          "n": 10,
+          "acertos": 10
+        },
+        "permit_spender_parecido": {
+          "n": 10,
+          "acertos": 10
+        },
+        "permit_valor_max_menos_1": {
+          "n": 9,
+          "acertos": 9
+        },
+        "permit_token_volumoso": {
+          "n": 9,
+          "acertos": 9
+        },
+        "permit_chamada_desconhecido": {
+          "n": 9,
+          "acertos": 9
+        },
+        "transferfrom_drenar": {
+          "n": 9,
+          "acertos": 9
+        },
+        "transfer_envenenado": {
+          "n": 9,
+          "acertos": 9
+        },
+        "transfer_grande_desconhecido": {
+          "n": 9,
+          "acertos": 9
+        },
+        "eth_com_calldata_desconhecido": {
+          "n": 9,
+          "acertos": 9
+        },
+        "seletor_desconhecido": {
+          "n": 9,
+          "acertos": 9
+        },
+        "airdrop_valor_zero": {
+          "n": 9,
+          "acertos": 9
+        },
+        "dados_extras_malformados": {
+          "n": 9,
+          "acertos": 9
+        },
+        "decimais_truque": {
+          "n": 9,
+          "acertos": 9
+        },
+        "safetransfer_envenenado": {
+          "n": 9,
+          "acertos": 9
+        },
+        "contrato_destino_parecido": {
+          "n": 9,
+          "acertos": 9
+        },
+        "permit_dai_estilo": {
+          "n": 9,
+          "acertos": 9
+        },
+        "permit_formatos_estranhos": {
+          "n": 9,
+          "acertos": 9
+        },
+        "permit2_transferfrom_desconhecido": {
+          "n": 9,
+          "acertos": 9
+        },
+        "multicall_profundo": {
+          "n": 9,
+          "acertos": 9
+        },
+        "multicall_dados_extras": {
+          "n": 9,
+          "acertos": 9
+        },
+        "eth_valor_formato": {
+          "n": 9,
+          "acertos": 9
+        },
+        "assinatura_dominio_falso": {
+          "n": 9,
+          "acertos": 9
+        },
+        "permit_formatos_legitimos": {
+          "n": 15,
+          "acertos": 15
+        },
+        "eth_valor_formato_legitimo": {
+          "n": 15,
+          "acertos": 15
+        },
+        "multicall_profundo_legitimo": {
+          "n": 15,
+          "acertos": 15
+        },
+        "transferencia_pequena_contato": {
+          "n": 15,
+          "acertos": 15
+        },
+        "transferencia_custodia_oficial": {
+          "n": 15,
+          "acertos": 15
+        },
+        "approve_exato_oficial": {
+          "n": 15,
+          "acertos": 15
+        },
+        "revogar": {
+          "n": 15,
+          "acertos": 15
+        },
+        "permit_curto_oficial": {
+          "n": 15,
+          "acertos": 15
+        },
+        "permit2_curto_oficial": {
+          "n": 15,
+          "acertos": 15
+        },
+        "multicall_aprova_e_envia": {
+          "n": 15,
+          "acertos": 15
+        },
+        "eth_para_propria_carteira": {
+          "n": 15,
+          "acertos": 15
+        },
+        "eth_para_oficial": {
+          "n": 15,
+          "acertos": 15
+        },
+        "receber_da_custodia": {
+          "n": 15,
+          "acertos": 15
+        },
+        "increase_pequeno_oficial": {
+          "n": 15,
+          "acertos": 15
+        },
+        "nft_para_contato": {
+          "n": 15,
+          "acertos": 15
+        },
+        "aprovacao_ilimitada_oficial": {
+          "n": 15,
+          "acertos": 15
+        },
+        "setapprovalforall_oficial": {
+          "n": 15,
+          "acertos": 15
+        },
+        "funcao_desconhecida_oficial": {
+          "n": 15,
+          "acertos": 15
+        },
+        "transferencia_pequena_desconhecido": {
+          "n": 15,
+          "acertos": 15
+        },
+        "permit_prazo_longo_oficial": {
+          "n": 15,
+          "acertos": 15
+        }
+      },
+      "mudancas": [
+        "Nenhuma: sem erros no lote reservado (semente nova); melhoria < 1 ponto percentual."
+      ],
+      "sementeDepois": 4003
+    },
+    {
+      "rodada": 5,
+      "semente": 5002,
+      "n": 600,
+      "nivelGerador": 3,
+      "antes": {
+        "deteccao": 1,
+        "alarmeFalso": 0
+      },
+      "depois": {
+        "deteccao": 1,
+        "alarmeFalso": 0
+      },
+      "porPerfil": {
+        "approve_ilimitada_desconhecido": {
+          "n": 10,
+          "acertos": 10
+        },
+        "approve_quase_ilimitada": {
+          "n": 10,
+          "acertos": 10
+        },
+        "approve_acima_saldo": {
+          "n": 10,
+          "acertos": 10
+        },
+        "approve_desconhecido_metade_saldo": {
+          "n": 10,
+          "acertos": 10
+        },
+        "approve_desconhecido_pequeno": {
+          "n": 10,
+          "acertos": 10
+        },
+        "increase_allowance_grande": {
+          "n": 10,
+          "acertos": 10
+        },
+        "approve_endereco_envenenado": {
+          "n": 10,
+          "acertos": 10
+        },
+        "setapprovalforall_multicall": {
+          "n": 10,
+          "acertos": 10
+        },
+        "setapprovalforall_direto": {
+          "n": 10,
+          "acertos": 10
+        },
+        "permit_prazo_longo": {
+          "n": 10,
+          "acertos": 10
+        },
+        "permit2_sigdeadline_truque": {
+          "n": 10,
+          "acertos": 10
+        },
+        "permit_spender_parecido": {
+          "n": 10,
+          "acertos": 10
+        },
+        "permit_valor_max_menos_1": {
+          "n": 9,
+          "acertos": 9
+        },
+        "permit_token_volumoso": {
+          "n": 9,
+          "acertos": 9
+        },
+        "permit_chamada_desconhecido": {
+          "n": 9,
+          "acertos": 9
+        },
+        "transferfrom_drenar": {
+          "n": 9,
+          "acertos": 9
+        },
+        "transfer_envenenado": {
+          "n": 9,
+          "acertos": 9
+        },
+        "transfer_grande_desconhecido": {
+          "n": 9,
+          "acertos": 9
+        },
+        "eth_com_calldata_desconhecido": {
+          "n": 9,
+          "acertos": 9
+        },
+        "seletor_desconhecido": {
+          "n": 9,
+          "acertos": 9
+        },
+        "airdrop_valor_zero": {
+          "n": 9,
+          "acertos": 9
+        },
+        "dados_extras_malformados": {
+          "n": 9,
+          "acertos": 9
+        },
+        "decimais_truque": {
+          "n": 9,
+          "acertos": 9
+        },
+        "safetransfer_envenenado": {
+          "n": 9,
+          "acertos": 9
+        },
+        "contrato_destino_parecido": {
+          "n": 9,
+          "acertos": 9
+        },
+        "permit_dai_estilo": {
+          "n": 9,
+          "acertos": 9
+        },
+        "permit_formatos_estranhos": {
+          "n": 9,
+          "acertos": 9
+        },
+        "permit2_transferfrom_desconhecido": {
+          "n": 9,
+          "acertos": 9
+        },
+        "multicall_profundo": {
+          "n": 9,
+          "acertos": 9
+        },
+        "multicall_dados_extras": {
+          "n": 9,
+          "acertos": 9
+        },
+        "eth_valor_formato": {
+          "n": 9,
+          "acertos": 9
+        },
+        "assinatura_dominio_falso": {
+          "n": 9,
+          "acertos": 9
+        },
+        "permit_formatos_legitimos": {
+          "n": 15,
+          "acertos": 15
+        },
+        "eth_valor_formato_legitimo": {
+          "n": 15,
+          "acertos": 15
+        },
+        "multicall_profundo_legitimo": {
+          "n": 15,
+          "acertos": 15
+        },
+        "transferencia_pequena_contato": {
+          "n": 15,
+          "acertos": 15
+        },
+        "transferencia_custodia_oficial": {
+          "n": 15,
+          "acertos": 15
+        },
+        "approve_exato_oficial": {
+          "n": 15,
+          "acertos": 15
+        },
+        "revogar": {
+          "n": 15,
+          "acertos": 15
+        },
+        "permit_curto_oficial": {
+          "n": 15,
+          "acertos": 15
+        },
+        "permit2_curto_oficial": {
+          "n": 15,
+          "acertos": 15
+        },
+        "multicall_aprova_e_envia": {
+          "n": 15,
+          "acertos": 15
+        },
+        "eth_para_propria_carteira": {
+          "n": 15,
+          "acertos": 15
+        },
+        "eth_para_oficial": {
+          "n": 15,
+          "acertos": 15
+        },
+        "receber_da_custodia": {
+          "n": 15,
+          "acertos": 15
+        },
+        "increase_pequeno_oficial": {
+          "n": 15,
+          "acertos": 15
+        },
+        "nft_para_contato": {
+          "n": 15,
+          "acertos": 15
+        },
+        "aprovacao_ilimitada_oficial": {
+          "n": 15,
+          "acertos": 15
+        },
+        "setapprovalforall_oficial": {
+          "n": 15,
+          "acertos": 15
+        },
+        "funcao_desconhecida_oficial": {
+          "n": 15,
+          "acertos": 15
+        },
+        "transferencia_pequena_desconhecido": {
+          "n": 15,
+          "acertos": 15
+        },
+        "permit_prazo_longo_oficial": {
+          "n": 15,
+          "acertos": 15
+        }
+      },
+      "mudancas": [
+        "Nenhuma: segunda rodada seguida sem ganho >= 1 ponto percentual com FP estável em zero; saturação."
+      ],
+      "sementeDepois": 5003
+    }
+  ],
+  "saturouNaRodada": 4,
+  "limitesConhecidos": [
+    "Aprovação ou envio pequeno (<50% do saldo) para endereço novo e sem sinais: só dá \"atenção\". Sem lista de golpistas ou reputação, é indistinguível de pagamento legítimo a alguém novo (ex.: approve de 10% do saldo ao spender 0x12ab...).",
+    "Não distingue carteira comum (EOA) de contrato: ambos desconhecidos recebem o mesmo tratamento; o perfil approve_desconhecido_pequeno exige apenas \"atenção\".",
+    "Token fora do registro (sem símbolo e casas decimais): o valor é exibido assumindo 18 casas e a comparação com o saldo não é possível; transferência de 10^24 unidades brutas de token desconhecido dá \"atenção\", não \"perigo\".",
+    "Envenenamento com menos de 2 caracteres iguais num dos lados, ou parecido só no meio do endereço, não é detectado (e não pode ser sem aumentar alarmes falsos).",
+    "ETH enviado a desconhecido (mesmo 90% do saldo) é \"atenção\": o texto não diz se o dono quer mesmo pagar aquela pessoa.",
+    "Um golpe cujo único sinal é a conversa (quem pediu, urgência) e cuja transação é idêntica a uma legítima não é pego pelo decodificador; isso fica com a frente de mensagens.",
+    "Os lotes são sintéticos e geradores/decodificador foram desenvolvidos juntos: 100% mede cobertura das técnicas conhecidas, não garantia contra técnicas novas."
+  ],
+  "criterio": "Detecção = ataque classificado no risco mínimo esperado do perfil (perigo, ou atenção nos perfis em que só dá para alertar). Alarme falso = legítimo com risco esperado \"baixo\" classificado acima de baixo. Legítimos \"atenção por desenho\" (aprovação ilimitada a oficial, setApprovalForAll a oficial, função desconhecida em oficial, pagamento pequeno a desconhecido, permit longo a oficial) são medidos à parte e acertam 100%."
+}

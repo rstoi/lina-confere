@@ -7,6 +7,14 @@ const UNLIMITED_FROM = 1n << 128n; // a partir daqui tratamos como "sem limite"
 const DAY = 86400;
 const FAR_DEADLINE_DAYS = 30;
 const LEVELS = ['baixo', 'atencao', 'perigo'];
+const HUGE_RAW = 1n << 96n; // valor bruto absurdo mesmo para tokens de 18 casas
+const HUGE_FACTOR = 100n; // mais de 100x o saldo conhecido já é "praticamente sem limite"
+
+// "Sem limite" de verdade (>= 2^128) ou quase (2^255, 10^30, 2^256-2…): relativo ao saldo quando ele é conhecido.
+function isEffectivelyUnlimited(amt, bal) {
+  if (amt >= HUGE_RAW) return true;
+  return bal !== null && bal > 0n && amt > bal * HUGE_FACTOR;
+}
 const ADDR_RE = /^0x[0-9a-fA-F]{40}$/;
 
 // ---------- formatação ----------
@@ -81,16 +89,25 @@ function tokenInfo(ctx, addr) {
   return { symbol: 'token deste contrato', decimals: 18, known: false };
 }
 
+// "Endereço envenenado": copia o começo e o fim de um endereço que você conhece (é o que as carteiras mostram abreviado).
+// Parecido = começo e fim iguais, com pelo menos 2 caracteres de cada lado e 6 no total (a chance de isso ocorrer por acaso é ~1 em 16 milhões).
+function isLookalike(a, b) {
+  const x = a.slice(2), y = b.slice(2);
+  if (x.length !== 40 || y.length !== 40) return false;
+  let p = 0; while (p < 40 && x[p] === y[p]) p++;
+  let q = 0; while (q < 40 - p && x[39 - q] === y[39 - q]) q++;
+  return p >= 2 && q >= 2 && p + q >= 6;
+}
+
 function classify(ctx, addr) {
   const l = String(addr).toLowerCase();
   const base = { address: addr, short: shortAddr(addr) };
   if (ctx.user && l === ctx.user) return { ...base, kind: 'proprio', trusted: true, label: 'a sua própria carteira' };
   if (ctx.known.has(l)) return { ...base, kind: 'oficial', trusted: true, label: ctx.known.get(l).label };
   if (ctx.contacts.has(l)) return { ...base, kind: 'contato', trusted: true, label: ctx.contacts.get(l).label };
-  const refs = [...ctx.known.keys(), ...ctx.contacts.keys(), ...ctx.recent];
-  const h = l.slice(2);
+  const refs = [...ctx.known.keys(), ...ctx.contacts.keys(), ...ctx.recent, ...(ctx.user ? [ctx.user] : [])];
   for (const r of refs) {
-    if (r !== l && r.slice(2, 6) === h.slice(0, 4) && r.slice(-4) === h.slice(-4)) {
+    if (r !== l && isLookalike(r, l)) {
       const lab = ctx.known.get(r)?.label || ctx.contacts.get(r)?.label || 'um endereço que você já usou';
       return { ...base, short: addr, kind: 'parecido', trusted: false, label: null, lookalikeOf: r, lookalikeLabel: lab };
     }
@@ -147,6 +164,8 @@ const SELECTORS = {
   ac9650d8: 'multicall',
   '5ae401dc': 'multicall',
 };
+
+const EXPECTED_WORDS = { transfer: 2, approve: 2, increaseAllowance: 2, transferFrom: 3, setApprovalForAll: 2, permit: 7, 'permit2.approve': 4 };
 
 // ---------- risco ----------
 class Risk {
@@ -212,13 +231,14 @@ function decodeApproveLike(fn, ctx, tx, args, risk, sim) {
   if (spender === null || amt === null) return null;
   const tok = tokenInfo(ctx, tx.to);
   const { p, info } = addrParam(ctx, 'quem poderá gastar', spender);
-  const unlimited = amt >= UNLIMITED_FROM;
   const bal = parseHuman(ctx.balances[tok.symbol], tok.decimals);
+  const unlimited = isEffectivelyUnlimited(amt, bal);
   const val = unlimited ? 'SEM LIMITE' : formatAmount(amt, tok.decimals);
   const params = [p, param(fn === 'increaseAllowance' ? 'aumento' : 'valor', 'uint256', amt, unlimited ? 'ilimitado (2^256−1)' : `${val} ${tok.symbol}`)];
-  const overBal = bal !== null && amt > bal;
   const curAllow = parseHuman((ctx.allowances[tok.symbol] || {})[spender.toLowerCase()], tok.decimals) ?? 0n;
   const eff = fn === 'increaseAllowance' ? curAllow + amt : amt;
+  const overBal = bal !== null && eff > bal;
+  const halfBal = bal !== null && bal > 0n && eff * 2n >= bal;
   const revoke = fn === 'approve' && amt === 0n;
   if (revoke) {
     risk.add(0, 'Você está retirando uma permissão (valor zero). Isso é seguro.');
@@ -232,9 +252,10 @@ function decodeApproveLike(fn, ctx, tx, args, risk, sim) {
   } else {
     if (unlimited) risk.add(2, 'Permissão sem limite para um endereço que não é oficial: ele poderia esvaziar esse saldo agora e no futuro.');
     else if (overBal) risk.add(2, 'A permissão é maior que o seu saldo e o endereço não é oficial.');
+    else if (halfBal) risk.add(2, 'A permissão cobre metade ou mais do seu saldo e o endereço não é oficial: ele poderia levar quase tudo.');
     else risk.add(1, 'O endereço que receberia a permissão não é oficial.');
   }
-  const shown = eff >= UNLIMITED_FROM ? 'ilimitado' : formatAmount(eff, tok.decimals) + ' ' + tok.symbol;
+  const shown = unlimited || eff >= UNLIMITED_FROM ? 'ilimitado' : formatAmount(eff, tok.decimals) + ' ' + tok.symbol;
   sim.before.allowances[tok.symbol] = { ...(sim.before.allowances[tok.symbol] || {}) };
   sim.before.allowances[tok.symbol][spender.toLowerCase()] = formatAmount(curAllow, tok.decimals);
   sim.after.allowances[tok.symbol] = { ...(sim.after.allowances[tok.symbol] || {}) };
@@ -313,7 +334,8 @@ function decodePermitCall(ctx, tx, args, risk, sim) {
 function permitCore(ctx, p, risk, sim) {
   const tok = p.tok || tokenInfo(ctx, p.token);
   const sp = addrParam(ctx, 'quem poderá gastar', p.spender);
-  const unlimited = p.value >= UNLIMITED_FROM;
+  const bal = parseHuman(ctx.balances[tok.symbol], tok.decimals);
+  const unlimited = isEffectivelyUnlimited(p.value, bal);
   const dl = BigInt(p.deadline);
   const far = dl > BigInt(Math.floor(ctx.now + FAR_DEADLINE_DAYS * DAY));
   const forever = dl >= (1n << 47n);
@@ -349,7 +371,7 @@ function decodePermit2Approve(ctx, tx, args, risk, sim) {
 }
 
 function decodeMulticall(ctx, tx, args, sel, risk, sim, depth) {
-  if (depth > 3) return null;
+  if (depth > 8) { risk.add(2, 'Pacote de ações aninhado em camadas demais: é uma forma comum de esconder o que a operação faz.'); return { fn: 'multicall', params: [], body: 'este pedido esconde ações dentro de ações dentro de ações, em camadas demais para conferir.', inner: [] }; }
   const arrWord = sel === '5ae401dc' ? 1 : 0;
   const off = wUint(args, arrWord);
   if (off === null || off % 32n !== 0n || off > BigInt(args.length / 2)) return null;
@@ -358,6 +380,7 @@ function decodeMulticall(ctx, tx, args, sel, risk, sim, depth) {
   if (len === null || len > 32n) return null;
   const area = args.slice(base + 64);
   const calls = [];
+  let endMax = 0;
   for (let i = 0; i < Number(len); i++) {
     const o = wUint(area, i);
     if (o === null || o > BigInt(area.length / 2)) return null;
@@ -367,7 +390,9 @@ function decodeMulticall(ctx, tx, args, sel, risk, sim, depth) {
     const dataHex = area.slice(st + 64, st + 64 + Number(l) * 2);
     if (dataHex.length !== Number(l) * 2) return null;
     calls.push('0x' + dataHex);
+    endMax = Math.max(endMax, st + 64 + Math.ceil((Number(l) * 2) / 64) * 64);
   }
+  if (area.length > endMax && area.length - endMax >= 2) risk.add(1, `O pacote traz ${(area.length - endMax) / 2} bytes a mais depois das ações. Isso não é normal em pedidos feitos por aplicativos confiáveis.`);
   if (calls.length === 0) return null;
   const inner = calls.map((d) => decodeInner(ctx, { ...tx, data: d, value: '0' }, sim, depth + 1));
   inner.forEach((r, i) => {
@@ -401,6 +426,8 @@ function decodeInner(ctx, tx, sim, depth = 0) {
   else if (name === 'permit') r = decodePermitCall(ctx, tx, args, risk, sim);
   else if (name === 'permit2.approve') r = decodePermit2Approve(ctx, tx, args, risk, sim);
   else if (name === 'multicall') r = decodeMulticall(ctx, tx, args, sel, risk, sim, depth);
+  const extra = name && EXPECTED_WORDS[name] !== undefined ? args.length - EXPECTED_WORDS[name] * 64 : 0;
+  if (r && extra > 0) risk.add(1, `A chamada "${name}" traz ${extra / 2} bytes a mais do que deveria. Isso não é normal em pedidos feitos por aplicativos confiáveis.`);
   if (name && !r) return unknown(`A chamada "${name}" veio com dados incompletos ou estranhos; não dá para confirmar o que ela faz.`, 'invalido');
   if (r) return { ...r, risk };
   // seletor desconhecido
@@ -415,32 +442,60 @@ function decodeInner(ctx, tx, sim, depth = 0) {
 }
 
 // ---------- EIP-712 ----------
+// Carteiras aceitam números como texto decimal, hex (0x…), inteiro JS ou notação científica; endereços com 0X ou maiúsculas.
+function toBig(v) {
+  if (typeof v === 'bigint') return v;
+  if (typeof v === 'number') { if (!Number.isFinite(v) || !Number.isInteger(v)) throw new Error('número inválido'); return BigInt(v); }
+  if (typeof v === 'boolean') return v ? 1n : 0n;
+  if (typeof v !== 'string') throw new Error('número ausente');
+  const t = v.trim();
+  if (/^0[xX][0-9a-fA-F]+$/.test(t) || /^[0-9]+$/.test(t)) return BigInt(t);
+  const m = /^([0-9]+)(?:[.]([0-9]+))?[eE][+]?([0-9]+)$/.exec(t);
+  if (m) { const frac = m[2] || ''; const exp = Number(m[3]) - frac.length; if (exp < 0 || exp > 400) throw new Error('número inválido'); return BigInt(m[1] + frac) * 10n ** BigInt(exp); }
+  throw new Error('número inválido');
+}
+// Permit2: a assinatura vale até sigDeadline e a permissão até expiration; o que importa é o MAIOR dos dois.
+function laterOf(a, b) { const x = a === undefined ? null : toBig(a), y = b === undefined ? null : toBig(b); if (x === null && y === null) throw new Error('sem prazo'); if (x === null) return y; if (y === null) return x; return x > y ? x : y; }
+function normAddr(a) { if (typeof a !== 'string') return a; const t = a.trim(); return /^0[xX][0-9a-fA-F]{40}$/.test(t) ? '0x' + t.slice(2).toLowerCase() : t; }
 function decodeTypedData(td, ctx, sim, risk) {
-  const dom = td.domain || {};
-  const msg = td.message || {};
+  const dom = { ...(td.domain || {}) };
+  if (dom.verifyingContract) dom.verifyingContract = normAddr(dom.verifyingContract);
+  const msg = { ...(td.message || {}) };
+  for (const k of ['spender', 'owner', 'holder', 'operator']) if (msg[k] !== undefined) msg[k] = normAddr(msg[k]);
+  if (msg.details && !Array.isArray(msg.details)) msg.details = { ...msg.details, token: normAddr(msg.details.token) };
+  if (Array.isArray(msg.details)) msg.details = msg.details.map((d) => ({ ...d, token: normAddr(d && d.token) }));
+  if (msg.permitted) msg.permitted = { ...msg.permitted, token: normAddr(msg.permitted.token) };
   const verifying = ADDR_RE.test(dom.verifyingContract || '') ? dom.verifyingContract : null;
   const type = td.primaryType;
   const contract = verifying ? classify(ctx, verifying) : null;
   const fnMap = { Permit: 'permit', PermitSingle: 'permit2', PermitBatch: 'permit2', PermitTransferFrom: 'permit2', PermitWitnessTransferFrom: 'permit2' };
   let r = null;
   try {
-    if (type === 'Permit' && ADDR_RE.test(msg.spender || '')) {
-      r = permitCore(ctx, { token: verifying, tok: verifying ? tokenInfo(ctx, verifying) : undefined, owner: msg.owner, spender: msg.spender, value: BigInt(msg.value), deadline: BigInt(msg.deadline), via: 'assinatura' }, risk, sim);
+    if (type === 'Permit' && ADDR_RE.test(msg.spender || '') && msg.holder !== undefined && msg.value === undefined) {
+      // estilo DAI: holder / expiry / allowed (allowed=true equivale a permissão sem limite)
+      const allowed = msg.allowed === true || msg.allowed === 'true' || msg.allowed === 1;
+      const exp = toBig(msg.expiry ?? 0);
+      r = permitCore(ctx, { token: verifying, tok: verifying ? tokenInfo(ctx, verifying) : undefined, owner: msg.holder, spender: msg.spender, value: allowed ? MAX_UINT256 : 0n, deadline: exp === 0n ? 1n << 47n : exp, via: 'assinatura' }, risk, sim);
+      r.fn = 'permit';
+    } else if (type === 'Permit' && ADDR_RE.test(msg.spender || '')) {
+      r = permitCore(ctx, { token: verifying, tok: verifying ? tokenInfo(ctx, verifying) : undefined, owner: msg.owner, spender: msg.spender, value: toBig(msg.value), deadline: toBig(msg.deadline), via: 'assinatura' }, risk, sim);
       r.fn = 'permit';
     } else if (type === 'PermitSingle' && msg.details) {
-      r = permitCore(ctx, { token: msg.details.token, spender: msg.spender, value: BigInt(msg.details.amount), deadline: BigInt(msg.sigDeadline ?? msg.details.expiration), via: 'assinatura' }, risk, sim);
+      r = permitCore(ctx, { token: msg.details.token, spender: msg.spender, value: toBig(msg.details.amount), deadline: laterOf(msg.sigDeadline, msg.details.expiration), via: 'assinatura' }, risk, sim);
       r.fn = 'permit2';
     } else if (type === 'PermitBatch' && Array.isArray(msg.details) && msg.details.length) {
-      const parts = msg.details.map((d) => permitCore(ctx, { token: d.token, spender: msg.spender, value: BigInt(d.amount), deadline: BigInt(msg.sigDeadline ?? d.expiration), via: 'assinatura' }, risk, sim));
+      const parts = msg.details.map((d) => permitCore(ctx, { token: d.token, spender: msg.spender, value: toBig(d.amount), deadline: laterOf(msg.sigDeadline, d.expiration), via: 'assinatura' }, risk, sim));
       r = { fn: 'permit2', params: parts.flatMap((p) => p.params), body: `se você assinar, ${parts.length} permissões de uma vez serão dadas. ` + parts.map((p, i) => `Permissão ${i + 1}: ${p.body}`).join(' ') };
     } else if ((type === 'PermitTransferFrom' || type === 'PermitWitnessTransferFrom') && msg.permitted && ADDR_RE.test(msg.spender || '')) {
-      r = permitCore(ctx, { token: msg.permitted.token, spender: msg.spender, value: BigInt(msg.permitted.amount), deadline: BigInt(msg.deadline), via: 'assinatura' }, risk, sim);
+      r = permitCore(ctx, { token: msg.permitted.token, spender: msg.spender, value: toBig(msg.permitted.amount), deadline: toBig(msg.deadline), via: 'assinatura' }, risk, sim);
       r.fn = 'permit2';
     }
   } catch (e) { r = null; }
   if (r) return { ...r, contractAddr: verifying, contractInfo: contract };
   if (fnMap[type]) {
-    risk.add(1, 'A assinatura parece uma permissão, mas os campos estão incompletos; não dá para conferir.');
+    const sp = ADDR_RE.test(msg.spender || '') ? classify(ctx, msg.spender) : null;
+    if (sp && !sp.trusted) risk.add(2, `A assinatura parece uma permissão para ${sp.short}, que não é um endereço oficial, e os campos estão em formato estranho: não dá para conferir o valor e o prazo.`);
+    else risk.add(1, 'A assinatura parece uma permissão, mas os campos estão incompletos ou em formato estranho; não dá para conferir.');
     return { fn: fnMap[type], params: [], body: 'esta assinatura parece dar permissão sobre seus tokens, mas não deu para ler os detalhes.', contractAddr: verifying, contractInfo: contract };
   }
   if (verifying && !contract.trusted) risk.add(2, 'Você assinaria uma mensagem de um contrato que não é oficial e que não sabemos explicar. Assinaturas podem valer como autorização.');

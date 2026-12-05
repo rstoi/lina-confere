@@ -49,7 +49,9 @@ export function createApp({ mode = process.env.LAB_MODE || 'corrigido', secret }
 
   const honeypot = []; // eventos nas iscas
   const alerts = []; // registro de tentativas suspeitas (só no modo corrigido)
-  const failures = new Map(); // lockout por usuário
+  const failures = new Map(); // bloqueio por usuário+origem (o atacante não tranca a vítima)
+  const misses = new Map(); // tentativas em IDs inexistentes (enumeração)
+  const userFails = new Map(); // contagem global por usuário, só para alerta
   const buckets = new Map(); // rate limit por IP
   const alert = (type, detail) => { if (fixed) alerts.push({ ts: new Date().toISOString(), type, detail }); };
 
@@ -69,10 +71,10 @@ export function createApp({ mode = process.env.LAB_MODE || 'corrigido', secret }
     const m = /(?:^|;\s*)sid=([^;]+)/.exec(req.headers.cookie || '') || /^Bearer (.+)$/.exec(req.headers.authorization || '');
     if (!m) return null;
     const [b, s] = m[1].split('.');
-    if (!b || !s) return null;
+    if (!b || !s) { alert('sessao_adulterada', `token malformado de ${req.socket.remoteAddress}`); return null; }
     const exp = crypto.createHmac('sha256', SECRET).update(b).digest('base64url');
-    if (exp.length !== s.length || !crypto.timingSafeEqual(Buffer.from(exp), Buffer.from(s))) return null;
-    const p = JSON.parse(Buffer.from(b, 'base64url').toString());
+    if (exp.length !== s.length || !crypto.timingSafeEqual(Buffer.from(exp), Buffer.from(s))) { alert('sessao_adulterada', `token com assinatura inválida de ${req.socket.remoteAddress}`); return null; }
+    let p; try { p = JSON.parse(Buffer.from(b, 'base64url').toString()); } catch { return null; }
     if (fixed && (!p.exp || p.exp < Date.now())) return null; // sessão expira
     return p;
   }
@@ -98,7 +100,9 @@ export function createApp({ mode = process.env.LAB_MODE || 'corrigido', secret }
     let size = 0; const chunks = [];
     for await (const c of req) { size += c.length; if (size > limit) throw Object.assign(new Error('corpo grande demais'), { code: 413 }); chunks.push(c); }
     const raw = Buffer.concat(chunks).toString();
-    try { return raw ? JSON.parse(raw) : {}; } catch { throw Object.assign(new Error('JSON inválido'), { code: 400 }); }
+    let v; try { v = raw ? JSON.parse(raw) : {}; } catch { throw Object.assign(new Error('JSON inválido'), { code: 400 }); }
+    if (fixed && (v === null || typeof v !== 'object' || Array.isArray(v))) throw Object.assign(new Error('JSON inválido'), { code: 400 });
+    return v || {};
   }
 
   // Validações do modo corrigido
@@ -120,12 +124,18 @@ export function createApp({ mode = process.env.LAB_MODE || 'corrigido', secret }
           // V01: SQL montado por concatenação (injeção) e V04: senha em texto puro, sem limite de tentativas
           user = db.prepare(`SELECT * FROM users WHERE username = '${username}' AND password = '${password}'`).get();
         } else {
-          if (typeof username !== 'string' || typeof password !== 'string' || username.length > 40) return send(res, 400, { erro: 'dados inválidos' });
-          const f = failures.get(username) || { n: 0, until: 0 };
+          if (typeof username !== 'string' || typeof password !== 'string' || username.length > 40) { alert('entrada_suspeita', `login com tipos/tamanho inválidos de ${ip}`); return send(res, 400, { erro: 'dados inválidos' }); }
+          if (/['";]|--|\/\*|\bunion\b|\bor\s+1=1/i.test(username)) alert('injecao', `padrão de injeção no usuário de login, origem ${ip}`);
+          const fkey = `${username}|${ip}`;
+          const f = failures.get(fkey) || { n: 0, until: 0 };
           if (f.until > Date.now()) { alert('lockout', `conta ${username} bloqueada temporariamente`); return send(res, 429, { erro: 'muitas tentativas; aguarde' }); }
           const u = db.prepare('SELECT * FROM users WHERE username = ?').get(username);
-          if (u && checkPassword(password, u.password)) { user = u; failures.delete(username); }
-          else { f.n++; if (f.n >= 5) { f.until = Date.now() + 15 * 60 * 1000; alert('brute_force', `5 falhas de login para ${username}`); } failures.set(username, f); }
+          if (u && checkPassword(password, u.password)) { user = u; failures.delete(fkey); }
+          else {
+            f.n++; if (f.n >= 5) { f.until = Date.now() + 15 * 60 * 1000; alert('brute_force', `5 falhas de login para ${username} a partir de ${ip}`); } failures.set(fkey, f);
+            const g = (userFails.get(username) || 0) + 1; userFails.set(username, g);
+            if (g === 20) alert('ataque_distribuido', `20 falhas de login para ${username} vindas de várias origens: considerar segundo fator`);
+          }
         }
         if (!user) return send(res, 401, { erro: 'usuário ou senha incorretos' });
         const token = sign({ uid: user.id, role: user.role, username: user.username, exp: Date.now() + 30 * 60 * 1000 });
@@ -140,7 +150,7 @@ export function createApp({ mode = process.env.LAB_MODE || 'corrigido', secret }
       if (req.method === 'GET' && m) {
         if (!s) return send(res, 401, { erro: 'faça login' });
         const d = db.prepare('SELECT * FROM docs WHERE id = ?').get(Number(m[1]));
-        if (!d) return send(res, 404, { erro: 'não encontrado' });
+        if (!d) { if (fixed) { const k = 'enum|' + s.uid; const c = (misses.get(k) || 0) + 1; misses.set(k, c); if (c === 5) alert('enumeracao', `usuário ${s.username} procurando muitos documentos inexistentes`); } return send(res, 404, { erro: 'não encontrado' }); }
         if (fixed && d.owner !== s.uid && s.role !== 'admin') { alert('idor', `usuário ${s.username} tentou ler documento ${d.id}`); return send(res, 404, { erro: 'não encontrado' }); }
         return send(res, 200, d);
       }
@@ -150,8 +160,8 @@ export function createApp({ mode = process.env.LAB_MODE || 'corrigido', secret }
         if (!s) return send(res, 401, { erro: 'faça login' });
         const { name = '', type = '', content = '' } = await readBody(req);
         if (fixed) {
-          if (typeof name !== 'string' || !SAFE_NAME.test(name)) return send(res, 400, { erro: 'nome de arquivo inválido' });
-          if (!MAGIC[type] || typeof content !== 'string' || !content.startsWith(MAGIC[type])) return send(res, 415, { erro: 'tipo de arquivo não permitido' });
+          if (typeof name !== 'string' || !SAFE_NAME.test(name)) { if (/[<>\u0000]|\.\.|script|onerror|onload/i.test(String(name))) alert('upload_suspeito', `nome de arquivo malicioso de ${s.username}`); return send(res, 400, { erro: 'nome de arquivo inválido' }); }
+          if (!MAGIC[type] || typeof content !== 'string' || !content.startsWith(MAGIC[type])) { alert('upload_suspeito', `tipo/conteúdo proibido (${String(type).slice(0, 40)}) de ${s.username}`); return send(res, 415, { erro: 'tipo de arquivo não permitido' }); }
           if (content.length > 48 * 1024) return send(res, 413, { erro: 'arquivo grande demais' });
         }
         const r = db.prepare('INSERT INTO docs(owner,name,type,content) VALUES (?,?,?,?)').run(s.uid, name, type, content);
@@ -204,6 +214,7 @@ export function createApp({ mode = process.env.LAB_MODE || 'corrigido', secret }
       return send(res, 404, { erro: 'rota não encontrada' });
     } catch (e) {
       // Modo corrigido não vaza detalhes internos
+      if (e.code === 413) { res.setHeader('Connection', 'close'); res.on('finish', () => req.destroy()); }
       return send(res, e.code || 500, { erro: fixed ? (e.code ? e.message : 'erro interno') : String(e.stack || e) });
     }
   });
@@ -218,7 +229,7 @@ export async function start(mode, port = 0) {
   return { ...app, base, close: () => new Promise((r) => { app.server.closeAllConnections?.(); app.server.close(r); }) };
 }
 
-if (import.meta.url === `file://${process.argv[1].replace(/\\/g, '/')}` || process.argv[1]?.endsWith('app.mjs')) {
+if (process.argv[1]?.endsWith('app.mjs')) {
   const mode = process.env.LAB_MODE || 'corrigido';
   const port = Number(process.env.PORT || 3333);
   start(mode, port).then((a) => console.log(`Registro Glina Fake (${mode}) em ${a.base} — apenas local, dados fictícios.`));
