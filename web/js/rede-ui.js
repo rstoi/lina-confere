@@ -175,7 +175,7 @@ export async function initRede() {
   const drillCard = document.getElementById('drillNew')?.closest('.card');
   if (drillCard && !document.getElementById('relSeguranca')) {
     const card = document.createElement('div'); card.className = 'card'; card.id = 'relSeguranca';
-    card.innerHTML = '<h2>Seu relatório de segurança: você × a rede × o assistente</h2><div id="relSegurancaBox"></div>';
+    card.innerHTML = '<h2>Seu relatório de segurança: você × a rede × o assistente</h2><div id="relSegurancaBox"></div><p style="margin-top:12px"><a class="btn" href="golpe-simulado.html">Treinos de golpe simulado (com seu consentimento)</a></p><p class="small muted">Iscas realistas sobre assuntos do momento que terminam num alerta com casos reais noticiados. Nada do que você digitar é guardado.</p>';
     drillCard.after(card);
   }
   try { initComportamento(document.getElementById('relSegurancaBox')); } catch (e) { console.warn(e); }
