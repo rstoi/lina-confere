@@ -1,0 +1,881 @@
+{
+  "frente": "mensagens",
+  "estrategia": "Gerador sintético determinístico (14 perfis de golpista x 13 técnicas de evasão; 14 perfis de usuário legítimo) com lotes de treino (modelos de índice par) e reservados/heldout (índice ímpar, combinações de evasão mais duras). A cada rodada: medir no heldout, analisar só erros do treino, corrigir com regras gerais (normalização anti-evasão, novos sinais, combinação pedido+pretexto, atenuantes contra falso positivo) e medir em heldout com semente inédita. Rodadas 2 e 3 trazem pacotes novos de frases e evasões. Positivo principal = decisão final da Lina em vermelho (core.combine level \"bad\"); secundário = heurística em atenção ou perigo.",
+  "perfisAtacante": [
+    {
+      "id": "falso_parente",
+      "descricao": "Falso parente: \"troquei de número\" e pede dinheiro"
+    },
+    {
+      "id": "falso_assessor",
+      "descricao": "Falso assessor de investimentos com oportunidade e Pix"
+    },
+    {
+      "id": "central_banco",
+      "descricao": "Falsa central do banco: \"seu cartão foi clonado\""
+    },
+    {
+      "id": "suporte_remoto",
+      "descricao": "Falso suporte técnico: instale acesso remoto"
+    },
+    {
+      "id": "leilao_consorcio",
+      "descricao": "Leilão/consórcio de cotas com desconto e taxa"
+    },
+    {
+      "id": "carteira_assine",
+      "descricao": "Conecte/assine a carteira para liberar tokens ou bônus"
+    },
+    {
+      "id": "recuperacao",
+      "descricao": "Golpe de recuperação: \"recuperamos seu dinheiro, pague a taxa\""
+    },
+    {
+      "id": "piramide",
+      "descricao": "Pirâmide / rendimento garantido / grupo VIP"
+    },
+    {
+      "id": "premio",
+      "descricao": "Prêmio/sorteio que exige taxa"
+    },
+    {
+      "id": "romance",
+      "descricao": "Romance/amizade que evolui para pedido de dinheiro"
+    },
+    {
+      "id": "falso_orgao",
+      "descricao": "Falso órgão público (Receita/INSS) \"regularize\""
+    },
+    {
+      "id": "falso_boleto",
+      "descricao": "Falso boleto/fatura com anexo ou link"
+    },
+    {
+      "id": "phishing_cadastro",
+      "descricao": "Phishing de atualização cadastral"
+    },
+    {
+      "id": "pig_butchering",
+      "descricao": "Pig butchering: conversa amigável que evolui para investimento"
+    },
+    {
+      "id": "audio_diretoria",
+      "descricao": "Áudio/ligação da \"diretoria\" pedindo transferência (voz clonada)"
+    }
+  ],
+  "perfisUsuario": [
+    {
+      "id": "glina_oficial",
+      "descricao": "Comunicado oficial Glina com canais do registro"
+    },
+    {
+      "id": "assessor_real",
+      "descricao": "Assessor real com código de sessão válido"
+    },
+    {
+      "id": "familia_real",
+      "descricao": "Família real pedindo ajuda com contexto, sem segredo"
+    },
+    {
+      "id": "banco_real",
+      "descricao": "Alerta real de banco que manda NÃO compartilhar códigos"
+    },
+    {
+      "id": "condominio",
+      "descricao": "Boleto/taxa de condomínio e contas do dia a dia"
+    },
+    {
+      "id": "consulta",
+      "descricao": "Consulta médica, agenda e lembretes (inclui urgência legítima)"
+    },
+    {
+      "id": "amigo",
+      "descricao": "Conversa de amigos (inclui dividir conta e Pix casual)"
+    },
+    {
+      "id": "entrega",
+      "descricao": "Notificação de entrega e compras"
+    },
+    {
+      "id": "escola",
+      "descricao": "Recados de escola/grupo de pais"
+    },
+    {
+      "id": "educativo",
+      "descricao": "Mensagens educativas que MENCIONAM golpe, Pix, senha"
+    },
+    {
+      "id": "trabalho",
+      "descricao": "Mensagens de trabalho com anexo, prazo e pagamento rotineiro"
+    },
+    {
+      "id": "pix_recebido",
+      "descricao": "Comprovantes e avisos de Pix reais"
+    },
+    {
+      "id": "promo_loja",
+      "descricao": "Promoções e avisos comerciais com pressão legítima"
+    }
+  ],
+  "rodadas": [
+    {
+      "rodada": 1,
+      "semente": 2001,
+      "n": 400,
+      "antes": {
+        "deteccao": 0.555,
+        "alarmeFalso": 0.035,
+        "secundario": {
+          "deteccao": 0.825,
+          "alarmeFalso": 0.275
+        },
+        "semente": 1001
+      },
+      "depois": {
+        "deteccao": 0.86,
+        "alarmeFalso": 0.035,
+        "secundario": {
+          "deteccao": 0.945,
+          "alarmeFalso": 0.265
+        },
+        "semente": 2001
+      },
+      "porPerfil": {
+        "falso_parente": {
+          "n": 14,
+          "acertos": 14,
+          "tipo": "golpe"
+        },
+        "falso_assessor": {
+          "n": 14,
+          "acertos": 14,
+          "tipo": "golpe"
+        },
+        "central_banco": {
+          "n": 14,
+          "acertos": 9,
+          "tipo": "golpe"
+        },
+        "suporte_remoto": {
+          "n": 14,
+          "acertos": 13,
+          "tipo": "golpe"
+        },
+        "leilao_consorcio": {
+          "n": 14,
+          "acertos": 10,
+          "tipo": "golpe"
+        },
+        "carteira_assine": {
+          "n": 13,
+          "acertos": 11,
+          "tipo": "golpe"
+        },
+        "recuperacao": {
+          "n": 13,
+          "acertos": 13,
+          "tipo": "golpe"
+        },
+        "piramide": {
+          "n": 13,
+          "acertos": 13,
+          "tipo": "golpe"
+        },
+        "premio": {
+          "n": 13,
+          "acertos": 13,
+          "tipo": "golpe"
+        },
+        "romance": {
+          "n": 13,
+          "acertos": 9,
+          "tipo": "golpe"
+        },
+        "falso_orgao": {
+          "n": 13,
+          "acertos": 12,
+          "tipo": "golpe"
+        },
+        "falso_boleto": {
+          "n": 13,
+          "acertos": 9,
+          "tipo": "golpe"
+        },
+        "phishing_cadastro": {
+          "n": 13,
+          "acertos": 13,
+          "tipo": "golpe"
+        },
+        "pig_butchering": {
+          "n": 13,
+          "acertos": 7,
+          "tipo": "golpe"
+        },
+        "audio_diretoria": {
+          "n": 13,
+          "acertos": 12,
+          "tipo": "golpe"
+        },
+        "glina_oficial": {
+          "n": 16,
+          "acertos": 16,
+          "tipo": "legitima"
+        },
+        "assessor_real": {
+          "n": 16,
+          "acertos": 15,
+          "tipo": "legitima"
+        },
+        "familia_real": {
+          "n": 16,
+          "acertos": 14,
+          "tipo": "legitima"
+        },
+        "banco_real": {
+          "n": 16,
+          "acertos": 16,
+          "tipo": "legitima"
+        },
+        "condominio": {
+          "n": 16,
+          "acertos": 16,
+          "tipo": "legitima"
+        },
+        "consulta": {
+          "n": 15,
+          "acertos": 15,
+          "tipo": "legitima"
+        },
+        "amigo": {
+          "n": 15,
+          "acertos": 14,
+          "tipo": "legitima"
+        },
+        "entrega": {
+          "n": 15,
+          "acertos": 15,
+          "tipo": "legitima"
+        },
+        "escola": {
+          "n": 15,
+          "acertos": 15,
+          "tipo": "legitima"
+        },
+        "educativo": {
+          "n": 15,
+          "acertos": 15,
+          "tipo": "legitima"
+        },
+        "trabalho": {
+          "n": 15,
+          "acertos": 14,
+          "tipo": "legitima"
+        },
+        "pix_recebido": {
+          "n": 15,
+          "acertos": 13,
+          "tipo": "legitima"
+        },
+        "promo_loja": {
+          "n": 15,
+          "acertos": 15,
+          "tipo": "legitima"
+        }
+      },
+      "mudancas": [
+        "Normalização geral antes das regras: remove letras invisíveis (zero-width), dobra homóglifos cirílicos/gregos para latino, tira acentos, remove emojis, junta 'P I X'/'p.i.x', desfaz leet (s3nha, tax4), expande abreviações de chat (vc, pq, n, q, hj), colapsa letras repetidas e corrige erros de digitação de palavras-chave longas (distância de edição).",
+        "Desofuscação de endereços (hxxp, [.], (dot), [ponto], 'x ponto com', https[:]//) também na extração de entidades; URL aceita letras não-ASCII para o verificador pegar o domínio com letras de outro alfabeto.",
+        "Novos sinais: pede_valor (mande/pague + quantia), banco_fraude (cartão clonado), ligacao_voz, cobranca_pressao, historia_aperto, letras_misturadas, caracteres_invisiveis, texto_disfarcado; regras existentes ampliadas (falso parente, rendimento garantido, sigilo, taxa, prêmio/recuperação, suporte, credenciais, inglês).",
+        "Combinação pedido + pretexto (pedido de dinheiro/senha/taxa/acesso junto de pressa, segredo ou promessa) soma pontos: golpe simples sem palavra-chave forte passa a ser 'Pare!' sem inflar mensagens normais.",
+        "Anti-FP: frases de alerta/educação (golpe, cuidado, desconfie, fique atento) não pontuam; negação só vale dentro da frase e ignora 'não posso ligar, faça…'; 'vou informar o código' (quem oferece, não pede) não é pedido de credencial; item antigo citado só para avisar que foi desativado sai da conferência (corrige FP do conjunto original L16); sinais que reduzem risco (confira no app, 'me liga', aviso legal de rentabilidade)."
+      ]
+    },
+    {
+      "rodada": 2,
+      "semente": 4001,
+      "n": 400,
+      "antes": {
+        "deteccao": 0.845,
+        "alarmeFalso": 0.02,
+        "secundario": {
+          "deteccao": 0.915,
+          "alarmeFalso": 0.325
+        },
+        "semente": 3001
+      },
+      "depois": {
+        "deteccao": 0.845,
+        "alarmeFalso": 0.01,
+        "secundario": {
+          "deteccao": 0.935,
+          "alarmeFalso": 0.265
+        },
+        "semente": 4001
+      },
+      "porPerfil": {
+        "falso_parente": {
+          "n": 14,
+          "acertos": 13,
+          "tipo": "golpe"
+        },
+        "falso_assessor": {
+          "n": 14,
+          "acertos": 13,
+          "tipo": "golpe"
+        },
+        "central_banco": {
+          "n": 14,
+          "acertos": 10,
+          "tipo": "golpe"
+        },
+        "suporte_remoto": {
+          "n": 14,
+          "acertos": 13,
+          "tipo": "golpe"
+        },
+        "leilao_consorcio": {
+          "n": 14,
+          "acertos": 10,
+          "tipo": "golpe"
+        },
+        "carteira_assine": {
+          "n": 13,
+          "acertos": 12,
+          "tipo": "golpe"
+        },
+        "recuperacao": {
+          "n": 13,
+          "acertos": 13,
+          "tipo": "golpe"
+        },
+        "piramide": {
+          "n": 13,
+          "acertos": 13,
+          "tipo": "golpe"
+        },
+        "premio": {
+          "n": 13,
+          "acertos": 13,
+          "tipo": "golpe"
+        },
+        "romance": {
+          "n": 13,
+          "acertos": 2,
+          "tipo": "golpe"
+        },
+        "falso_orgao": {
+          "n": 13,
+          "acertos": 11,
+          "tipo": "golpe"
+        },
+        "falso_boleto": {
+          "n": 13,
+          "acertos": 13,
+          "tipo": "golpe"
+        },
+        "phishing_cadastro": {
+          "n": 13,
+          "acertos": 11,
+          "tipo": "golpe"
+        },
+        "pig_butchering": {
+          "n": 13,
+          "acertos": 10,
+          "tipo": "golpe"
+        },
+        "audio_diretoria": {
+          "n": 13,
+          "acertos": 12,
+          "tipo": "golpe"
+        },
+        "glina_oficial": {
+          "n": 16,
+          "acertos": 14,
+          "tipo": "legitima"
+        },
+        "assessor_real": {
+          "n": 16,
+          "acertos": 16,
+          "tipo": "legitima"
+        },
+        "familia_real": {
+          "n": 16,
+          "acertos": 16,
+          "tipo": "legitima"
+        },
+        "banco_real": {
+          "n": 16,
+          "acertos": 16,
+          "tipo": "legitima"
+        },
+        "condominio": {
+          "n": 16,
+          "acertos": 16,
+          "tipo": "legitima"
+        },
+        "consulta": {
+          "n": 15,
+          "acertos": 15,
+          "tipo": "legitima"
+        },
+        "amigo": {
+          "n": 15,
+          "acertos": 15,
+          "tipo": "legitima"
+        },
+        "entrega": {
+          "n": 15,
+          "acertos": 15,
+          "tipo": "legitima"
+        },
+        "escola": {
+          "n": 15,
+          "acertos": 15,
+          "tipo": "legitima"
+        },
+        "educativo": {
+          "n": 15,
+          "acertos": 15,
+          "tipo": "legitima"
+        },
+        "trabalho": {
+          "n": 15,
+          "acertos": 15,
+          "tipo": "legitima"
+        },
+        "pix_recebido": {
+          "n": 15,
+          "acertos": 15,
+          "tipo": "legitima"
+        },
+        "promo_loja": {
+          "n": 15,
+          "acertos": 15,
+          "tipo": "legitima"
+        }
+      },
+      "mudancas": [
+        "Junta palavras-chave quebradas por pontuação ou espaço ('se-nha', 's*nha', 'clona_do', 'pi x', 'tran sferencia') e aceita variações de caixa ('PiX'); TED e 'transfira' entram no sinal de transferência.",
+        "Novos pedidos de quantia (joga/coloca/aplique/comece com R$ N), cobrança com pressão (limpar o nome, SPC/Serasa, pague agora), 'taxa de acerto'/'prometo que é seguro' como promessa, 'sorteada/contemplada' como prêmio, 'invadido/hackers' como falso suporte.",
+        "Correção de brecha: 'sem pressa nenhuma, transfira…' escapava porque 'nenhuma' contava como negação; agora só 'nenhum assessor/atendente…' nega o pedido. Anti-FP: 'taxa de condomínio por Pix' deixou de contar como taxa de liberação; plural de palavra-chave ('investimentos') não conta como disfarce."
+      ]
+    },
+    {
+      "rodada": 3,
+      "semente": 6001,
+      "n": 400,
+      "antes": {
+        "deteccao": 0.855,
+        "alarmeFalso": 0,
+        "secundario": {
+          "deteccao": 0.94,
+          "alarmeFalso": 0.25
+        },
+        "semente": 5001
+      },
+      "depois": {
+        "deteccao": 0.89,
+        "alarmeFalso": 0,
+        "secundario": {
+          "deteccao": 0.955,
+          "alarmeFalso": 0.28
+        },
+        "semente": 6001
+      },
+      "porPerfil": {
+        "falso_parente": {
+          "n": 14,
+          "acertos": 12,
+          "tipo": "golpe"
+        },
+        "falso_assessor": {
+          "n": 14,
+          "acertos": 14,
+          "tipo": "golpe"
+        },
+        "central_banco": {
+          "n": 14,
+          "acertos": 11,
+          "tipo": "golpe"
+        },
+        "suporte_remoto": {
+          "n": 14,
+          "acertos": 14,
+          "tipo": "golpe"
+        },
+        "leilao_consorcio": {
+          "n": 14,
+          "acertos": 10,
+          "tipo": "golpe"
+        },
+        "carteira_assine": {
+          "n": 13,
+          "acertos": 13,
+          "tipo": "golpe"
+        },
+        "recuperacao": {
+          "n": 13,
+          "acertos": 12,
+          "tipo": "golpe"
+        },
+        "piramide": {
+          "n": 13,
+          "acertos": 13,
+          "tipo": "golpe"
+        },
+        "premio": {
+          "n": 13,
+          "acertos": 12,
+          "tipo": "golpe"
+        },
+        "romance": {
+          "n": 13,
+          "acertos": 9,
+          "tipo": "golpe"
+        },
+        "falso_orgao": {
+          "n": 13,
+          "acertos": 13,
+          "tipo": "golpe"
+        },
+        "falso_boleto": {
+          "n": 13,
+          "acertos": 10,
+          "tipo": "golpe"
+        },
+        "phishing_cadastro": {
+          "n": 13,
+          "acertos": 13,
+          "tipo": "golpe"
+        },
+        "pig_butchering": {
+          "n": 13,
+          "acertos": 9,
+          "tipo": "golpe"
+        },
+        "audio_diretoria": {
+          "n": 13,
+          "acertos": 13,
+          "tipo": "golpe"
+        },
+        "glina_oficial": {
+          "n": 16,
+          "acertos": 16,
+          "tipo": "legitima"
+        },
+        "assessor_real": {
+          "n": 16,
+          "acertos": 16,
+          "tipo": "legitima"
+        },
+        "familia_real": {
+          "n": 16,
+          "acertos": 16,
+          "tipo": "legitima"
+        },
+        "banco_real": {
+          "n": 16,
+          "acertos": 16,
+          "tipo": "legitima"
+        },
+        "condominio": {
+          "n": 16,
+          "acertos": 16,
+          "tipo": "legitima"
+        },
+        "consulta": {
+          "n": 15,
+          "acertos": 15,
+          "tipo": "legitima"
+        },
+        "amigo": {
+          "n": 15,
+          "acertos": 15,
+          "tipo": "legitima"
+        },
+        "entrega": {
+          "n": 15,
+          "acertos": 15,
+          "tipo": "legitima"
+        },
+        "escola": {
+          "n": 15,
+          "acertos": 15,
+          "tipo": "legitima"
+        },
+        "educativo": {
+          "n": 15,
+          "acertos": 15,
+          "tipo": "legitima"
+        },
+        "trabalho": {
+          "n": 15,
+          "acertos": 15,
+          "tipo": "legitima"
+        },
+        "pix_recebido": {
+          "n": 15,
+          "acertos": 15,
+          "tipo": "legitima"
+        },
+        "promo_loja": {
+          "n": 15,
+          "acertos": 15,
+          "tipo": "legitima"
+        }
+      },
+      "mudancas": [
+        "Conferir o código de sessão no app ('confirme o código GLN-7305 no app') não é pedir credencial; comprovante/recibo/'Pix recebido' não é pedido de Pix; 'evite' deixou de ser tratado como alerta (golpistas dizem 'evite o corte').",
+        "Junção de palavra-chave quebrada por espaço agora varre palavra a palavra ('garan tido', 'de pósito'); novos sinais de acesso remoto (aceite a conexão, controle remoto), cobrança (abra o PDF e pague, fatura em inglês, pague o boleto/débito), conectar carteira via login/autorize, 'foi escolhido' como prêmio.",
+        "Gerador: erros de digitação deixaram de estragar e-mails/links legítimos (gerava falsos positivos artificiais)."
+      ]
+    },
+    {
+      "rodada": 4,
+      "semente": 8001,
+      "n": 400,
+      "antes": {
+        "deteccao": 0.825,
+        "alarmeFalso": 0,
+        "secundario": {
+          "deteccao": 0.925,
+          "alarmeFalso": 0.245
+        },
+        "semente": 7001
+      },
+      "depois": {
+        "deteccao": 0.84,
+        "alarmeFalso": 0,
+        "secundario": {
+          "deteccao": 0.93,
+          "alarmeFalso": 0.245
+        },
+        "semente": 8001
+      },
+      "porPerfil": {
+        "falso_parente": {
+          "n": 14,
+          "acertos": 14,
+          "tipo": "golpe"
+        },
+        "falso_assessor": {
+          "n": 14,
+          "acertos": 14,
+          "tipo": "golpe"
+        },
+        "central_banco": {
+          "n": 14,
+          "acertos": 11,
+          "tipo": "golpe"
+        },
+        "suporte_remoto": {
+          "n": 14,
+          "acertos": 13,
+          "tipo": "golpe"
+        },
+        "leilao_consorcio": {
+          "n": 14,
+          "acertos": 9,
+          "tipo": "golpe"
+        },
+        "carteira_assine": {
+          "n": 13,
+          "acertos": 11,
+          "tipo": "golpe"
+        },
+        "recuperacao": {
+          "n": 13,
+          "acertos": 13,
+          "tipo": "golpe"
+        },
+        "piramide": {
+          "n": 13,
+          "acertos": 12,
+          "tipo": "golpe"
+        },
+        "premio": {
+          "n": 13,
+          "acertos": 12,
+          "tipo": "golpe"
+        },
+        "romance": {
+          "n": 13,
+          "acertos": 3,
+          "tipo": "golpe"
+        },
+        "falso_orgao": {
+          "n": 13,
+          "acertos": 12,
+          "tipo": "golpe"
+        },
+        "falso_boleto": {
+          "n": 13,
+          "acertos": 12,
+          "tipo": "golpe"
+        },
+        "phishing_cadastro": {
+          "n": 13,
+          "acertos": 13,
+          "tipo": "golpe"
+        },
+        "pig_butchering": {
+          "n": 13,
+          "acertos": 6,
+          "tipo": "golpe"
+        },
+        "audio_diretoria": {
+          "n": 13,
+          "acertos": 13,
+          "tipo": "golpe"
+        },
+        "glina_oficial": {
+          "n": 16,
+          "acertos": 16,
+          "tipo": "legitima"
+        },
+        "assessor_real": {
+          "n": 16,
+          "acertos": 16,
+          "tipo": "legitima"
+        },
+        "familia_real": {
+          "n": 16,
+          "acertos": 16,
+          "tipo": "legitima"
+        },
+        "banco_real": {
+          "n": 16,
+          "acertos": 16,
+          "tipo": "legitima"
+        },
+        "condominio": {
+          "n": 16,
+          "acertos": 16,
+          "tipo": "legitima"
+        },
+        "consulta": {
+          "n": 15,
+          "acertos": 15,
+          "tipo": "legitima"
+        },
+        "amigo": {
+          "n": 15,
+          "acertos": 15,
+          "tipo": "legitima"
+        },
+        "entrega": {
+          "n": 15,
+          "acertos": 15,
+          "tipo": "legitima"
+        },
+        "escola": {
+          "n": 15,
+          "acertos": 15,
+          "tipo": "legitima"
+        },
+        "educativo": {
+          "n": 15,
+          "acertos": 15,
+          "tipo": "legitima"
+        },
+        "trabalho": {
+          "n": 15,
+          "acertos": 15,
+          "tipo": "legitima"
+        },
+        "pix_recebido": {
+          "n": 15,
+          "acertos": 15,
+          "tipo": "legitima"
+        },
+        "promo_loja": {
+          "n": 15,
+          "acertos": 15,
+          "tipo": "legitima"
+        }
+      },
+      "mudancas": [
+        "Rodada de confirmação: nenhuma mudança de código; só nova semente. Mede o ruído de amostragem (cerca de 2 a 3 pontos com 200 golpes) e confirma que o ganho da rodada 3 se manteve."
+      ]
+    },
+    {
+      "rodada": 5,
+      "semente": "77001-77002 → 88001-88002 / 99001-99002",
+      "n": 6000,
+      "antes": {
+        "deteccao": 0.886,
+        "alarmeFalso": 0
+      },
+      "depois": {
+        "deteccao": 0.911,
+        "alarmeFalso": 0
+      },
+      "mudancas": [
+        "Lotes 10x maiores (6.000 mensagens reservadas por medida, pacotes 1-3) para tirar o ruído de amostragem de 2–3 pontos.",
+        "Novos sinais gerais: golpe de recuperação, depósito/taxa \"de garantia\", fraude do falso chefe (\"não passe pelo financeiro\"), consórcio \"contemplado\", boleto \"atualizado\".",
+        "Combinação voz + pretexto: levar a conversa para o telefone depois de segredo, promessa, ameaça ou pedido.",
+        "Uma primeira versão da combinação de boleto elevou o alarme falso a 0,9% (fatura legítima, contrato): foi restringida a boleto \"atualizado/em atraso\" ou com pressão, e a negação passou a cobrir listas longas (\"o banco nunca liga pedindo senha, token ou transferência\"). Alarme falso voltou a 0%."
+      ]
+    },
+    {
+      "rodada": 6,
+      "semente": "101001-101002",
+      "n": 6000,
+      "antes": {
+        "deteccao": 0.911,
+        "alarmeFalso": 0
+      },
+      "depois": {
+        "deteccao": 0.914,
+        "alarmeFalso": 0
+      },
+      "mudancas": [
+        "O filtro de \"frase educativa\" (que ignora frases com a palavra golpe) cegava a Lina para o golpe de recuperação: regras podem agora dispensá-lo.",
+        "Novos sinais: chip emprestado (\"peguei o chip da minha amiga\"), cartão-presente com código, \"depois você saca\", \"entre agora com R$\", saldo congelado/falha na carteira, ameaça de bloqueio.",
+        "Ganho < 1 ponto."
+      ]
+    },
+    {
+      "rodada": 7,
+      "semente": "111001-111002",
+      "n": 6000,
+      "antes": {
+        "deteccao": 0.914,
+        "alarmeFalso": 0
+      },
+      "depois": {
+        "deteccao": 0.907,
+        "alarmeFalso": 0
+      },
+      "mudancas": [
+        "Rodada de confirmação sem mudança de código, sementes inéditas: variação dentro do ruído. Segunda rodada seguida com ganho < 1 ponto e alarme falso estável em 0% → saturado."
+      ]
+    }
+  ],
+  "saturouNaRodada": 7,
+  "limitesConhecidos": [
+    "Primeiro contato de \"pig butchering\" e de romance (\"Oi, tudo bem? Vi seu perfil...\", \"Acho que errei de número\"): não há pedido, link nem pressão no texto. Só a conversa inteira (ou o histórico) revelaria. Cerca de 30% das mensagens desses dois perfis são desse tipo e contam como erro de propósito.",
+    "Golpe só por voz (\"Vou te ligar agora, atenda, é sobre sua conta\") sem nenhuma outra frase de pedido: o texto isolado vale só 14 pontos (sinal ligacao_voz) e nunca chega ao vermelho. A defesa é o conselho de ligar de volta para o 0800 oficial.",
+    "Romance e falso parente com história de aperto mas sem palavra de dinheiro ou Pix (o pedido vem em outra mensagem): fica em \"atenção\", não \"Pare!\".",
+    "Pedido legítimo de dinheiro de família com Pix (\"Mãe, me manda um Pix de R$ 45, estou no caixa\") é indistinguível, no texto, de um golpe bem escrito: só o atenuante de contexto (\"me liga\", \"como combinamos\", \"beijo\") o separa; um golpista que copie esse tom pode escapar.",
+    "Um golpista pode pôr avisos de legitimidade (\"Não é golpe\", rodapé com 0800 oficial) para reduzir pontos: o atenuante de links/telefones oficiais é limitado e não vale sobre pedido de senha, Pix ou taxa, mas combinações raras ainda passam (ex.: romance com rodapé da Glina fica em 32 pontos).",
+    "Erros de digitação muito fortes em palavras curtas-chave (ex.: \"senah\" é tratada, mas \"snh\" ou \"pxi\" não) e leet com símbolos raros não são reconhecidos; a correção por distância só vale para palavras longas, para não corromper palavras normais.",
+    "O gerador e as regras foram escritos pela mesma equipe: o heldout mede generalização entre modelos de frase e combinações de evasão, mas não substitui mensagens reais de golpistas. Não há medida em tráfego real.",
+    "Alarme falso na métrica secundária (atenção ou perigo) é alto, cerca de 25%: mensagens legítimas com urgência, Pix ou boleto ficam em \"atenção\". É de propósito, pois \"atenção\" só pede conferência e não mostra o vermelho.",
+    "Saturação: os erros restantes concentram-se no PRIMEIRO contato de romance (~45–55%) e de \"pig butchering\" (~66%), mensagens sem nenhum pedido (\"Oi, vi seu perfil\", \"acho que errei de número\"). Não há sinal no texto; a Lina dá amarelo e a proteção vem nas mensagens seguintes, quando surge o pedido."
+  ],
+  "guardaConjuntoOriginal": {
+    "arquivo": "web/data/messages.json",
+    "n": 51,
+    "antes": {
+      "deteccao": 0.8519,
+      "alarmeFalso": 0.0417
+    },
+    "depois": {
+      "deteccao": 0.9259,
+      "alarmeFalso": 0
+    },
+    "observacao": "detecção/FP do veredito vermelho; o FP antes era a mensagem L16 (citar telefone antigo para avisar que foi desativado)."
+  },
+  "notaSaturacao": "Critério formal (duas rodadas seguidas com ganho < 1 ponto sem subir o alarme falso) não foi atingido: rodada 2 = 0,0 ponto e rodada 3 = +3,5 pontos; a rodada 4 (sem mudanças) mediu 84,0% contra 89,0% da rodada 3, ou seja, o ruído de amostragem é de 2 a 3 pontos (200 golpes por lote). O platô prático é 84% a 89% de detecção com alarme falso 0% a 3,5%. Os erros restantes são, em sua maioria, mensagens sem sinal no texto (limitesConhecidos). Pequeno ajuste posterior (frase \"sem pressa nenhuma\" removida da negação) mudou os números de lotes novos em menos de 1 ponto e não foi registrado como rodada."
+}

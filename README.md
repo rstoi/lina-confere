@@ -5,7 +5,7 @@
 - 🔗 **Demo (abre no navegador, sem login e sem instalar nada):** https://rstoi.github.io/lina-confere/
 - 🎬 **Vídeo pitch (2min43):** https://rstoi.github.io/lina-confere/pitch.html
 - 🎞️ **Slides com narração em voz:** https://rstoi.github.io/lina-confere/slides.html
-- ✅ **Testes:** `node --test "tests/*.test.mjs" "lab/test/*.test.mjs"` → 127 testes, também rodando no GitHub Actions a cada envio.
+- ✅ **Testes:** `node --test "tests/*.test.mjs" "lab/test/*.test.mjs"` → 195 testes, também rodando no GitHub Actions a cada envio.
 
 Proteção contra golpes pensada para quem as quadrilhas mais atacam: **pessoas idosas e investidores iniciantes**. Do outro lado, um laboratório que prova que o sistema que grava na blockchain também está protegido.
 
@@ -19,6 +19,7 @@ Proteção contra golpes pensada para quem as quadrilhas mais atacam: **pessoas 
 | **4 · Laboratório de segurança** | Sistema fictício criado pelo time (login, painel, envio de documentos, SQLite e a rotina que grava num registro encadeado). Tem 8 falhas plantadas de propósito, demonstradas, corrigidas e cobertas por testes; teste de sobrecarga; limite de requisições; honeypot; alertas de incidente. Detalhes em [`docs/RELATORIO_LAB.md`](docs/RELATORIO_LAB.md). |
 | **5 · Como medimos** | Acertos e falsos positivos medidos **ao vivo** em 51 mensagens fictícias (27 golpes e 24 legítimas, incluindo legítimas com tom urgente), com matriz de confusão e lista dos erros e suas consequências. |
 | **6 · Rede Lina** | Proteção colaborativa **com consentimento**: indicadores anônimos (hash) com alerta por quórum e reputação; pacotes de regras **assinados por 2 de 3 mantenedores** e distribuídos automaticamente (anti-rollback, anti-ReDoS); aprendizado local com humano no circuito; treinos de golpe simulados; honeypot que alimenta a rede; radar de tendências de notícias e fóruns sem perfilar pessoas. Detalhes em [`docs/REDE_LINA.md`](docs/REDE_LINA.md). |
+| **Aprimoramento até a saturação** (aba 5) | Quatro frentes simultâneas testadas com **atacantes sintéticos** (mais de 60 perfis, com técnicas de evasão) contra **usuários sintéticos** (mais de 40 perfis e comportamentos), em rodadas medidas em lotes reservados inéditos, até não haver mais ganho. Mensagens: ~91% de detecção com 0% de alarme falso; identificadores: 96–99% com 0%; transações: 100% com 0%; laboratório: 10/10 invasores bloqueados e alertados. Protocolo em [`docs/SATURACAO.md`](docs/SATURACAO.md); dados em `web/data/saturacao/`. |
 | **7 · Registro e sobre** | Simule um registro **adulterado** ou **vencido** e veja a Lina recusar o selo. |
 
 **Extra, fora da demo:** a extensão [`extension/`](extension/) "Lina Sempre Ativa" para PCs e notebooks. Só liga com consentimento, deixa o ícone sempre visível, confere sites e links no mesmo registro assinado e tem pausa e "desligar e apagar".
@@ -38,7 +39,7 @@ Proteção contra golpes pensada para quem as quadrilhas mais atacam: **pessoas 
 Requisito: Node.js 22+ (testado no 26). Não há dependências para instalar.
 ```
 node scripts/serve.mjs web                          # demo em http://127.0.0.1:8080
-node --test "tests/*.test.mjs" "lab/test/*.test.mjs" # 127 testes
+node --test "tests/*.test.mjs" "lab/test/*.test.mjs" # 195 testes
 LAB_MODE=vulneravel node lab/app.mjs                # laboratório vulnerável (só 127.0.0.1)
 node scripts/lab-report.mjs                         # regenera o relatório do laboratório
 node scripts/evaluate.mjs                           # avaliação das mensagens
@@ -57,6 +58,9 @@ node scripts/sign-registry.mjs                      # re-assina o registro (chav
 - `tests/decoder.test.mjs`: os 27 casos de transação, dados malformados e casos de borda.
 - `tests/core.test.mjs`: decisão final de ponta a ponta e métricas mínimas, para não haver regressão.
 - `tests/rede.test.mjs`: quórum, Sybil, consentimento, revogação, assinatura e rollback de pacotes, ReDoS, gossip, treino, honeypot, radar e garantia de que o hash nunca contém o valor original.
+- `tests/synth-messages.test.mjs`, `tests/synth-ids.test.mjs`, `tests/synth-tx.test.mjs`: lotes sintéticos inéditos de atacantes e usuários com limiares de detecção e alarme falso, e um teste por técnica de evasão.
+- `tests/core-behavior.test.mjs`: comportamentos reais de quem cola coisas na Lina (vazio, emoji, texto gigante, oficial "sujo", oficial misturado com imitação).
+- `lab/test/fuzz.test.mjs`: 10 perfis de invasor contra 5 perfis de usuário legítimo; nenhum sucesso, nenhum erro 5xx, todos alertados, nenhum usuário prejudicado, nenhum alerta falso.
 - `lab/test/lab.test.mjs`: cada falha **aberta** na versão vulnerável e **fechada** na corrigida, mais as defesas de base e o honeypot.
 
 ## Limitações

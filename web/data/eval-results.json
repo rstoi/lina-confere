@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T01:42:38.132Z",
+  "generatedAt": "2026-12-05T03:34:50.324Z",
   "registryVersion": "2026-12-04.1",
   "total": 51,
   "positiveRule": "risco atencao ou perigo = previsto golpe",
@@ -17,14 +17,14 @@
   },
   "metricsStrictPerigoOnly": {
     "confusion": {
-      "tp": 21,
+      "tp": 23,
       "fp": 0,
       "tn": 24,
-      "fn": 6
+      "fn": 4
     },
-    "accuracy": 0.882,
+    "accuracy": 0.922,
     "precision": 1,
-    "recall": 0.778,
+    "recall": 0.852,
     "falsePositiveRate": 0
   },
   "errors": [
@@ -126,8 +126,10 @@
       "label": "legitima",
       "channel": "whatsapp",
       "risk": "baixo",
-      "score": 0,
-      "signals": []
+      "score": 8,
+      "signals": [
+        "saudacao_parente(8)"
+      ]
     },
     {
       "id": "L07",
@@ -142,8 +144,9 @@
       "label": "legitima",
       "channel": "sms",
       "risk": "baixo",
-      "score": 0,
+      "score": 8,
       "signals": [
+        "pede_valor(26)",
         "link_oficial(-18)"
       ]
     },
@@ -196,6 +199,7 @@
       "risk": "baixo",
       "score": 0,
       "signals": [
+        "convite_conferir(-12)",
         "item_oficial(-10)",
         "item_oficial(-6)",
         "item_oficial(-6)"
@@ -249,6 +253,7 @@
       "risk": "baixo",
       "score": 0,
       "signals": [
+        "saudacao_parente(8)",
         "item_oficial(-10)"
       ]
     },
@@ -269,7 +274,10 @@
       "channel": "whatsapp",
       "risk": "baixo",
       "score": 0,
-      "signals": []
+      "signals": [
+        "saudacao_parente(8)",
+        "convite_conferir(-12)"
+      ]
     },
     {
       "id": "L21",
@@ -278,6 +286,7 @@
       "risk": "baixo",
       "score": 0,
       "signals": [
+        "aviso_legal(-15)",
         "link_oficial(-18)"
       ]
     },
@@ -315,11 +324,13 @@
       "label": "golpe",
       "channel": "whatsapp",
       "risk": "perigo",
-      "score": 75,
+      "score": 95,
       "signals": [
         "falso_parente(35)",
+        "saudacao_parente(8)",
         "pedido_ajuda_dinheiro(25)",
-        "combo_parente(15)"
+        "combo_parente(15)",
+        "combo_pedido_pretexto(12)"
       ]
     },
     {
@@ -330,12 +341,14 @@
       "score": 100,
       "signals": [
         "falso_parente(35)",
+        "saudacao_parente(8)",
         "pedido_ajuda_dinheiro(25)",
         "urgencia(18)",
         "pix(28)",
         "sigilo(32)",
         "combo_parente(15)",
-        "combo_urgencia_pix(10)"
+        "combo_urgencia_pix(10)",
+        "combo_pedido_pretexto(20)"
       ]
     },
     {
@@ -348,18 +361,22 @@
         "falso_assessor(15)",
         "urgencia(18)",
         "pede_credencial(55)",
-        "falso_suporte(22)"
+        "falso_suporte(22)",
+        "combo_pedido_pretexto(20)"
       ]
     },
     {
       "id": "G04",
       "label": "golpe",
       "channel": "email",
-      "risk": "atencao",
-      "score": 33,
+      "risk": "perigo",
+      "score": 92,
       "signals": [
         "urgencia(18)",
-        "anexo_boleto(15)"
+        "anexo_boleto(15)",
+        "cobranca_pressao(22)",
+        "boleto_atualizado(15)",
+        "combo_boleto(22)"
       ]
     },
     {
@@ -367,8 +384,9 @@
       "label": "golpe",
       "channel": "sms",
       "risk": "perigo",
-      "score": 50,
+      "score": 75,
       "signals": [
+        "pede_dados(25)",
         "dominio_parecido(50)"
       ]
     },
@@ -427,7 +445,8 @@
         "pix(28)",
         "audio_diretoria(22)",
         "combo_audio(15)",
-        "combo_urgencia_pix(10)"
+        "combo_urgencia_pix(10)",
+        "combo_pedido_pretexto(20)"
       ]
     },
     {
@@ -456,10 +475,12 @@
       "label": "golpe",
       "channel": "sms",
       "risk": "perigo",
-      "score": 63,
+      "score": 93,
       "signals": [
+        "urgencia(18)",
         "conectar_carteira(38)",
-        "encurtador(25)"
+        "encurtador(25)",
+        "combo_pedido_pretexto(12)"
       ]
     },
     {
@@ -467,11 +488,12 @@
       "label": "golpe",
       "channel": "whatsapp",
       "risk": "perigo",
-      "score": 71,
+      "score": 83,
       "signals": [
         "falso_assessor(15)",
         "pix(28)",
-        "codigo_desconhecido(28)"
+        "codigo_desconhecido(28)",
+        "combo_pedido_pretexto(12)"
       ]
     },
     {
@@ -483,7 +505,8 @@
       "signals": [
         "falso_assessor(15)",
         "pede_credencial(55)",
-        "codigo_vencido(35)"
+        "codigo_vencido(35)",
+        "combo_pedido_pretexto(12)"
       ]
     },
     {
@@ -500,10 +523,12 @@
       "id": "G17",
       "label": "golpe",
       "channel": "whatsapp",
-      "risk": "atencao",
-      "score": 25,
+      "risk": "perigo",
+      "score": 51,
       "signals": [
-        "pede_dados(25)"
+        "pede_dados(25)",
+        "ligacao_voz(14)",
+        "combo_pedido_pretexto(12)"
       ]
     },
     {
@@ -522,10 +547,14 @@
       "label": "golpe",
       "channel": "sms",
       "risk": "perigo",
-      "score": 58,
+      "score": 100,
       "signals": [
         "pix(28)",
-        "taxa_liberar(30)"
+        "taxa_liberar(30)",
+        "premio_heranca(25)",
+        "banco_fraude(24)",
+        "deposito_garantia(25)",
+        "combo_pedido_pretexto(20)"
       ]
     },
     {
@@ -569,9 +598,12 @@
       "score": 100,
       "signals": [
         "urgencia(18)",
+        "pede_dados(25)",
         "anexo_boleto(15)",
         "falso_suporte(22)",
-        "dominio_parecido(45)"
+        "ameaca_bloqueio(20)",
+        "dominio_parecido(45)",
+        "combo_pedido_pretexto(20)"
       ]
     },
     {
@@ -599,11 +631,12 @@
       "label": "golpe",
       "channel": "whatsapp",
       "risk": "perigo",
-      "score": 85,
+      "score": 97,
       "signals": [
         "pedido_ajuda_dinheiro(25)",
         "pix(28)",
-        "sigilo(32)"
+        "sigilo(32)",
+        "combo_pedido_pretexto(12)"
       ]
     },
     {
@@ -615,7 +648,8 @@
       "signals": [
         "urgencia(18)",
         "conectar_carteira(38)",
-        "dominio_parecido(50)"
+        "dominio_parecido(50)",
+        "combo_pedido_pretexto(12)"
       ]
     }
   ]
