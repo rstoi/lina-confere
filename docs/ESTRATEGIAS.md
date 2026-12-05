@@ -1,0 +1,70 @@
+# Estratégias de proteção da Lina: o que existe, como medimos e como melhorar
+
+Este documento reúne as camadas de proteção do projeto, agrupadas pelo momento em que agem. Para cada uma mostramos onde ela está, o indicador que a mede, o valor atual e a próxima melhoria.
+
+**Origem dos números:**
+- **Testes automatizados:** `node --test "tests/*.test.mjs" "lab/test/*.test.mjs"`.
+- **Rodadas de saturação:** `docs/SATURACAO.md` e `web/data/saturacao/*.json`.
+- **Conjunto independente:** escrito por outro autor, que não conhecia as regras (`web/data/independente.json`).
+
+Todos os dados são fictícios ou sintéticos. Onde a medida vem do nosso próprio gerador, dizemos isso.
+
+## Mapa das camadas
+
+| Momento | Camada | O que faz | Onde está |
+|---|---|---|---|
+| **Preventiva** (antes do golpe chegar) | Protocolo de verificação | Código de sessão falado pelo assessor real, comunicado assinado, selo "isto é oficial?", 3 regras de ouro | Aba 3, `selo.html`, registro assinado Ed25519 |
+| | Educação e treino | Treinos de golpe simulado com consentimento, que terminam num alerta com casos reais noticiados; dicas do assistente | `golpe-simulado.html`, Rede Lina (treinos), `comportamento.js` |
+| | Registro oficial assinado | Lista de canais oficiais com versão, validade e revogação; recusa selo se estiver adulterado ou vencido | `web/data/registry.json`, aba 7 |
+| | Endurecimento do sistema | Defesas de base no sistema que grava na blockchain: consultas parametrizadas, scrypt, cookies seguros, segredos fora do código, tipos de arquivo permitidos | `lab/app.mjs` (modo corrigido) |
+| **Ativa** (no momento em que a pessoa vai agir) | "Isto é oficial?" | Cola link, telefone, carteira ou código e recebe oficial ou não reconhecido; pega imitações | Aba 1, `verifier.js` |
+| | Detector de mensagens | Regras por conceito (pedido + pretexto) e **proteção reforçada** (detector estatístico, ligado por padrão) | `heuristics.js`, `modelo.js`, `core.js` |
+| | Antes de assinar | Decodifica a transação, mostra o que sai da carteira, para quem e por quê, com simulação antes e depois e risco | Aba 2, `decoder.js` |
+| | Extensão "Lina Sempre Ativa" | Confere links nas páginas, com consentimento, ícone visível e pausa | `extension/` |
+| **Passiva** (em segundo plano, sem a pessoa agir) | Honeypot e iscas | Iscas e credenciais-canário no sistema; quem toca é registrado e alertado | `lab/app.mjs`, `lab/honeypot-rounds.mjs` |
+| | Monitoramento de incidentes | Alertas de força bruta, ataque distribuído, sessão adulterada, injeção, upload suspeito e enumeração; limite de taxa | `lab/app.mjs` (painel de alertas) |
+| | Acompanhamento de comportamento (consentido) | Índice de atitudes seguras, relatório semanal (você × rede × assistente), melhora ou piora, botões para continuar ou interromper | `comportamento.js`, aba Rede Lina |
+| | Radar de tendências | Assuntos de golpe em alta, agregados, sem perfilar pessoas | `rede.js` |
+| **Colaborativa** | Rede Lina | Indicadores anônimos (hash) com alerta por quórum e reputação; regras assinadas por 2 de 3 mantenedores, distribuídas com anti-rollback | `rede.js`, `docs/REDE_LINA.md` |
+| **Reativa** (depois do golpe ou do ataque) | Roteiro de 30 minutos | Passo a passo da empresa nos primeiros 30 minutos: conter, avisar, revogar, comunicar | Aba 3 |
+| | Orientação à vítima | "O que fazer agora": falar com o banco, registrar ocorrência, mandar para a família conferir | Cartão de resultado da aba 1 |
+| | Revogação no registro | Canal comprometido sai da lista assinada; a Lina passa a recusar | Registro assinado, aba 7 |
+| | Bloqueio automático | Limite de taxa (429), bloqueio por usuário+IP, rejeição de pedidos sem login | `lab/app.mjs` |
+| **Adaptativa** (melhora contínua) | Rodadas até a saturação | Atacantes × usuários sintéticos, lote reservado, parada após 2 rodadas sem ganho | `docs/SATURACAO.md` |
+| | Assistente que se avalia todo dia | Ajusta foco do treino, formato da dica e horário, com o motivo em frase simples | `comportamento.js` |
+
+## Indicadores e valores atuais
+
+| Indicador | Definição | Valor atual | Observação honesta |
+|---|---|---|---|
+| **Proteção (mensagens)**, gerador próprio | Golpes com pedido que recebem vermelho | **99,4–99,7%** em 6 lotes inéditos (36 mil mensagens) | Mesmo estilo do gerador que treinou o modelo |
+| **Proteção (mensagens)**, conjunto independente | Idem, em mensagens escritas por outro autor | **79,3%** antes das correções; metade reservada **81,3%** depois da rodada 1 (ver SATURACAO) | O número mais realista que temos; mostra a distância entre o laboratório e o mundo |
+| Alarme falso (mensagens) | Legítimas que recebem vermelho | Gerador: 1,1–1,3%; independente: 1,3%; 51 originais: 0% | Botão 🛡️ desligado = só regras, 0% no gerador |
+| Detecção de imitações | Links, telefones, perfis e carteiras parecidos com os oficiais | 96,5–99% com 0% de alarme falso | Lote reservado do gerador |
+| Transações | Transações perigosas classificadas como perigo | 100% com 0% de alarme falso | Casos fictícios do cenário |
+| Laboratório | Atacantes bloqueados e alertados; usuários legítimos prejudicados | 10/10; 0 | Cópia própria, em 127.0.0.1 |
+| Honeypot | Sessões de atacante capturadas; alarme falso; vazamento | 92,3%; 0%; 0 | O atacante "baixo e lento" com senha roubada escapa |
+| Piora de comportamento | Usuários cuja piora é detectada | Brusca 99,7% (~1 semana); gradual 78% (~2,5 semanas) | Rede simulada; só vê o que acontece no app |
+| Melhora de comportamento | Usuários cuja melhora é detectada | 97% | |
+| "Piorou" falso | Relatórios com piora em quem não mudou | 3,4% | |
+| Consentimento respeitado | Registros sem consentimento ou após interromper | 0 | Teste automatizado |
+| Assistente diário | Aprende horário, formato da dica e golpe fraco da pessoa | ≥ 90%, 76–88% e ≥ 80% | 30 dias simulados |
+| Treino simulado | Abertura, clique, digitação e envio; tempo até perceber; evolução | Calculados por pessoa | Nada digitado é guardado |
+| Cobertura do enunciado | Itens do Desafio 10 cobertos e testados | Todos, exceto assinatura em testnet pública (parcial) | `docs/COBERTURA.md` |
+| Qualidade | Testes automatizados passando | 231/231 | GitHub Actions a cada envio |
+
+## Estratégia de melhoria (por prioridade)
+
+1. **Fechar a distância entre o laboratório e o mundo** (maior ganho esperado):
+   - Mantemos um conjunto independente, escrito por outros autores, sempre dividido em duas metades: uma para corrigir e outra reservada para medir.
+   - Novos lotes entram a cada rodada (C para corrigir, D para medir) até a metade reservada parar de subir.
+   - Com parceiros, mensagens reais denunciadas viram o lote de teste, anonimizadas e com consentimento.
+2. **Treinar o detector estatístico com mais estilos de escrita.** O modelo atual aprendeu o estilo do nosso gerador. Juntar ao treino os lotes independentes de correção (nunca os reservados) e reavaliar o limiar na validação.
+3. **Reduzir o alarme falso.**
+   - Atenuantes verificáveis já existem: chamada de vídeo feita, canal oficial, "liguei para o número do app".
+   - Próximo passo: o "contato de confiança" cadastrado conta como atenuante.
+4. **Piora gradual de comportamento.** Testar uma tendência por regressão nas últimas 6 semanas e avisar o familiar de confiança, só com consentimento, quando a piora persistir.
+5. **Honeypot contra o invasor com senha roubada.** Segundo fator, aviso de novo acesso e iscas dentro do fluxo normal, como documentos-canário em cada conta.
+6. **Governança:**
+   - Cada número publicado vem acompanhado da sua origem (gerador próprio ou independente) e do seu limite.
+   - Toda melhoria passa pelo protocolo: medir antes, corrigir só com dados de treino, medir depois no lote reservado e parar ao saturar.
