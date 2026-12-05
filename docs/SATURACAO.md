@@ -199,3 +199,17 @@ Pedimos a agentes separados, sem acesso ao repositório nem às regras, que escr
 **Confirmação (rodada 6, sem mudanças):** conjunto H, teste puro de outro autor, medido uma única vez. O resultado foi **98,0% de proteção e 1,3% de alarme falso**. Ressalva do próprio autor: o H foi montado a partir de 3 a 5 modelos por tipo, então é mais repetitivo e mais fácil que D, F e G.
 
 **Saturou:** a metade B ficou parada nas duas últimas rodadas e os testes puros oscilam entre 92,7% e 98,0% conforme o autor. Mais rodadas com mensagens escritas por modelos de linguagem não trazem ganho consistente. O próximo salto depende de mensagens reais.
+
+### Última tentativa de 99% em mensagens de outros autores (05/12, ~05h50)
+| Passo | O que mudou | Medida |
+|---|---|---|
+| Validação (L + M + N, modelo treinado sem eles) | Limiar das mensagens sem nenhum sinal de regra: 0,8 → 0,7 | Proteção 98,7% → 99,1%, alarme falso igual (6,0% nesses estilos difíceis) |
+| I e J (não usados na escolha) | Mesmo limiar | 98,0% → 98,67% em cada; alarme falso igual (2,0% e 2,7%) |
+| Correções gerais a partir dos erros de I e J (I e J viram desenvolvimento) | "Próximos contemplados", "conta pessoal do gerente", "o boleto tinha erro, esse é o certo", "ligue com urgência", "malha fina"; três alarmes falsos gerais corrigidos (código de rastreio, "instale pela loja oficial", "taxa já inclusa") | I e J: 100% / 0,7% e 2,0% (não conta como teste) |
+| **K, teste lacrado novo (outro autor, medido uma vez)** | nada | **98,0% de proteção (IC 95%: 94,3–99,3%), 3,3% de alarme falso (1,4–7,6%)** |
+
+**Conclusão honesta:**
+- Em mensagens novas de outros autores, a proteção padrão para em cerca de **98%**: K 98,0%; deixando cada autor fora do treino, 98,1%; I e J antes de virarem desenvolvimento, 98,0–98,7%.
+- A meta de 99% foi atingida no gerador próprio (99,9%), mas **não** em mensagens novas de outros autores.
+- Cada ganho de proteção nessa faixa custa alarme falso, e a precisão em uso real já é baixa (~23–30% dos alertas a 1% de golpes).
+- O caminho para ir além é ter dados reais, não mais ajuste.

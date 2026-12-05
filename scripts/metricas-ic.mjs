@@ -37,14 +37,14 @@ function medir(nome, msgs, origem) {
 const TREINO = new Set(modelo.treino?.independentes || []);
 const conj = [];
 const ind = (f) => JSON.parse(readFileSync(new URL('../web/data/' + f, import.meta.url), 'utf8'));
-for (const [nome, f] of [['1º conjunto', 'independente.json'], ['C', 'independente-C.json'], ['D', 'independente-D.json'], ['E', 'independente-E.json'], ['F', 'independente-F.json'], ['G', 'independente-G.json'], ['H', 'independente-H.json'], ['I (lacrado)', 'independente-I.json'], ['J (lacrado)', 'independente-J.json']])
+for (const [nome, f] of [['1º conjunto', 'independente.json'], ['C', 'independente-C.json'], ['D', 'independente-D.json'], ['E', 'independente-E.json'], ['F', 'independente-F.json'], ['G', 'independente-G.json'], ['H', 'independente-H.json'], ['I (desenvolvimento)', 'independente-I.json'], ['J (desenvolvimento)', 'independente-J.json'], ['K (lacrado)', 'independente-K.json']])
   if (existsSync(new URL('../web/data/' + f, import.meta.url))) conj.push({ ...medir(nome, ind(f), 'outro autor (modelo de linguagem sem acesso às regras)'), usadoNoTreino: TREINO.has(f) });
 conj.push(medir('gerador 16010', generate({ seed: 16010, n: 6000, split: 'heldout', pack: 15 }), 'gerador próprio (lote reservado)'));
 const M = ind('messages.json').map((m) => ({ ...m, stage: 'ataque' }));
 conj.push(medir('51 originais', M, 'escritas pelo time'));
 
 // agregado dos conjuntos de outros autores
-const indep = conj.filter((c) => c.origem.startsWith('outro') && !c.usadoNoTreino);
+const indep = conj.filter((c) => c.origem.startsWith('outro') && !c.usadoNoTreino && !c.conjunto.includes('desenvolvimento'));
 const agg = {};
 for (const modo of Object.keys(MODOS)) {
   const tp = indep.reduce((a, c) => a + Math.round(c[modo].protecao * c.golpes), 0), n = indep.reduce((a, c) => a + c.golpes, 0);
