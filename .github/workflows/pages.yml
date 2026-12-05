@@ -19,7 +19,7 @@ jobs:
         with:
           node-version: 24
       - name: Testes (laboratorio, verificador, heuristicas, decodificador, rede)
-        run: node --test tests/ lab/test/
+        run: node --test "tests/*.test.mjs" "lab/test/*.test.mjs"
   deploy:
     needs: testes
     runs-on: ubuntu-latest
