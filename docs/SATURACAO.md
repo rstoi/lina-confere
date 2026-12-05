@@ -103,3 +103,17 @@ Curva medida na validação:
 - **Conclusão:** com 0% de alarme falso não conseguimos passar de 96–97% em frases inéditas. Por isso a proteção reforçada é uma escolha da pessoa ou da família (botão 🛡️ no topo da demo), com o custo explicado na tela. Ela pode servir, por exemplo, para quem já caiu em golpe.
 - **Exceção:** canais oficiais do registro nunca viram vermelho só pelo modelo.
 - **Teste:** `tests/modelo.test.mjs`.
+
+### Atualização: proteção reforçada ligada por padrão (05/12, ~04h30)
+Treinamos o modelo com mais dados: 40 sementes de treino, cerca de 118 mil mensagens, e o mesmo banco de paráfrases. Também passamos a usar um limiar que depende do que as regras já viram. Com algum sinal das regras, o modelo precisa passar de 0,7. Sem nenhum sinal, precisa passar de 0,8. A escolha foi feita na validação (16002), e a medida uma única vez num lote de teste novo (16004, 6.000 mensagens nunca usadas):
+
+| Lote de teste 16004 | Proteção | Alarme falso |
+|---|---|---|
+| Só regras | ~96% | 0% |
+| **Regras + proteção reforçada (padrão da demo)** | **99,27%** | **0,63%** |
+
+- **Lote 16003:** também medimos ali, mas ele já tinha servido de teste na versão anterior do modelo, então não conta como medida inédita. O resultado foi 99,13% de proteção com 0,67% de alarme falso.
+- **Mensagens conhecidas:** as 24 legítimas originais e as 67 legítimas do banco (virais: MBTI, ginástica de cadeira, Meu INSS, valores a receber, azeite) continuam sem vermelho. Nas 51 originais, o vermelho sobe para 26 de 27 golpes. O que falta é um primeiro contato sem pedido.
+- **Desligar:** a pessoa pode desligar a proteção reforçada no botão 🛡️ e ficar só com as regras.
+- **Testes:** `tests/modelo.test.mjs` exige pelo menos 99% de proteção e no máximo 1% de alarme falso no lote 16004.
+- **Limite:** o modelo e o gerador foram feitos pelo mesmo time. Em mensagens reais de golpistas o desempenho pode ser menor, e só dados reais diriam quanto.

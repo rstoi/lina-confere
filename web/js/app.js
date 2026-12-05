@@ -12,7 +12,7 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 const getJSON = async (p) => { const r = await fetch(p, { cache: 'no-store' }); if (!r.ok) throw new Error(p + ' ' + r.status); return r.json(); };
 const getText = async (p) => { const r = await fetch(p, { cache: 'no-store' }); if (!r.ok) throw new Error(p + ' ' + r.status); return r.text(); };
 
-const state = { pub: null, registries: {}, mode: 'valido', loaded: null, messages: [], txs: [], senior: false, voice: false, reforcado: false, modelo: null };
+const state = { pub: null, registries: {}, mode: 'valido', loaded: null, messages: [], txs: [], senior: false, voice: false, reforcado: true, modelo: null }; // proteção reforçada vem ligada; a pessoa pode desligar
 
 /* ---------- preferências ---------- */
 function applyPrefs() {
@@ -226,7 +226,7 @@ async function initMedidas() {
   // Recalcula ao vivo com os módulos reais (não apenas lê um número salvo).
   const tp = { golpe: 0, legit: 0 }; let fp = 0, fn = 0, tpos = 0, tneg = 0; const errors = [];
   for (const m of state.messages) {
-    const c = combine(m.text);
+    const c = combineCore(m.text, state.loaded); // aqui medimos só as regras; a proteção reforçada tem medida própria (docs/SATURACAO.md)
     const predGolpe = c.level === 'bad';
     const isGolpe = m.label === 'golpe';
     if (isGolpe && predGolpe) tpos++; else if (!isGolpe && !predGolpe) tneg++;
@@ -253,7 +253,8 @@ async function initMedidas() {
   <div class="card"><h3>Onde a Lina errou e qual a consequência</h3>
   ${errors.length ? `<ul class="signals">${errors.map((e) => `<li><b>${esc(e.tipo)}</b> · <span class="small">${esc(e.m.id)} (${esc(e.m.channel || '')})</span><br><span class="small">“${esc(e.m.text.slice(0, 220))}”</span><br><span class="small muted">Lina: ${esc(e.c.title)} · ${esc(e.m.notes || '')}</span><br><span class="small"><b>Consequência:</b> ${e.tipo.startsWith('Alarme') ? 'a pessoa liga para o canal oficial e confirma — custo: alguns minutos.' : 'a pessoa recebe amarelo (“não reconhecido, confirme pelo canal oficial”) em vez de vermelho; ainda é orientada a não agir antes de confirmar.'}</span></li>`).join('')}</ul>` : '<p>Nenhum erro neste conjunto — o que provavelmente significa que o conjunto é pequeno. Veja as limitações.</p>'}
   ${txErr.length ? `<p class="small">Transações fora do esperado: ${txErr.map(esc).join('; ')}</p>` : ''}</div>
-  <p class="small muted">Conjunto: ${state.messages.length} mensagens fictícias escritas pelo time (${tp.golpe} golpes, ${tp.legit} legítimas), incluindo legítimas com tom urgente para medir alarme falso. É um conjunto pequeno: os números mostram o comportamento, não uma taxa de acerto garantida no mundo real.</p>`;
+  <p class="small muted">Conjunto: ${state.messages.length} mensagens fictícias escritas pelo time (${tp.golpe} golpes, ${tp.legit} legítimas), incluindo legítimas com tom urgente para medir alarme falso. É um conjunto pequeno: os números mostram o comportamento, não uma taxa de acerto garantida no mundo real.</p>
+  <p class="small">Estes números são <b>só das regras</b>. Com a <b>proteção reforçada</b> (🛡️, ligada por padrão, detector estatístico extra), neste conjunto o vermelho sobe para 26 de 27 golpes, ainda sem alarme falso; em 6.000 mensagens inéditas, 99,3% dos golpes com pedido ficam vermelhos, com 0,6% de alarme falso. <a href="https://github.com/rstoi/lina-confere/blob/main/docs/SATURACAO.md">Como medimos</a>.</p>`;
 }
 
 /* ---------- 3 e 6: conteúdo estático ---------- */
@@ -281,7 +282,7 @@ async function boot() {
     const t = $('#confereInput')?.value; if (t && t.trim()) renderConfere(t);
     const n = document.createElement('div'); n.setAttribute('role', 'status'); n.className = 'small';
     n.style.cssText = 'position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--card);color:var(--ink);border:1px solid currentColor;border-radius:10px;padding:10px 14px;max-width:520px;z-index:50';
-    n.textContent = state.reforcado ? 'Proteção reforçada LIGADA: a Lina pega mais golpes escritos de jeitos novos, mas vai dar mais alarme falso (cerca de 3 em cada 100 mensagens normais).' : 'Proteção reforçada desligada: só as regras da Lina, sem alarme falso nos nossos testes.';
+    n.textContent = state.reforcado ? 'Proteção reforçada LIGADA: a Lina pega mais golpes escritos de jeitos novos (99 em cada 100 nos nossos testes), com um pouco mais de alarme falso (cerca de 1 em cada 150 mensagens normais).' : 'Proteção reforçada desligada: só as regras da Lina (cerca de 96 em cada 100 golpes, sem alarme falso nos nossos testes).';
     document.body.appendChild(n); setTimeout(() => n.remove(), 5000);
   };
   document.querySelectorAll('.tabs button').forEach((b) => (b.onclick = () => showTab(b.dataset.tab)));

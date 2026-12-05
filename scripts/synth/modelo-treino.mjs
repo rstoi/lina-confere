@@ -8,7 +8,8 @@ import { tokens } from '../../web/js/modelo.js';
 
 const PACK = 15;
 const docs = [];
-for (const seed of [9201, 9202, 9203, 9204, 9205, 9206]) for (const m of generate({ seed, n: 3000, split: 'train', pack: PACK })) {
+const SEEDS = Array.from({ length: +(process.env.NS || 6) }, (_, i) => 9201 + i);
+for (const seed of SEEDS) for (const m of generate({ seed, n: 3000, split: 'train', pack: PACK })) {
   if (m.label === 'golpe' && m.stage === 'contato') continue; // primeiro contato sem pedido não é o alvo do modelo
   docs.push([m.text, m.label === 'golpe' ? 1 : 0]);
 }
@@ -32,7 +33,7 @@ for (let ep = 0; ep < EP; ep++) {
   }
 }
 const pesos = {}; for (const [w, i] of vocab) if (Math.abs(W[i]) > 0.05) pesos[w] = Math.round(W[i] * 1000) / 1000;
-const out = { versao: 1, treino: { pacote: PACK, sementes: [9201, 9202, 9203, 9204, 9205, 9206], banco: BANCO_GOLPES.length + BANCO_LEGITIMAS.length, documentos: docs.length }, vies: Math.round(b * 1000) / 1000, pesos };
+const out = { versao: 1, treino: { pacote: PACK, sementes: SEEDS, banco: BANCO_GOLPES.length + BANCO_LEGITIMAS.length, documentos: docs.length }, vies: Math.round(b * 1000) / 1000, pesos };
 console.log('documentos', docs.length, 'vocabulário', vocab.size, 'pesos', Object.keys(pesos).length);
 if (process.argv.includes('--salvar')) writeFileSync(new URL('../../web/data/modelo.json', import.meta.url), JSON.stringify(out) + '\n');
 export default out;

@@ -4,9 +4,10 @@ import { analyzeMessage } from './heuristics.js';
 import { probGolpe } from './modelo.js';
 
 // Proteção reforçada (opcional, ligada pela pessoa ou pela família): um detector estatístico extra que pega mais golpes
-// escritos de jeitos novos, ao custo de mais alarme falso. Medido num lote inédito: 99,3% de proteção, 3,5% de alarme falso
-// (modo padrão: 95,8% e 0%). Ver docs/SATURACAO.md.
-export const LIMIAR_REFORCADO = 0.7;
+// escritos de jeitos novos, ao custo de um pouco de alarme falso. Limiar escolhido na validação (16002) e medido num lote
+// inédito (16004): 99,27% de proteção, 0,63% de alarme falso (só regras: ~96% e 0%). Ver docs/SATURACAO.md.
+// O limiar depende do que as regras já viram: com algum sinal (atenção) basta 0,7; sem nenhum sinal, exige 0,8.
+export const LIMIAR_REFORCADO = { comSinal: 0.7, semSinal: 0.8 };
 
 export function looksLikeSingleItem(text) {
   const t = text.trim();
@@ -55,11 +56,12 @@ export function combine(text, loaded, opts = {}) {
   let reforcado = null;
   if (opts.reforcado && opts.modelo && level !== 'bad' && !allOfficial) {
     const p = probGolpe(text, opts.modelo);
-    if (p != null && p > (opts.limiar ?? LIMIAR_REFORCADO)) {
+    const lim = opts.limiar ?? (h.risk !== 'baixo' ? LIMIAR_REFORCADO.comSinal : LIMIAR_REFORCADO.semSinal);
+    if (p != null && p > lim) {
       reforcado = { p };
       level = 'bad'; pose = 'lina-alerta.png';
       title = 'Pare! A proteção reforçada achou cara de golpe.';
-      lead = 'O jeito como esta mensagem foi escrita se parece muito com golpes conhecidos. Pode ser alarme falso (acontece com cerca de 3 em cada 100 mensagens normais), então não precisa entrar em pânico: só não pague, não clique e não passe dados antes de confirmar pelo canal oficial ou com alguém de confiança.';
+      lead = 'O jeito como esta mensagem foi escrita se parece muito com golpes conhecidos. Pode ser alarme falso (nos nossos testes, cerca de 1 em cada 150 mensagens normais), então não precisa entrar em pânico: só não pague, não clique e não passe dados antes de confirmar pelo canal oficial ou com alguém de confiança.';
     }
   }
   return { level, title, lead, pose, h, items, loaded, reforcado };
