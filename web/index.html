@@ -7,6 +7,7 @@
 <meta name="description" content="Verificador anti-golpe para idosos e investidores leigos: confere link, carteira, telefone ou código contra um registro oficial assinado, traduz transações em português e mostra o laboratório de segurança do sistema que grava na blockchain.">
 <link rel="icon" href="img/lina-rosto.png">
 <link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/guiado.css">
 </head>
 <body>
 <a class="skip" href="#main">Pular para o conteúdo</a>
@@ -19,43 +20,78 @@
     </div>
   </div>
   <div class="top-actions">
-    <button id="reforcoToggle" class="pill" aria-pressed="false" title="Detector extra (ligado): pega mais golpes escritos de jeitos novos (99 em cada 100 nos nossos testes), com um pouco mais de alarme falso (cerca de 1 em cada 80 mensagens normais). Toque para desligar.">🛡️ Proteção reforçada</button>
-    <button id="seniorToggle" class="pill" aria-pressed="false" title="Letras grandes, alto contraste e leitura em voz alta">👓 Modo letra grande</button>
-    <button id="voiceToggle" class="pill" aria-pressed="false" title="A Lina lê o resultado em voz alta">🔊 Ler em voz alta</button>
+    <button id="seniorToggle" class="pill" aria-pressed="false">👓 Letra grande</button>
+    <button id="voiceToggle" class="pill" aria-pressed="false">🔊 Ler em voz alta</button>
+    <button id="ajustesBtn" class="pill" aria-expanded="false" aria-controls="ajustesPanel">⚙️ Ajustes</button>
+  </div>
+  <div id="ajustesPanel" class="ajustes" hidden>
+    <h2>Ajustes</h2>
+    <div class="ajuste-row">
+      <button id="reforcoToggle" class="switch" role="switch" aria-checked="true" aria-pressed="true"><span class="knob"></span><span class="sr">Proteção reforçada</span></button>
+      <div>
+        <b>🛡️ Proteção reforçada</b> <span class="estado" id="reforcoEstado">ligada</span>
+        <p class="small">Um detector extra que pega golpes escritos de jeitos novos. Nos nossos testes, pegou 99 em cada 100 golpes. Às vezes dá alarme falso (cerca de 1 em cada 80 mensagens normais). Recomendamos deixar ligada.</p>
+      </div>
+    </div>
+    <button type="button" class="btn small" id="ajustesFechar">Fechar</button>
   </div>
 </header>
 
 <nav class="tabs" role="tablist" aria-label="Seções">
-  <button role="tab" aria-selected="true"  data-tab="confere">1 · Isto é oficial?</button>
-  <button role="tab" aria-selected="false" data-tab="assinar">2 · Antes de assinar</button>
-  <button role="tab" aria-selected="false" data-tab="protocolo">3 · Protocolo e 30 minutos</button>
-  <button role="tab" aria-selected="false" data-tab="lab">4 · Laboratório de segurança</button>
-  <button role="tab" aria-selected="false" data-tab="medidas">5 · Como medimos</button>
-  <button role="tab" aria-selected="false" data-tab="rede">6 · Rede Lina</button>
-  <button role="tab" aria-selected="false" data-tab="sobre">7 · Registro e sobre</button>
+  <div class="tabs-group" role="presentation">
+    <button role="tab" aria-selected="true"  data-tab="confere">🔎 Conferir mensagem</button>
+    <button role="tab" aria-selected="false" data-tab="assinar">✍️ Antes de assinar</button>
+    <button role="tab" aria-selected="false" data-tab="protocolo">🆘 Regras e emergência</button>
+  </div>
+  <div class="tabs-group bastidores" role="presentation">
+    <span class="tabs-label" aria-hidden="true">Bastidores · para avaliadores:</span>
+    <button role="tab" aria-selected="false" data-tab="lab">Laboratório</button>
+    <button role="tab" aria-selected="false" data-tab="medidas">Como medimos</button>
+    <button role="tab" aria-selected="false" data-tab="rede">Rede Lina</button>
+    <button role="tab" aria-selected="false" data-tab="sobre">Registro e sobre</button>
+  </div>
 </nav>
 
 <main id="main">
 
 <!-- 1. CONFERE -->
 <section id="tab-confere" class="tab-panel" role="tabpanel">
-  <div class="hero">
-    <img src="img/lina-ola.png" alt="Lina, a mascote, acenando" class="hero-lina" id="heroLina">
-    <div class="hero-text">
-      <h1>Recebeu uma mensagem, link, telefone ou carteira e ficou na dúvida?</h1>
-      <p>Cole aqui. Em até 10 segundos a Lina confere no <b>registro oficial assinado</b> da Glina e explica, em português simples, o que fazer.</p>
-      <p style="margin-top:10px"><button type="button" class="btn primary" id="tourBtn">▶ Tour guiado (40 s)</button> <a href="pitch.html" class="btn ghost" style="text-decoration:none">🎬 Vídeo pitch</a></p>
+  <div class="lina-fala">
+    <img src="img/lina-ola.png" alt="Lina, a assistente, acenando" class="hero-lina" id="heroLina">
+    <div class="bubble" id="heroBubble">
+      <h1>Oi! Eu sou a Lina. 👋</h1>
+      <p>Recebeu uma mensagem, um link, um telefone ou um pedido de dinheiro e ficou na dúvida? <b>Me mostra que a gente confere junto.</b><span class="so-largo"> Sem pressa: quem tem pressa é o golpista.</span></p>
     </div>
   </div>
 
-  <form id="confereForm" class="card">
-    <label for="confereInput" class="big-label">Cole a mensagem, o link, o telefone, o código ou o endereço da carteira</label>
-    <textarea id="confereInput" rows="5" placeholder="Ex.: Oi mãe, troquei de número! Me manda um Pix urgente…  ou  https://glina-investimentos.example/app  ou  GLN-4821"></textarea>
-    <div class="row">
-      <button type="submit" class="btn primary">Conferir agora</button>
-      <button type="button" class="btn ghost" id="pasteBtn">📋 Colar</button>
-      <button type="button" class="btn ghost" id="clearBtn">Limpar</button>
+  <ol class="stepper" id="stepper" aria-label="Como funciona">
+    <li data-step="1" class="ativo"><span class="num">1</span><span>Cole o que recebeu</span></li>
+    <li data-step="2"><span class="num">2</span><span>A Lina confere</span></li>
+    <li data-step="3"><span class="num">3</span><span>Você sabe o que fazer</span></li>
+  </ol>
+
+  <form id="confereForm" class="card passo-card">
+    <div class="label-row">
+      <label for="confereInput" class="big-label"><span class="passo-n">1</span> Cole aqui o que você recebeu</label>
+      <button type="button" class="tip" aria-expanded="false" aria-controls="tip-colar">❔ Como faço?</button>
     </div>
+    <div class="tip-bubble" id="tip-colar" hidden>
+      <img src="img/lina-rosto.png" alt="">
+      <div>
+        <b>É fácil:</b> no WhatsApp, segure o dedo em cima da mensagem, toque em <b>Copiar</b> e depois toque no botão <b>📋 Colar</b> aqui embaixo.
+        Pode ser a mensagem inteira, só o link, um telefone, o código que o assessor falou (ex.: <code>GLN-4821</code>) ou o endereço de uma carteira. <b>Nada sai do seu aparelho.</b>
+      </div>
+    </div>
+    <textarea id="confereInput" rows="5" placeholder="Exemplo: Oi mãe, troquei de número! Me manda um Pix urgente…" aria-describedby="linaHint"></textarea>
+    <div class="row colar-row">
+      <button type="button" class="btn" id="pasteBtn">📋 Colar</button>
+      <button type="button" class="btn ghost" id="clearBtn">Apagar</button>
+    </div>
+    <div id="linaHint" class="lina-hint" aria-live="polite">
+      <img src="img/lina-rosto.png" alt="">
+      <span>Estou esperando. Pode colar a mensagem do jeito que chegou.</span>
+    </div>
+    <button type="submit" class="btn primary grande" id="confereBtn"><span class="passo-n claro">2</span> Conferir com a Lina</button>
     <details class="examples">
       <summary>Não tem nada para colar? Experimente um exemplo</summary>
       <div id="exampleChips" class="chips"></div>
@@ -64,29 +100,35 @@
 
   <div id="confereResult" aria-live="polite"></div>
 
-  <div class="card trusted">
-    <h2>Meu contato de confiança</h2>
-    <p>Golpista tem pressa e pede segredo. A Lina sempre sugere: <b>pare, desligue e fale com alguém de confiança</b>. Cadastre aqui (fica só neste aparelho).</p>
+  <details class="card trusted" id="trustCard">
+    <summary><span class="trusted-title">👨‍👩‍👧 Meu contato de confiança</span> <span class="small muted" id="trustResumo">Quem você chama quando bate a dúvida?</span></summary>
+    <p>Golpista tem pressa e pede segredo. Por isso a Lina sempre sugere: <b>pare, desligue e fale com alguém de confiança</b>. Cadastre essa pessoa aqui. Os dados ficam <b>só neste aparelho</b>.</p>
     <div class="row wrap">
       <input id="trustName" placeholder="Nome (ex.: minha filha Ana)" aria-label="Nome do contato de confiança">
       <input id="trustPhone" placeholder="Telefone" aria-label="Telefone do contato de confiança" inputmode="tel">
       <button class="btn" id="trustSave" type="button">Salvar</button>
     </div>
-    <p class="muted small" id="trustInfo"></p>
-  </div>
+    <p class="small" id="trustInfo"></p>
+  </details>
+
+  <p class="avaliador small">Avaliando o projeto? <button type="button" class="link" id="tourBtn">▶ Tour guiado (40 s)</button> · <a href="pitch.html">🎬 Vídeo pitch</a> · <a href="slides.html">Slides</a></p>
 </section>
 
 <!-- 2. ASSINAR -->
 <section id="tab-assinar" class="tab-panel" role="tabpanel" hidden>
-  <div class="hero">
+  <div class="lina-fala">
     <img src="img/lina-prancheta.png" alt="Lina segurando uma prancheta" class="hero-lina">
-    <div class="hero-text">
-      <h1>Antes de apertar “Confirmar” na carteira</h1>
-      <p>A carteira mostra números e códigos. A Lina traduz: <b>o que vai sair, para quem, e se dá permissão demais</b>. E mostra seu saldo e suas permissões <b>antes e depois</b>.</p>
+    <div class="bubble">
+      <h1>Antes de apertar “Confirmar” na carteira, me mostra.</h1>
+      <p>A carteira mostra números e códigos difíceis. Eu traduzo para você: <b>o que vai sair, para quem, e se estão pedindo permissão demais</b>.</p>
     </div>
   </div>
-  <div class="card">
-    <label for="txSelect" class="big-label">Escolha uma transação fictícia de exemplo</label>
+  <div class="card passo-card">
+    <div class="label-row">
+      <label for="txSelect" class="big-label"><span class="passo-n">1</span> Escolha a transação que a carteira mostrou</label>
+      <button type="button" class="tip" aria-expanded="false" aria-controls="tip-tx">❔ O que é isso?</button>
+    </div>
+    <div class="tip-bubble" id="tip-tx" hidden><img src="img/lina-rosto.png" alt=""><div>Quando um site pede para você <b>“assinar”</b> ou <b>“aprovar”</b> algo na carteira, isso pode dar a alguém o direito de mexer no seu dinheiro. Aqui há <b>exemplos fictícios</b>; a Lina explica cada um em português e mostra seu saldo <b>antes e depois</b>.</div></div>
     <select id="txSelect"></select>
     <details>
       <summary>Avançado: colar dados da transação (JSON)</summary>

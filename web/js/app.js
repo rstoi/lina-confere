@@ -20,7 +20,8 @@ function applyPrefs() {
   document.body.classList.toggle('senior', state.senior);
   $('#seniorToggle').setAttribute('aria-pressed', String(state.senior));
   $('#voiceToggle').setAttribute('aria-pressed', String(state.voice));
-  const rf = document.getElementById('reforcoToggle'); if (rf) rf.setAttribute('aria-pressed', String(state.reforcado));
+  const rf = document.getElementById('reforcoToggle'); if (rf) { rf.setAttribute('aria-pressed', String(state.reforcado)); rf.setAttribute('aria-checked', String(state.reforcado)); }
+  const re = document.getElementById('reforcoEstado'); if (re) { re.textContent = state.reforcado ? 'ligada' : 'desligada'; re.classList.toggle('off', !state.reforcado); }
 }
 function savePrefs() { try { localStorage.setItem('lina-prefs', JSON.stringify({ senior: state.senior, voice: state.voice, reforcado: state.reforcado })); } catch {} }
 function loadPrefs() { try { Object.assign(state, JSON.parse(localStorage.getItem('lina-prefs') || '{}')); } catch {} }
@@ -72,54 +73,119 @@ const VERD = {
 
 function trusted() { try { return JSON.parse(localStorage.getItem('lina-trust') || 'null'); } catch { return null; } }
 
+/* ---------- fluxo guiado: passo a passo, dicas e análise ao vivo ---------- */
+function setStep(n) {
+  document.querySelectorAll('#stepper li').forEach((li) => {
+    const s = +li.dataset.step;
+    li.classList.toggle('ativo', s === n);
+    li.classList.toggle('feito', s < n);
+    li.setAttribute('aria-current', s === n ? 'step' : 'false');
+  });
+}
+function initTips(root = document) {
+  root.querySelectorAll('.tip[aria-controls]').forEach((b) => {
+    if (b.dataset.ok) return; b.dataset.ok = '1';
+    b.addEventListener('click', () => {
+      const box = document.getElementById(b.getAttribute('aria-controls')); if (!box) return;
+      const abrir = box.hidden; box.hidden = !abrir; b.setAttribute('aria-expanded', String(abrir));
+      if (abrir) speak(box.textContent.trim());
+    });
+  });
+}
+const KIND_PT = { urls: ['link', 'links'], phones: ['telefone', 'telefones'], wallets: ['carteira', 'carteiras'], codes: ['código', 'códigos'], emails: ['e-mail', 'e-mails'], handles: ['perfil', 'perfis'] };
+function liveHint(text) {
+  const el = $('#linaHint'); if (!el) return;
+  const t = text.trim();
+  const put = (cls, html) => { el.className = 'lina-hint ' + cls; el.innerHTML = `<img src="img/lina-rosto.png" alt=""><span>${html}</span>`; };
+  if (!t) { setStep(1); return put('', 'Estou esperando. Pode colar a mensagem do jeito que chegou.'); }
+  setStep(2);
+  let c; try { c = combine(t); } catch { return put('h-info', 'Pronto! Agora toque em <b>Conferir com a Lina</b>.'); }
+  const ex = c.h.extracted || {};
+  const tags = Object.entries(KIND_PT).map(([k, [um, varios]]) => { const n = (ex[k] || []).length; return n ? `<span class="tg">${n} ${n > 1 ? varios : um}</span>` : ''; }).join('');
+  const nSinais = (c.h.signals || []).filter((s) => s.id !== 'verificacao_feita').length;
+  const viu = tags ? ` Já encontrei: ${tags}` : '';
+  if (c.level === 'bad') return put('h-bad', `Hum… já vi sinais que golpistas costumam usar.${viu}<br><b>Não faça nada ainda</b>: toque em <b>Conferir com a Lina</b> que eu te explico com calma.`);
+  if (nSinais || c.level === 'warn') return put('h-warn', `Vou olhar isso com atenção.${viu}<br>Toque em <b>Conferir com a Lina</b>.`);
+  return put('h-info', `Pronto!${viu || ' Recebi o que você colou.'}<br>Agora toque em <b>Conferir com a Lina</b>.`);
+}
+
+const ABERTURA = {
+  bad: 'Que bom que você me mostrou antes de agir.',
+  warn: 'Boa ideia conferir antes!',
+  neutral: 'Obrigada por conferir.',
+  ok: 'Conferi para você.',
+};
+const SELO = { bad: 'Perigo', warn: 'Atenção', neutral: 'Não confirmado', ok: 'Tudo certo' };
+
 function renderConfere(text) {
   const out = $('#confereResult');
-  if (!text.trim()) { out.innerHTML = ''; return; }
+  if (!text.trim()) { out.innerHTML = ''; liveHint(''); $('#confereInput').focus(); return; }
   const t0 = performance.now();
   const c = combine(text);
   const ms = Math.max(1, Math.round(performance.now() - t0));
   const tr = trusted();
   registrar('conferiu_antes'); // conferir antes de agir é a atitude segura que o relatório semanal acompanha (só com consentimento)
+  const principal = c.level === 'ok'
+    ? 'Pode seguir, mas só pelo app ou site oficial que você já conhece.'
+    : c.level === 'neutral' ? 'Espere. Não faça nada até conseguir confirmar pelo canal oficial.'
+    : 'Não clique, não faça Pix e não assine nada agora.';
   const steps = c.level === 'ok'
-    ? ['Use só o app ou o site oficial que você já conhece.', 'Nunca passe senha, código do SMS ou frase da carteira para ninguém.']
-    : ['Não clique no link, não faça Pix e não assine nada agora.', 'Desligue ou saia da conversa. Golpista tem pressa — você não precisa ter.', tr ? `Ligue para ${esc(tr.name)} (${esc(tr.phone)}) e conte o que aconteceu.` : 'Fale com alguém de confiança da sua família.', 'Ligue para a Glina pelo número que está no app oficial (nunca pelo número da mensagem).', 'Se já pagou ou passou dados: avise seu banco imediatamente e registre boletim de ocorrência.'];
-  const sigs = (c.h.signals || []).slice().sort((a, b) => (b.weight || 0) - (a.weight || 0));
+    ? ['Nunca passe senha, código do SMS ou frase da carteira para ninguém.']
+    : ['Saia da conversa ou desligue. Golpista tem pressa; você não precisa ter.', tr ? `Ligue para ${esc(tr.name)} e conte o que aconteceu.` : 'Fale com alguém de confiança da sua família.', 'Se quiser confirmar com a Glina, ligue para o número que está <b>no app oficial</b>, nunca para o número da mensagem.'];
+  const sigs = (c.h.signals || []).filter((s) => s.id !== 'verificacao_feita').slice().sort((a, b) => (b.weight || 0) - (a.weight || 0));
+  const temPorque = c.items.length || sigs.length || c.h.advice;
   out.innerHTML = `
-  <div class="verdict v-${c.level}">
-    <img src="img/${c.pose}" alt="Lina">
-    <div>
-      <h2>${esc(c.title)}</h2>
-      <p class="lead">${esc(c.lead)}</p>
-      ${c.h.advice ? `<p><b>A Lina diz:</b> ${esc(c.h.advice)}</p>` : ''}
-      <h3>O que fazer agora</h3>
-      <ol class="steps">${steps.map((s) => `<li>${s}</li>`).join('')}</ol>
-      ${c.level === 'bad' || c.level === 'warn' ? htmlPrimeirosMinutos(esc) : ''}
-      <div class="actions">
-        <button class="btn small" data-act="speak">🔊 Ouvir</button>
-        ${tr ? `<a class="btn small" href="tel:${esc(tr.phone)}">📞 Ligar para ${esc(tr.name)}</a>` : ''}
-        <button class="btn small" data-act="share">📤 Mandar para a família conferir</button>
+  <div class="resposta r-${c.level}" tabindex="-1" id="respostaLina">
+    <div class="resposta-topo">
+      <img src="img/${c.pose}" alt="Lina">
+      <div>
+        <span class="selo">${SELO[c.level] || ''}</span>
+        <h2>${esc(c.title)}</h2>
+        <p class="lead">${esc(ABERTURA[c.level] || '')} ${esc(c.lead)}</p>
       </div>
     </div>
+    <div class="fazer">
+      <h3><span class="passo-n">3</span> O que fazer agora</h3>
+      <p class="principal">${principal}</p>
+      <ol>${steps.map((s) => `<li>${s}</li>`).join('')}</ol>
+      ${c.level === 'bad' || c.level === 'warn' ? htmlPrimeirosMinutos(esc) : ''}
+    </div>
+    <div class="actions">
+      ${tr && c.level !== 'ok' ? `<a class="btn primary" href="tel:${esc(tr.phone)}">📞 Ligar para ${esc(tr.name)}</a>` : ''}
+      <button class="btn" data-act="share">📤 Pedir ajuda à família</button>
+      <button class="btn" data-act="speak">🔊 Ouvir a Lina</button>
+    </div>
+    ${!tr && c.level !== 'ok' ? `<p class="small" style="margin-top:10px">Dica: cadastre lá embaixo o seu <b>contato de confiança</b>. Da próxima vez, aparece aqui um botão para ligar direto para essa pessoa.</p>` : ''}
   </div>
-  ${c.items.length ? `<div class="card"><h3>O que eu conferi no registro oficial</h3><div class="items">${c.items.map((i) => `
-    <div class="item"><b class="kind">${esc(KIND[i.r.kind] || 'Item')}</b><code>${esc(i.input)}</code>
-      <span class="badge ${VERD[i.r.verdict]?.cls || ''}">${esc(VERD[i.r.verdict]?.txt || i.r.verdict)}</span>
-      <div class="small">${esc(i.r.explanation || '')}${i.r.lookalikeOf ? ` <b>Parece com:</b> <code>${esc(i.r.lookalikeOf)}</code>` : ''}</div></div>`).join('')}</div>
-    <p class="small muted">Registro: ${esc(regLabel(c.loaded))}</p></div>` : ''}
-  ${sigs.length ? `<div class="card details-tech"><h3>Sinais que a Lina encontrou <span class="badge b-${c.h.risk}">${esc(c.h.risk)} · ${c.h.score}/100</span></h3>
-    <ul class="signals">${sigs.map((s) => `<li><span class="w">peso ${s.weight}</span><b>${esc(s.label)}</b>${s.excerpt ? `<br><span class="small muted">“${esc(s.excerpt)}”</span>` : ''}</li>`).join('')}</ul></div>` : ''}
-  <p class="small muted">Conferido em ${ms} ms, no seu aparelho. Nada do que você colou foi enviado para a internet.</p>`;
-  const spoken = `${c.title} ${c.lead} ${steps[0]}`;
+  ${temPorque ? `<details class="porque">
+    <summary>🔍 Por que a Lina acha isso? <span class="small muted">(toque para ver os detalhes)</span></summary>
+    ${c.h.advice ? `<p><b>A Lina explica:</b> ${esc(c.h.advice)}</p>` : ''}
+    ${sigs.length ? `<h4>O que me chamou a atenção na mensagem</h4>
+      <ul class="signals">${sigs.map((s) => `<li><b>${esc(s.label)}</b>${s.excerpt ? `<br><span class="small muted">“${esc(s.excerpt)}”</span>` : ''}<span class="w details-tech">peso ${s.weight}</span></li>`).join('')}</ul>` : ''}
+    ${c.reforcado ? `<p class="small">A <b>proteção reforçada</b> também achou o jeito de escrever parecido com golpes conhecidos (${Math.round(c.reforcado.p * 100)}% de semelhança).</p>` : ''}
+    ${c.items.length ? `<h4>O que eu conferi no registro oficial assinado</h4><div class="items">${c.items.map((i) => `
+      <div class="item"><b class="kind">${esc(KIND[i.r.kind] || 'Item')}</b><code>${esc(i.input)}</code>
+        <span class="badge ${VERD[i.r.verdict]?.cls || ''}">${esc(VERD[i.r.verdict]?.txt || i.r.verdict)}</span>
+        <div class="small">${esc(i.r.explanation || '')}${i.r.lookalikeOf ? ` <b>Parece com:</b> <code>${esc(i.r.lookalikeOf)}</code>` : ''}</div></div>`).join('')}</div>
+      <p class="small muted details-tech">Registro: ${esc(regLabel(c.loaded))}${sigs.length ? ` · pontuação das regras ${c.h.score}/100 (${esc(c.h.risk)})` : ''}</p>` : ''}
+  </details>` : ''}
+  <p class="de-novo"><button type="button" class="btn ghost" data-act="nova">↺ Conferir outra mensagem</button></p>
+  <p class="small muted" style="text-align:center">Conferido em ${ms} ms, no seu aparelho. Nada do que você colou foi enviado para a internet.</p>`;
+  const spoken = `${ABERTURA[c.level] || ''} ${c.title} ${c.lead} ${principal.replace(/<[^>]+>/g, '')}`;
   out.querySelector('[data-act=speak]').onclick = () => { const v = state.voice; state.voice = true; speak(spoken); state.voice = v; };
   out.querySelector('a[href^="tel:"]')?.addEventListener('click', () => registrar('pediu_ajuda'));
+  out.querySelector('[data-act=nova]').onclick = () => { $('#clearBtn').click(); window.scrollTo({ top: 0, behavior: 'smooth' }); $('#confereInput').focus(); };
   out.querySelector('[data-act=share]').onclick = async () => {
     registrar('pediu_ajuda');
     const msg = `A Lina conferiu uma mensagem que recebi: "${c.title}". Pode me ajudar a ver? (${location.href.split('#')[0]})`;
-    if (navigator.share) { try { await navigator.share({ text: msg }); } catch {} } else { await navigator.clipboard?.writeText(msg); alertInline(out, 'Texto copiado. Cole no WhatsApp da sua família.'); }
+    if (navigator.share) { try { await navigator.share({ text: msg }); } catch {} } else { await navigator.clipboard?.writeText(msg); alertInline(out.querySelector('.resposta'), 'Texto copiado. Cole no WhatsApp da sua família.'); }
   };
   speak(spoken);
+  setStep(3);
   $('#heroLina').src = 'img/' + c.pose;
+  const hb = $('#heroBubble'); if (hb) hb.innerHTML = `<h1>${{ bad: 'Calma, estou aqui com você.', warn: 'Vamos com cuidado.', neutral: 'Melhor esperar um pouco.', ok: 'Boa notícia!' }[c.level] || 'Pronto!'}</h1><p>Olhe a resposta logo abaixo. Se ficar em dúvida, toque em <b>Pedir ajuda à família</b>.</p>`;
   out.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  $('#respostaLina')?.focus({ preventScroll: true });
 }
 function alertInline(el, msg) { const p = document.createElement('p'); p.className = 'small'; p.textContent = msg; el.appendChild(p); }
 
@@ -130,7 +196,7 @@ function renderExamples() {
   const legit = ms.filter((m) => m.label === 'legitima').slice(0, 3);
   const singles = ['https://glina-investimentos.example', 'https://gIina-investimentos.example/login', 'GLN-4821'];
   const box = $('#exampleChips');
-  const add = (label, text) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = label; b.onclick = () => { $('#confereInput').value = text; renderConfere(text); }; box.appendChild(b); };
+  const add = (label, text) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = label; b.onclick = () => { $('#confereInput').value = text; liveHint(text); renderConfere(text); }; box.appendChild(b); };
   golpes.forEach((m) => add('🚩 ' + (m.notes || m.channel || 'golpe').slice(0, 40), m.text));
   legit.forEach((m) => add('✅ ' + (m.notes || m.channel || 'legítima').slice(0, 40), m.text));
   const reg = state.loaded?.registry?.payload || state.loaded?.registry;
@@ -290,9 +356,17 @@ async function boot() {
   document.querySelectorAll('.tabs button').forEach((b) => (b.onclick = () => showTab(b.dataset.tab)));
   const tr = trusted(); if (tr) { $('#trustName').value = tr.name; $('#trustPhone').value = tr.phone; $('#trustInfo').textContent = `Salvo: ${tr.name}.`; }
   $('#trustSave').onclick = () => { const v = { name: $('#trustName').value.trim(), phone: $('#trustPhone').value.trim() }; if (!v.name) return; localStorage.setItem('lina-trust', JSON.stringify(v)); $('#trustInfo').textContent = `Salvo: ${v.name}. A Lina vai sugerir ligar para essa pessoa quando algo parecer golpe.`; };
+  const aj = $('#ajustesBtn'), ap = $('#ajustesPanel');
+  const fecharAjustes = () => { ap.hidden = true; aj.setAttribute('aria-expanded', 'false'); };
+  if (aj) { aj.onclick = () => { ap.hidden = !ap.hidden; aj.setAttribute('aria-expanded', String(!ap.hidden)); }; $('#ajustesFechar').onclick = () => { fecharAjustes(); aj.focus(); }; document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !ap.hidden) { fecharAjustes(); aj.focus(); } }); }
+  initTips();
+  let tHint; $('#confereInput').addEventListener('input', (e) => { clearTimeout(tHint); tHint = setTimeout(() => liveHint(e.target.value), 350); });
+  const resumoTrust = () => { const t = trusted(); $('#trustResumo').textContent = t ? `Salvo: ${t.name}. A Lina vai sugerir ligar para essa pessoa.` : 'Quem você chama quando bate a dúvida? Toque para cadastrar.'; };
+  resumoTrust(); $('#trustSave').addEventListener('click', () => setTimeout(resumoTrust, 0));
   $('#confereForm').onsubmit = (e) => { e.preventDefault(); renderConfere($('#confereInput').value); };
-  $('#clearBtn').onclick = () => { $('#confereInput').value = ''; $('#confereResult').innerHTML = ''; $('#heroLina').src = 'img/lina-ola.png'; };
-  $('#pasteBtn').onclick = async () => { try { $('#confereInput').value = await navigator.clipboard.readText(); } catch { $('#confereInput').focus(); } };
+  $('#clearBtn').onclick = () => { $('#confereInput').value = ''; $('#confereResult').innerHTML = ''; $('#heroLina').src = 'img/lina-ola.png'; $('#heroBubble').innerHTML = HERO_INICIAL; liveHint(''); $('#confereInput').focus(); };
+  $('#pasteBtn').onclick = async () => { try { $('#confereInput').value = await navigator.clipboard.readText(); liveHint($('#confereInput').value); } catch { $('#confereInput').focus(); $('#linaHint').innerHTML = '<img src="img/lina-rosto.png" alt=""><span>Não consegui colar sozinha. Segure o dedo no campo acima e escolha <b>Colar</b>.</span>'; } };
+  const HERO_INICIAL = $('#heroBubble').innerHTML;
 
   const [pub, valido, vencido, adulterado, msgs, txs] = await Promise.all([
     getText('data/registry.pub').then((s) => s.trim()),

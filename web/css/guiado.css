@@ -1,0 +1,139 @@
+/* Reorganização UI/UX (05/12): fluxo guiado para pessoas idosas e investidores leigos.
+   Princípios: uma ação principal por tela, passo a passo visível, alvos de toque >= 48 px, texto em vez de só ícone,
+   dicas que abrem ao tocar (não ao passar o mouse), detalhes técnicos recolhidos, bastidores separados do fluxo. */
+:root{--fs:18px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.btn,.pill,.tabs button,.tip{min-height:48px}
+.chip{min-height:44px}
+.top{position:relative}
+
+/* Ajustes */
+.ajustes{position:absolute;right:16px;top:calc(100% + 6px);z-index:40;background:var(--card);color:var(--ink);border:2px solid var(--petroleo);border-radius:16px;padding:16px 18px;width:min(92vw,420px);box-shadow:0 10px 30px #0003}
+.ajustes[hidden]{display:none}
+.ajustes h2{margin:0 0 10px;font-size:1.1rem;color:var(--petroleo-2)}
+.ajuste-row{display:flex;gap:14px;align-items:flex-start}
+.ajuste-row p{margin:6px 0 10px}
+.estado{display:inline-block;margin-left:6px;font-size:.8rem;font-weight:700;border-radius:999px;padding:2px 10px;background:var(--ok-bg);color:var(--ok)}
+.estado.off{background:var(--neutral-bg);color:var(--neutral)}
+.switch{flex:none;width:64px;height:36px;min-height:36px;border-radius:999px;border:2px solid var(--neutral);background:#cfd6db;position:relative;cursor:pointer;padding:0;margin-top:2px}
+.switch .knob{position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0004;transition:left .15s}
+.switch[aria-checked="true"]{background:var(--ok);border-color:var(--ok)}
+.switch[aria-checked="true"] .knob{left:31px}
+
+/* Abas em dois grupos: tarefas da pessoa x bastidores para avaliadores */
+.tabs{flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 16px}
+.tabs-group{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.tabs button{font-size:1rem;font-weight:600}
+.tabs .bastidores button{font-size:.8rem;font-weight:500;color:#b9cdd2;padding:8px 10px;min-height:40px}
+.tabs .bastidores button[aria-selected="true"]{color:#fff}
+.tabs-label{color:#9fb7bd;font-size:.75rem;text-transform:uppercase;letter-spacing:.5px;margin-right:4px}
+
+/* Lina falando */
+.lina-fala{display:flex;gap:18px;align-items:flex-end;margin:8px 0 16px}
+.lina-fala .hero-lina{width:130px}
+.bubble{position:relative;background:#fff;border:2px solid var(--line);border-radius:22px;padding:16px 20px;box-shadow:0 2px 0 #0000000d;flex:1}
+.bubble::before{content:"";position:absolute;left:-14px;bottom:26px;border:12px solid transparent;border-right-color:var(--line);border-left:0}
+.bubble::after{content:"";position:absolute;left:-10px;bottom:28px;border:10px solid transparent;border-right-color:#fff;border-left:0}
+.bubble h1{font-size:1.55rem;line-height:1.25;margin:0 0 6px;color:var(--petroleo-2)}
+.bubble p{margin:0;font-size:1.08rem}
+
+/* Passo a passo */
+.stepper{list-style:none;display:flex;gap:8px;padding:0;margin:0 0 6px}
+.stepper li{flex:1;display:flex;align-items:center;gap:10px;background:var(--bege-2);color:var(--muted);border-radius:999px;padding:8px 14px;font-weight:600;font-size:.95rem;transition:background .2s}
+.stepper .num{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#fff;color:var(--muted);font-weight:800;border:2px solid var(--line)}
+.stepper li.ativo{background:var(--petroleo);color:#fff}
+.stepper li.ativo .num{background:var(--laranja);border-color:var(--laranja);color:#fff}
+.stepper li.feito{color:var(--ok);background:var(--ok-bg)}
+.stepper li.feito .num{background:var(--ok);border-color:var(--ok);color:#fff}
+.passo-card{border-width:2px}
+.label-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.label-row .big-label{margin:0;font-size:1.15rem}
+.passo-n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--petroleo);color:#fff;font-weight:800;margin-right:6px;font-size:.95rem}
+.passo-n.claro{background:#fff;color:var(--laranja)}
+textarea#confereInput{font-size:1.1rem;min-height:130px}
+.colar-row{margin-top:10px}
+.btn.grande{width:100%;margin-top:14px;font-size:1.25rem;padding:16px 24px;display:flex;justify-content:center;align-items:center;gap:6px}
+.btn.grande[aria-disabled="true"]{opacity:.55}
+.btn.primary:hover{filter:brightness(1.07)}
+
+/* Dicas: abrem ao tocar */
+.tip{font:inherit;font-size:.92rem;font-weight:600;border:2px solid var(--line);background:var(--bege);color:var(--petroleo);border-radius:999px;padding:6px 14px;cursor:pointer}
+.tip[aria-expanded="true"]{background:var(--petroleo);color:#fff;border-color:var(--petroleo)}
+.tip-bubble{display:flex;gap:12px;align-items:flex-start;background:#eef6f8;border:2px solid #b9d6dd;border-radius:14px;padding:12px 14px;margin:0 0 10px;font-size:.98rem}
+.tip-bubble[hidden]{display:none}
+.tip-bubble img{width:40px;height:40px;border-radius:50%;background:var(--bege);flex:none}
+
+/* Análise ao vivo da Lina no campo */
+.lina-hint{display:flex;gap:10px;align-items:center;margin-top:12px;padding:10px 14px;border-radius:14px;background:var(--bege);border:1px dashed var(--line);font-size:1rem;color:var(--ink)}
+.lina-hint img{width:34px;height:34px;border-radius:50%;background:#fff;flex:none}
+.lina-hint.h-info{background:#eef6f8;border:1px solid #b9d6dd}
+.lina-hint.h-warn{background:var(--warn-bg);border:1px solid #e0a63a}
+.lina-hint.h-bad{background:var(--bad-bg);border:1px solid var(--bad)}
+.lina-hint .tg{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:999px;padding:1px 10px;margin:2px 2px 0 0;font-size:.85rem;font-weight:600}
+
+/* Resultado */
+.resposta{border:3px solid;border-radius:20px;padding:20px;margin:18px 0;background:#fff}
+.resposta.r-ok{border-color:var(--ok);background:var(--ok-bg)}
+.resposta.r-warn{border-color:#e0a63a;background:var(--warn-bg)}
+.resposta.r-bad{border-color:var(--bad);background:var(--bad-bg)}
+.resposta.r-neutral{border-color:#9aa5ae;background:var(--neutral-bg)}
+.resposta-topo{display:flex;gap:16px;align-items:center}
+.resposta-topo img{width:110px;flex:none}
+.resposta .selo{display:inline-block;font-weight:800;font-size:.85rem;letter-spacing:.4px;text-transform:uppercase;border-radius:999px;padding:3px 12px;color:#fff;margin-bottom:6px}
+.r-ok .selo{background:var(--ok)}.r-warn .selo{background:var(--warn)}.r-bad .selo{background:var(--bad)}.r-neutral .selo{background:var(--neutral)}
+.resposta h2{margin:0 0 6px;font-size:1.6rem;line-height:1.2}
+.r-ok h2{color:var(--ok)}.r-warn h2{color:var(--warn)}.r-bad h2{color:var(--bad)}.r-neutral h2{color:var(--neutral)}
+.resposta .lead{font-size:1.1rem;margin:0}
+.fazer{background:#fff;border-radius:16px;padding:14px 18px;margin-top:16px;border:1px solid var(--line)}
+.fazer h3{margin:0 0 8px;font-size:1.15rem;color:var(--petroleo-2)}
+.fazer .principal{font-size:1.2rem;font-weight:700;margin:0 0 8px}
+.fazer ol{margin:0;padding-left:1.3em}.fazer li{margin:6px 0}
+.porque{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 18px;margin:10px 0}
+.porque>summary{font-size:1.05rem;padding:10px 0;margin:0}
+.porque h4{margin:12px 0 4px;color:var(--petroleo-2)}
+.de-novo{text-align:center;margin:18px 0}
+.primeiros-minutos{background:#fff;border:1px solid var(--line);border-radius:14px;padding:4px 14px;margin-top:12px}
+
+/* Contato de confiança recolhível */
+.trusted>summary{list-style:none;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin:0;min-height:40px}
+.trusted>summary::-webkit-details-marker{display:none}
+.trusted>summary::before{content:"▸";color:var(--petroleo);font-weight:800}
+.trusted[open]>summary::before{content:"▾"}
+.trusted-title{font-size:1.1rem;font-weight:700;color:var(--petroleo-2)}
+.avaliador{text-align:center;color:var(--muted);margin-top:22px}
+.link{font:inherit;background:none;border:0;color:var(--petroleo);text-decoration:underline;cursor:pointer;padding:0}
+
+body.senior .lina-fala .hero-lina{width:150px}
+body.senior .resposta h2{font-size:1.9rem}
+body.senior .porque .details-tech{display:none}
+
+@media (max-width:700px){
+  /* No celular, o campo de colar precisa aparecer já na primeira tela */
+  .top{padding:10px 12px;gap:8px}
+  .brand .tag{display:none}
+  .brand-face{width:36px;height:36px}
+  .brand strong{font-size:1.15rem}
+  .top-actions{width:100%;flex-wrap:nowrap;gap:6px}
+  .top-actions .pill{flex:1 1 0;min-width:0;min-height:44px;padding:4px 4px;font-size:.76rem;white-space:normal;line-height:1.15}
+  .so-largo{display:none}
+  .stepper{margin-bottom:4px}
+  .stepper li{padding:6px 4px}
+  .stepper .num{width:26px;height:26px}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;padding:0 6px;gap:0 10px}
+  .tabs-group{flex-wrap:nowrap}
+  .tabs button{padding:10px 8px;font-size:.88rem;min-height:44px}
+  .tabs .bastidores button{font-size:.75rem;padding:6px 6px}
+  main{padding:12px 12px 32px}
+  .lina-fala{flex-direction:row;align-items:flex-start;gap:8px;margin:4px 0 10px}
+  .lina-fala .hero-lina{width:64px}
+  .bubble{padding:10px 14px;border-radius:16px}
+  .bubble h1{font-size:1.2rem}
+  .bubble p{font-size:.98rem}
+  body.senior .lina-fala .hero-lina{width:72px}
+  .bubble::before,.bubble::after{display:none}
+  .stepper li{flex-direction:column;text-align:center;border-radius:14px;font-size:.8rem;padding:8px 6px;gap:4px}
+  .resposta-topo{flex-direction:column;text-align:center}
+  .resposta-topo img{width:90px}
+  .tabs-label{display:none}
+  .top-actions .pill{padding:6px 10px;font-size:.85rem}
+}
