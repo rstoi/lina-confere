@@ -1,0 +1,2102 @@
+[
+ {
+  "id": "G001",
+  "label": "golpe",
+  "tipo": "falso_parente",
+  "text": "Oi mãe, troquei de número. Salva esse novo aí. O outro caiu na água e não liga mais",
+  "fonte": null
+ },
+ {
+  "id": "G002",
+  "label": "golpe",
+  "tipo": "falso_parente",
+  "text": "oi pai, sou eu. meu celular quebrou e tô usando o de um amigo. consegue me fazer um pix de 890 pra pagar uma conta urgente? te devolvo amanhã",
+  "fonte": null
+ },
+ {
+  "id": "G003",
+  "label": "golpe",
+  "tipo": "falso_parente",
+  "text": "Oii vó 😢 mudei de numero. preciso de um favor, to sem acesso ao app do banco, pode pagar um boleto pra mim? depois eu te passo o dinheiro",
+  "fonte": null
+ },
+ {
+  "id": "G004",
+  "label": "golpe",
+  "tipo": "falso_parente",
+  "text": "Oi tia, é o Lucas. Esse é meu número novo, o antigo foi roubado. Tô num aperto, consegue transferir 1.200 pra conta do meu colega? Pix: 11999990000",
+  "fonte": null
+ },
+ {
+  "id": "G005",
+  "label": "golpe",
+  "tipo": "falso_parente",
+  "text": "mae vc ta ai?? preciso mto de ajuda, fui assaltado e perdi tudo. me manda 500 no pix dessa conta q eu explico dps",
+  "fonte": null
+ },
+ {
+  "id": "G006",
+  "label": "golpe",
+  "tipo": "falso_parente",
+  "text": "Oi, mãe! Troquei de celular, pode salvar o meu número novo na sua agenda. O outro vou deixar só para trabalho",
+  "fonte": "https://blog.nubank.com.br/golpe-do-novo-numero/"
+ },
+ {
+  "id": "G007",
+  "label": "golpe",
+  "tipo": "falso_parente",
+  "text": "Oi, mãe",
+  "fonte": "https://surfshark.com/pt-br/blog/mensagens-de-golpes-no-whatsapp"
+ },
+ {
+  "id": "G008",
+  "label": "golpe",
+  "tipo": "falso_parente",
+  "text": "Oi tio, aqui é a sobrinha. Tô com número novo. Vc pode me emprestar R$ 2.300? Fechei uma compra e o cartão deu problema. Pago semana que vem, juro. Chave pix CPF 000.000.000-00",
+  "fonte": null
+ },
+ {
+  "id": "G009",
+  "label": "golpe",
+  "tipo": "falso_parente",
+  "text": "Oi pai tudo bem? Esse e meu whats novo. Meu banco bloqueou a conta e preciso pagar o aluguel hoje. Faz um pix pra minha amiga Carla, depois te explico direitinho. Urgente pf",
+  "fonte": null
+ },
+ {
+  "id": "G010",
+  "label": "golpe",
+  "tipo": "falso_parente",
+  "text": "vovó sou eu seu neto, mudei de cel. to preso numa situação chata, o dono da loja quer 1500 pra liberar meu notebook. manda no pix e não conta pro meu pai pfv",
+  "fonte": null
+ },
+ {
+  "id": "G011",
+  "label": "golpe",
+  "tipo": "falso_parente",
+  "text": "Mãe, esse é meu número agora. Pode me ajudar com 780 reais? É pro curso, vence hoje. Manda pra esse pix aqui: joao.pagamentos@exemplo.example",
+  "fonte": null
+ },
+ {
+  "id": "G012",
+  "label": "golpe",
+  "tipo": "falso_parente",
+  "text": "Filho(a) aqui é seu pai, mudei meu numero. Estou no hospital e preciso que transfira 3 mil agora pra conta indicada. Depois te explico",
+  "fonte": null
+ },
+ {
+  "id": "G013",
+  "label": "golpe",
+  "tipo": "central_banco",
+  "text": "Banco Aurora: detectamos compra suspeita de R$ 3.490,00 no seu cartão. Se não reconhece ligue 0800 000 0000 e informe a senha para cancelar.",
+  "fonte": null
+ },
+ {
+  "id": "G014",
+  "label": "golpe",
+  "tipo": "central_banco",
+  "text": "Prezado cliente, sua conta Banco Horizonte será BLOQUEADA hoje. Atualize seus dados em http://horizonte-seguro.example/app para evitar o bloqueio.",
+  "fonte": null
+ },
+ {
+  "id": "G015",
+  "label": "golpe",
+  "tipo": "central_banco",
+  "text": "Olá, aqui é o setor de segurança do Banco Aurora. Identificamos tentativa de Pix de 4.800. Para cancelar precisamos que instale o aplicativo de segurança no link e informe o código que chegar por SMS.",
+  "fonte": null
+ },
+ {
+  "id": "G016",
+  "label": "golpe",
+  "tipo": "central_banco",
+  "text": "ALERTA: acesso não autorizado na sua conta. Confirme sua identidade respondendo com os 6 dígitos que enviamos. Banco Horizonte",
+  "fonte": null
+ },
+ {
+  "id": "G017",
+  "label": "golpe",
+  "tipo": "central_banco",
+  "text": "Bom dia, sou o atendente Rafael da central de fraudes. Seu cartão foi clonado, precisamos que passe o cartão por um motoboy que vai até sua casa para trocarmos o chip. Não precisa se preocupar, o cartão antigo será destruído.",
+  "fonte": null
+ },
+ {
+  "id": "G018",
+  "label": "golpe",
+  "tipo": "central_banco",
+  "text": "Banco Aurora informa: seu token expira em 24h. Renove agora em bit.ly/tkn-aurora-x para continuar usando o app e evitar bloqueio da conta.",
+  "fonte": null
+ },
+ {
+  "id": "G019",
+  "label": "golpe",
+  "tipo": "central_banco",
+  "text": "Cliente, seus pontos de fidelidade Aurora vão expirar hoje! Resgate agora: http://pontos-aurora.example/resgatar informando CPF e senha do cartão",
+  "fonte": null
+ },
+ {
+  "id": "G020",
+  "label": "golpe",
+  "tipo": "central_banco",
+  "text": "Foi feito um Pix de R$ 2.150 da sua conta. Caso nao tenha sido voce, ligue agora 4004-0000 e fale com a nossa central de contestação, tenha em maos CPF e senha de 6 digitos.",
+  "fonte": null
+ },
+ {
+  "id": "G021",
+  "label": "golpe",
+  "tipo": "central_banco",
+  "text": "Sr. cliente, o limite do seu cartão foi aumentado para R$ 15.000. Para ativar acesse https://limite-horizonte.example e confirme número, validade e CVV.",
+  "fonte": null
+ },
+ {
+  "id": "G022",
+  "label": "golpe",
+  "tipo": "central_banco",
+  "text": "Fala com a gente: sua chave Pix será excluída em 2h por inatividade. Reative em http://pix-regulariza.example",
+  "fonte": null
+ },
+ {
+  "id": "G023",
+  "label": "golpe",
+  "tipo": "central_banco",
+  "text": "Banco Aurora: devido a uma atualização de segurança é necessário recadastrar a biometria facial. Faça aqui: http://biometria-aurora.example e envie uma selfie com seu RG",
+  "fonte": null
+ },
+ {
+  "id": "G024",
+  "label": "golpe",
+  "tipo": "central_banco",
+  "text": "Aqui é da central, vimos que o app do banco no seu celular está com vírus. Entre no Play Store e baixe o AnyDesk para o nosso técnico remover.",
+  "fonte": null
+ },
+ {
+  "id": "G025",
+  "label": "golpe",
+  "tipo": "falso_inss",
+  "text": "INSS: sua prova de vida está pendente. Regularize em até 48h pelo link http://meu-inss-gov.example/prova ou seu benefício será suspenso.",
+  "fonte": null
+ },
+ {
+  "id": "G026",
+  "label": "golpe",
+  "tipo": "falso_inss",
+  "text": "Aposentado, o INSS identificou descontos indevidos no seu benefício. Você tem direito a restituição de R$ 4.327. Clique para solicitar: bit.ly/inss-reembolso-x",
+  "fonte": null
+ },
+ {
+  "id": "G027",
+  "label": "golpe",
+  "tipo": "falso_inss",
+  "text": "INSS Informa: revisão da vida toda liberada para seu CPF. Valor a receber R$ 18.500. Para liberar pague taxa de R$ 89,90 por Pix",
+  "fonte": null
+ },
+ {
+  "id": "G028",
+  "label": "golpe",
+  "tipo": "falso_inss",
+  "text": "Atenção beneficiário: seu benefício será BLOQUEADO. Ligue 4003-2266 para fazer a prova de vida por telefone e informe seu CPF e senha do Meu INSS.",
+  "fonte": null
+ },
+ {
+  "id": "G029",
+  "label": "golpe",
+  "tipo": "falso_inss",
+  "text": "Previdência Social: foi detectada pendência no seu cadastro. Evite o corte do pagamento, atualize os dados em http://previdencia-atualiza.example",
+  "fonte": null
+ },
+ {
+  "id": "G030",
+  "label": "golpe",
+  "tipo": "falso_inss",
+  "text": "oi sou advogada especialista em INSS, vi que o senhor tem direito a receber atrasados de 23 mil, só preciso do CPF, senha do gov.br e uma taxa de 300 para abrir o processo",
+  "fonte": null
+ },
+ {
+  "id": "G031",
+  "label": "golpe",
+  "tipo": "falso_inss",
+  "text": "Seu Meu INSS foi desativado. Reative em http://meuinss-reativar.example informando CPF, data de nascimento e senha.",
+  "fonte": null
+ },
+ {
+  "id": "G032",
+  "label": "golpe",
+  "tipo": "falso_inss",
+  "text": "Comunicado INSS: empréstimo consignado aprovado de R$ 15.000 sem consulta. Responda SIM e envie foto do cartão do benefício e documento.",
+  "fonte": null
+ },
+ {
+  "id": "G033",
+  "label": "golpe",
+  "tipo": "falso_inss",
+  "text": "Sr. Antônio, existe um valor de R$ 3.200 em seu nome do INSS. Para receber pague o imposto de liberação de R$ 150 nesta chave Pix.",
+  "fonte": null
+ },
+ {
+  "id": "G034",
+  "label": "golpe",
+  "tipo": "falso_inss",
+  "text": "INSS NOTIFICA: devolução de contribuição. Acesse o link e informe os dados da conta para receber o crédito em até 1 hora http://inss-credito.example",
+  "fonte": null
+ },
+ {
+  "id": "G035",
+  "label": "golpe",
+  "tipo": "falso_inss",
+  "text": "Aposentados: reajuste de 7% retroativo. Para ter direito, envie seu CPF e a foto do cartão do banco no WhatsApp 11 90000-0000.",
+  "fonte": null
+ },
+ {
+  "id": "G036",
+  "label": "golpe",
+  "tipo": "falso_inss",
+  "text": "Seu beneficio foi suspenso por falta de recadastramento biométrico, compareça digitalmente agora: inss-biometria.example/cad",
+  "fonte": null
+ },
+ {
+  "id": "G037",
+  "label": "golpe",
+  "tipo": "valores_bacen",
+  "text": "Banco Central: você tem R$ 1.847,52 esquecidos para receber. Para liberar, pague a taxa de saque de R$ 49,90 no Pix e envie o comprovante.",
+  "fonte": null
+ },
+ {
+  "id": "G038",
+  "label": "golpe",
+  "tipo": "valores_bacen",
+  "text": "VALORES A RECEBER: consulte seu CPF agora em http://valores-receber-bc.example e resgate em minutos. Necessário informar senha do banco.",
+  "fonte": null
+ },
+ {
+  "id": "G039",
+  "label": "golpe",
+  "tipo": "valores_bacen",
+  "text": "Atenção, o Banco Central liberou um saldo para seu CPF. Prazo termina hoje. Clique e informe dados do cartão para confirmar a titularidade.",
+  "fonte": null
+ },
+ {
+  "id": "G040",
+  "label": "golpe",
+  "tipo": "valores_bacen",
+  "text": "Olá! Você possui valores em contas inativas. Para receber é preciso antecipar o imposto de 2%. Chave pix CNPJ 00.000.000/0001-00",
+  "fonte": null
+ },
+ {
+  "id": "G041",
+  "label": "golpe",
+  "tipo": "valores_bacen",
+  "text": "Bacen: resgate de R$ 2.430 disponível. Confirme seu cadastro: bit.ly/bacen-resgate-z",
+  "fonte": null
+ },
+ {
+  "id": "G042",
+  "label": "golpe",
+  "tipo": "valores_bacen",
+  "text": "Recebi aqui que o BC liberou dinheiro esquecido pra mim e pra vc!! entra nesse link e coloca seus dados bancarios q cai na hora https://dinheiro-esquecido.example",
+  "fonte": null
+ },
+ {
+  "id": "G043",
+  "label": "golpe",
+  "tipo": "valores_bacen",
+  "text": "Senhor(a), há um pagamento retido em seu nome. Para desbloquear transfira R$ 120 de taxa de custódia ao despachante.",
+  "fonte": null
+ },
+ {
+  "id": "G044",
+  "label": "golpe",
+  "tipo": "valores_bacen",
+  "text": "Você foi sorteado(a) para receber o valor esquecido do Banco Central. Mande seu CPF, RG e senha do app do banco para o nosso consultor.",
+  "fonte": null
+ },
+ {
+  "id": "G045",
+  "label": "golpe",
+  "tipo": "investimento",
+  "text": "Bom dia! Sou analista e estou liberando vagas no grupo VIP de sinais. Rendimento garantido de 5% ao dia. Depósito inicial de R$ 300 pelo Pix e começa hoje.",
+  "fonte": null
+ },
+ {
+  "id": "G046",
+  "label": "golpe",
+  "tipo": "investimento",
+  "text": "Você foi adicionado ao grupo 'Investidores Elite 🚀'. Hoje a operação paga 180% em 3 horas. Clique no link e deposite pra entrar: http://elite-trade.example",
+  "fonte": null
+ },
+ {
+  "id": "G047",
+  "label": "golpe",
+  "tipo": "investimento",
+  "text": "Oi, tudo bem? Achei seu contato. Estou ganhando R$ 1.200 por dia com cripto sem risco. Posso te ensinar, só precisa abrir conta na plataforma e depositar 500.",
+  "fonte": null
+ },
+ {
+  "id": "G048",
+  "label": "golpe",
+  "tipo": "investimento",
+  "text": "Oportunidade única: lucro garantido, sem risco, retorno de 30% ao mês. Vagas limitadas, só até hoje. Transfira R$ 2.000 e receba R$ 2.600 na sexta.",
+  "fonte": null
+ },
+ {
+  "id": "G049",
+  "label": "golpe",
+  "tipo": "investimento",
+  "text": "Seu rendimento na plataforma já está em R$ 18.430. Para sacar é necessário pagar imposto de 15% (R$ 2.764). Faça o Pix para liberar o saque.",
+  "fonte": null
+ },
+ {
+  "id": "G050",
+  "label": "golpe",
+  "tipo": "investimento",
+  "text": "vc ainda ta com seu dinheiro parado na poupança?? meu tio multiplicou 10x em 1 mês. me chama no zap q passo o link do robô de trading",
+  "fonte": null
+ },
+ {
+  "id": "G051",
+  "label": "golpe",
+  "tipo": "investimento",
+  "text": "Robô de investimento com IA dobra seu dinheiro em 7 dias. Garantido. Aplique a partir de R$ 100 em horizonte-invest.example/robo",
+  "fonte": null
+ },
+ {
+  "id": "G052",
+  "label": "golpe",
+  "tipo": "investimento",
+  "text": "Olá, sou gerente da corretora Aurora Invest. Temos uma oferta exclusiva de CDB 4% ao mês pra idosos. Faça o depósito na conta do meu parceiro e mando contrato por e-mail.",
+  "fonte": null
+ },
+ {
+  "id": "G053",
+  "label": "golpe",
+  "tipo": "investimento",
+  "text": "Entre agora no nosso grupo de sinais, você só paga R$ 97 de taxa de entrada e recebe a lista de ações que vão subir 300%. Envie o comprovante.",
+  "fonte": null
+ },
+ {
+  "id": "G054",
+  "label": "golpe",
+  "tipo": "investimento",
+  "text": "Parabéns, seu investimento bateu a meta! Para destravar a carteira é preciso depositar mais R$ 1.500 de garantia. Se não pagar perde tudo.",
+  "fonte": null
+ },
+ {
+  "id": "G055",
+  "label": "golpe",
+  "tipo": "investimento",
+  "text": "Mercado de moedas digitais explodindo!!! 💰💰 entre antes que feche, depósito mínimo 250 via pix. resultado em 24h, sem risco nenhum",
+  "fonte": null
+ },
+ {
+  "id": "G056",
+  "label": "golpe",
+  "tipo": "investimento",
+  "text": "Dr. Marcos, ex-gerente de banco, ensina a ganhar 10 mil por mês com opções binárias. Baixe o app (apk) e deposite R$ 200 para ativar sua conta demo.",
+  "fonte": null
+ },
+ {
+  "id": "G057",
+  "label": "golpe",
+  "tipo": "amor",
+  "text": "Oi querida, vi seu perfil e me apaixonei. Sou engenheiro e estou numa plataforma no exterior. Preciso de 2.800 pra liberar meu pagamento e vou te visitar. Me ajuda meu amor?",
+  "fonte": null
+ },
+ {
+  "id": "G058",
+  "label": "golpe",
+  "tipo": "amor",
+  "text": "Meu bem, fui detido na alfândega com os presentes que trouxe pra você. Preciso que pague a taxa de R$ 3.500 pra me liberarem. Te amo, não me abandona.",
+  "fonte": null
+ },
+ {
+  "id": "G059",
+  "label": "golpe",
+  "tipo": "amor",
+  "text": "Amor, o hospital exige um depósito pra minha cirurgia, não tenho acesso à conta aqui. Pode me mandar 4 mil por pix? Eu te pago quando chegar no Brasil 😢",
+  "fonte": null
+ },
+ {
+  "id": "G060",
+  "label": "golpe",
+  "tipo": "amor",
+  "text": "Querido, conheci você há 3 semanas e já confio muito. Meu filho está doente, preciso de 1.500 emprestado. Mando minha chave pix: 21 90000-0000",
+  "fonte": null
+ },
+ {
+  "id": "G061",
+  "label": "golpe",
+  "tipo": "amor",
+  "text": "Oi lindo(a), sou militar da ONU em missão. Quero casar com você, mas preciso de ajuda para enviar a caixa com dólares. Pague o frete de R$ 2.200 por Pix.",
+  "fonte": null
+ },
+ {
+  "id": "G062",
+  "label": "golpe",
+  "tipo": "amor",
+  "text": "minha vida, perdi meu cartão e to sem dinheiro pra voltar. vc pode me enviar uma passagem ou 900 no pix? amanhã te pago tudo, prometo ❤️",
+  "fonte": null
+ },
+ {
+  "id": "G063",
+  "label": "golpe",
+  "tipo": "amor",
+  "text": "Boa noite meu amor, comprei um investimento incrível pra nós dois. Entre na plataforma com meu link e deposite 1000, vamos ficar ricos juntos 💕",
+  "fonte": null
+ },
+ {
+  "id": "G064",
+  "label": "golpe",
+  "tipo": "amor",
+  "text": "Querida, depois que você me mandar o dinheiro da multa eu pego o avião. Já estou com tudo pronto, só falta esse pagamento de 1.800.",
+  "fonte": null
+ },
+ {
+  "id": "G065",
+  "label": "golpe",
+  "tipo": "leilao",
+  "text": "LEILÃO DA RECEITA: carro 0km por R$ 4.500, lote 118. Para garantir o lance deposite caução de R$ 800 por Pix. Vagas hoje.",
+  "fonte": null
+ },
+ {
+  "id": "G066",
+  "label": "golpe",
+  "tipo": "leilao",
+  "text": "Leilão judicial: moto Honda 2022 por R$ 3.900, documentação ok. Pague 30% de entrada nesta conta para reservar: Banco Horizonte ag 0001 cc 12345-6",
+  "fonte": null
+ },
+ {
+  "id": "G067",
+  "label": "golpe",
+  "tipo": "leilao",
+  "text": "Aproveite! Veículos apreendidos com até 90% de desconto. Site: leilao-oficial-brasil.example. Taxa de cadastro R$ 120.",
+  "fonte": null
+ },
+ {
+  "id": "G068",
+  "label": "golpe",
+  "tipo": "leilao",
+  "text": "Arrematei um apto no leilão da Caixa por 80 mil, você pode participar. Mande 5 mil de sinal pro meu advogado que te garante o lote.",
+  "fonte": null
+ },
+ {
+  "id": "G069",
+  "label": "golpe",
+  "tipo": "leilao",
+  "text": "Leilão Detran: Hilux 2021 R$ 12.000. Pagamento antecipado por Pix, retirada em 3 dias. Chave: 00.000.000/0001-00",
+  "fonte": null
+ },
+ {
+  "id": "G070",
+  "label": "golpe",
+  "tipo": "leilao",
+  "text": "seu lance foi o vencedor! 🎉 pague o boleto em 2h para não perder: http://boleto-leilao.example/pagar",
+  "fonte": null
+ },
+ {
+  "id": "G071",
+  "label": "golpe",
+  "tipo": "boleto_qr",
+  "text": "Segue o boleto atualizado da sua parcela em atraso. Vencimento hoje. Pague pelo QR code para evitar protesto. Valor R$ 1.284,90",
+  "fonte": null
+ },
+ {
+  "id": "G072",
+  "label": "golpe",
+  "tipo": "boleto_qr",
+  "text": "Oi, aqui é a Marta do financeiro. Mudamos o banco, o novo boleto do mês está anexo, favor pagar ainda hoje. Conta nova: Banco Aurora 0001/45678-9",
+  "fonte": null
+ },
+ {
+  "id": "G073",
+  "label": "golpe",
+  "tipo": "boleto_qr",
+  "text": "Prezado, sua conta de luz está vencida. Pague agora pelo Pix copia e cola abaixo para evitar o corte em 2 horas: 00020126580014br.gov.bcb.pix0136exemplo",
+  "fonte": null
+ },
+ {
+  "id": "G074",
+  "label": "golpe",
+  "tipo": "boleto_qr",
+  "text": "Seu IPVA 2026 tem desconto de 20% se pagar hoje. Escaneie o QR code e pague R$ 1.050.",
+  "fonte": null
+ },
+ {
+  "id": "G075",
+  "label": "golpe",
+  "tipo": "boleto_qr",
+  "text": "Atenção: CPF irregular, multa de R$ 87,30. Pague no link http://regulariza-cpf.example/pagar em até 24h para evitar negativação.",
+  "fonte": null
+ },
+ {
+  "id": "G076",
+  "label": "golpe",
+  "tipo": "boleto_qr",
+  "text": "Detran informa: multa de trânsito pendente. Quite com desconto pelo Pix: http://detran-multas.example/debito",
+  "fonte": null
+ },
+ {
+  "id": "G077",
+  "label": "golpe",
+  "tipo": "boleto_qr",
+  "text": "Lembrete: fatura do cartão em aberto. Pague já via link http://pagar-fatura.example/x para evitar juros e cadastro no SPC.",
+  "fonte": null
+ },
+ {
+  "id": "G078",
+  "label": "golpe",
+  "tipo": "boleto_qr",
+  "text": "Boa tarde, nota fiscal e boleto da compra de materiais seguem em anexo (boleto_2026.pdf.exe). Favor pagar hoje para liberar a entrega.",
+  "fonte": null
+ },
+ {
+  "id": "G079",
+  "label": "golpe",
+  "tipo": "correios",
+  "text": "Correios: sua encomenda foi taxada. Pague R$ 14,90 em http://correios-liberacao.example/taxa em até 24h ou será devolvida.",
+  "fonte": null
+ },
+ {
+  "id": "G080",
+  "label": "golpe",
+  "tipo": "correios",
+  "text": "[CORREIOS] Seu pacote está retido na alfândega. Regularize a taxa de importação: bit.ly/corr-taxa-x",
+  "fonte": null
+ },
+ {
+  "id": "G081",
+  "label": "golpe",
+  "tipo": "correios",
+  "text": "Encomenda barrada pela fiscalização alfandegária. Acesse o link e pague a taxa via Pix para liberar a entrega: correios-br.example/pix",
+  "fonte": null
+ },
+ {
+  "id": "G082",
+  "label": "golpe",
+  "tipo": "correios",
+  "text": "Olá, tentamos entregar sua encomenda mas o endereço estava incompleto. Reagende e pague R$ 3,99 de nova tentativa: http://reagendar-entrega.example",
+  "fonte": null
+ },
+ {
+  "id": "G083",
+  "label": "golpe",
+  "tipo": "correios",
+  "text": "Seu pedido da loja está em Curitiba aguardando pagamento de ICMS de R$ 37,50. Pague hoje ou será devolvido.",
+  "fonte": null
+ },
+ {
+  "id": "G084",
+  "label": "golpe",
+  "tipo": "correios",
+  "text": "Informamos que sua encomenda aguarda retirada. Taxa de armazenagem R$ 12,00. Informe os dados do cartão: http://retirada-correios.example",
+  "fonte": null
+ },
+ {
+  "id": "G085",
+  "label": "golpe",
+  "tipo": "correios",
+  "text": "Vc tem uma encomenda taxada pelos correios, clica pra ver 👉 http://encurtador.example/Cr7",
+  "fonte": null
+ },
+ {
+  "id": "G086",
+  "label": "golpe",
+  "tipo": "correios",
+  "text": "Transportadora Veloz: pacote parado no centro de distribuição. Confirme seus dados e pague R$ 8,90 para seguir.",
+  "fonte": null
+ },
+ {
+  "id": "G087",
+  "label": "golpe",
+  "tipo": "vaga_tarefa",
+  "text": "Olá! Vaga home office, ganhe R$ 300 a 800 por dia curtindo e avaliando vídeos. Sem experiência. Chame no WhatsApp para começar.",
+  "fonte": null
+ },
+ {
+  "id": "G088",
+  "label": "golpe",
+  "tipo": "vaga_tarefa",
+  "text": "Você foi selecionado(a) para a tarefa de avaliação de produtos. Receba R$ 50 por tarefa. Para liberar a conta, faça um depósito inicial de R$ 100 que será reembolsado.",
+  "fonte": null
+ },
+ {
+  "id": "G089",
+  "label": "golpe",
+  "tipo": "vaga_tarefa",
+  "text": "Bom dia, sou recrutadora de uma grande empresa. Vaga de digitador, salário 3 mil. Para a admissão preciso de CPF, RG, foto e uma taxa de uniforme de R$ 60 por Pix.",
+  "fonte": null
+ },
+ {
+  "id": "G090",
+  "label": "golpe",
+  "tipo": "vaga_tarefa",
+  "text": "Complete 3 tarefas e ganhe R$ 150 na hora. Na quarta tarefa você precisa recarregar 400 para continuar, valor devolvido com bônus.",
+  "fonte": null
+ },
+ {
+  "id": "G091",
+  "label": "golpe",
+  "tipo": "vaga_tarefa",
+  "text": "Trabalhe de casa ganhando em dólar. Precisamos só de uma conta de recebimento. Envie número da conta e senha do app para cadastro.",
+  "fonte": null
+ },
+ {
+  "id": "G092",
+  "label": "golpe",
+  "tipo": "vaga_tarefa",
+  "text": "Vaga urgente de motorista de app com bônus de R$ 2000. Pague R$ 150 de seguro e envie CNH e selfie.",
+  "fonte": null
+ },
+ {
+  "id": "G093",
+  "label": "golpe",
+  "tipo": "vaga_tarefa",
+  "text": "oi, vc se interessa em ganhar uma renda extra? so precisa de 2h por dia. me responde q te explico. entrada de 50 reais pro material",
+  "fonte": null
+ },
+ {
+  "id": "G094",
+  "label": "golpe",
+  "tipo": "premio_brinde",
+  "text": "PARABÉNS! Você ganhou um iPhone 15 no sorteio Aurora Shopping. Pague apenas o frete de R$ 29,90 para receber: http://premio-aurora.example",
+  "fonte": null
+ },
+ {
+  "id": "G095",
+  "label": "golpe",
+  "tipo": "premio_brinde",
+  "text": "Você foi sorteado para receber uma Air Fryer grátis! Basta cadastrar seu cartão para pagar frete simbólico R$ 9,90: bit.ly/airfryer-gratis",
+  "fonte": null
+ },
+ {
+  "id": "G096",
+  "label": "golpe",
+  "tipo": "premio_brinde",
+  "text": "Ganhou kit de panelas 🎁 de brinde. Informe CPF, endereço e dados do cartão para o frete. Só hoje!",
+  "fonte": null
+ },
+ {
+  "id": "G097",
+  "label": "golpe",
+  "tipo": "premio_brinde",
+  "text": "Pesquisa de satisfação: responda e ganhe R$ 500 em compras. Apenas confirme seus dados de cartão para validar sua participação.",
+  "fonte": null
+ },
+ {
+  "id": "G098",
+  "label": "golpe",
+  "tipo": "premio_brinde",
+  "text": "Sua conta foi premiada com R$ 5.000 no Sorteio Nacional. Para receber, pague taxa administrativa de R$ 200 e envie o comprovante.",
+  "fonte": null
+ },
+ {
+  "id": "G099",
+  "label": "golpe",
+  "tipo": "premio_brinde",
+  "text": "Mercado Aurora: você ganhou um cupom de R$ 200. Resgate em http://cupom-aurora.example/ganhei e confirme sua senha.",
+  "fonte": null
+ },
+ {
+  "id": "G100",
+  "label": "golpe",
+  "tipo": "premio_brinde",
+  "text": "fim do ano! magazine horizonte tá dando TV 50 polegadas p/ 1000 primeiros, entra aq e pague so o frete http://tv-gratis.example",
+  "fonte": null
+ },
+ {
+  "id": "G101",
+  "label": "golpe",
+  "tipo": "clonagem_whats",
+  "text": "Oi, enviei um código de 6 dígitos no seu SMS por engano, pode me passar? é urgente",
+  "fonte": null
+ },
+ {
+  "id": "G102",
+  "label": "golpe",
+  "tipo": "clonagem_whats",
+  "text": "Olá, tudo bem? Mandei sem querer meu código do WhatsApp pro seu número. Pode me encaminhar ele? Obrigado!",
+  "fonte": null
+ },
+ {
+  "id": "G103",
+  "label": "golpe",
+  "tipo": "clonagem_whats",
+  "text": "Verificação do WhatsApp: seu número será desativado. Para manter, informe o código de 6 dígitos recebido por SMS.",
+  "fonte": null
+ },
+ {
+  "id": "G104",
+  "label": "golpe",
+  "tipo": "clonagem_whats",
+  "text": "oi vizinha, to tentando entrar no zap e o código foi pro seu cel, me passa rapidinho pfv",
+  "fonte": null
+ },
+ {
+  "id": "G105",
+  "label": "golpe",
+  "tipo": "clonagem_whats",
+  "text": "Pode votar na minha sobrinha no concurso? Entra no link e coloca seu numero de celular e o código que chegar: http://voto-concurso.example",
+  "fonte": null
+ },
+ {
+  "id": "G106",
+  "label": "golpe",
+  "tipo": "clonagem_whats",
+  "text": "WhatsApp Suporte: sua conta será banida em 24h por denúncias. Confirme o código enviado por SMS para recorrer.",
+  "fonte": null
+ },
+ {
+  "id": "G107",
+  "label": "golpe",
+  "tipo": "clonagem_whats",
+  "text": "Oii preciso de um favor, vc consegue confirmar um codigo q chegou no seu telefone? me manda aqui",
+  "fonte": null
+ },
+ {
+  "id": "G108",
+  "label": "golpe",
+  "tipo": "suporte_tecnico",
+  "text": "Microsoft Alerta: seu computador foi infectado! Ligue imediatamente 0800 000 0000 e não desligue a máquina.",
+  "fonte": null
+ },
+ {
+  "id": "G109",
+  "label": "golpe",
+  "tipo": "suporte_tecnico",
+  "text": "Olá, aqui é do suporte da operadora. Sua linha será cancelada. Para manter, instale o aplicativo de acesso remoto e passe o código ao técnico.",
+  "fonte": null
+ },
+ {
+  "id": "G110",
+  "label": "golpe",
+  "tipo": "suporte_tecnico",
+  "text": "Seu Pix apresentou falha, nosso suporte precisa acessar seu celular. Baixe o app em http://suporte-pix.example/app.apk",
+  "fonte": null
+ },
+ {
+  "id": "G111",
+  "label": "golpe",
+  "tipo": "suporte_tecnico",
+  "text": "Seu Google Drive está 98% cheio. Pague R$ 4,90 para ampliar ou perderá suas fotos: http://drive-armazena.example",
+  "fonte": null
+ },
+ {
+  "id": "G112",
+  "label": "golpe",
+  "tipo": "suporte_tecnico",
+  "text": "Alerta Netflix: pagamento recusado. Atualize seu cartão aqui para não perder o acesso: http://netflix-conta.example/cartao",
+  "fonte": null
+ },
+ {
+  "id": "G113",
+  "label": "golpe",
+  "tipo": "suporte_tecnico",
+  "text": "Sua conta de e-mail será encerrada. Clique para verificar sua senha e manter ativa.",
+  "fonte": null
+ },
+ {
+  "id": "G114",
+  "label": "golpe",
+  "tipo": "pix_errado",
+  "text": "Oi, fiz um Pix pra você por engano de R$ 1.800. Pode devolver pra essa outra conta? É da minha esposa. Chave 11 90000-0000",
+  "fonte": null
+ },
+ {
+  "id": "G115",
+  "label": "golpe",
+  "tipo": "pix_errado",
+  "text": "Boa tarde, depositei na sua conta sem querer 950 reais, me devolve por favor? estou desesperada, era do aluguel",
+  "fonte": null
+ },
+ {
+  "id": "G116",
+  "label": "golpe",
+  "tipo": "pix_errado",
+  "text": "Prezado, houve um depósito indevido na sua conta. Devolva imediatamente via Pix para a chave abaixo ou tomaremos medidas judiciais.",
+  "fonte": null
+ },
+ {
+  "id": "G117",
+  "label": "golpe",
+  "tipo": "pix_errado",
+  "text": "Acabei de receber um pix errado seu?? me manda de volta 600 pro numero abaixo pfv, é do meu irmão",
+  "fonte": null
+ },
+ {
+  "id": "G118",
+  "label": "golpe",
+  "tipo": "pix_errado",
+  "text": "Ola vi q seu anuncio ta disponivel. Já paguei o sinal por pix, mas errei o valor. Me devolve a diferença de 400 que eu pego hoje.",
+  "fonte": null
+ },
+ {
+  "id": "G119",
+  "label": "golpe",
+  "tipo": "consorcio",
+  "text": "Parabéns! Você foi contemplado no consórcio. Para liberar a carta de R$ 60.000 pague a taxa de transferência de R$ 1.200 por Pix.",
+  "fonte": null
+ },
+ {
+  "id": "G120",
+  "label": "golpe",
+  "tipo": "consorcio",
+  "text": "Carta de crédito contemplada à venda, 40% de desconto. Pagamento do ágio via Pix hoje, sem contrato formal. Fechamos?",
+  "fonte": null
+ },
+ {
+  "id": "G121",
+  "label": "golpe",
+  "tipo": "consorcio",
+  "text": "Consórcio Aurora: sua cota de moto foi sorteada, mas precisa antecipar 3 parcelas para liberar a entrega. Pix para a conta pessoal do gerente.",
+  "fonte": null
+ },
+ {
+  "id": "G122",
+  "label": "golpe",
+  "tipo": "consorcio",
+  "text": "Contemplação garantida! Entre com R$ 500 e receba seu carro em 30 dias. Só hoje, vagas limitadas, chame no zap.",
+  "fonte": null
+ },
+ {
+  "id": "G123",
+  "label": "golpe",
+  "tipo": "emprestimo_misc",
+  "text": "Crédito aprovado de R$ 8.000 para negativados, sem consulta! Para liberar, pague seguro de R$ 250 antecipado por Pix.",
+  "fonte": null
+ },
+ {
+  "id": "G124",
+  "label": "golpe",
+  "tipo": "emprestimo_misc",
+  "text": "Limpa nome em 24h: pague R$ 99 e eliminamos sua dívida no Serasa. Garantia total. Chame no WhatsApp.",
+  "fonte": null
+ },
+ {
+  "id": "G125",
+  "label": "golpe",
+  "tipo": "emprestimo_misc",
+  "text": "Oi, aqui é a Dra. Fernanda. Você tem processo para receber indenização do banco de 12 mil. Preciso de CPF, número da conta e R$ 180 de custas.",
+  "fonte": null
+ },
+ {
+  "id": "G126",
+  "label": "golpe",
+  "tipo": "emprestimo_misc",
+  "text": "Sua dívida foi negociada com 90% de desconto! Pague R$ 150 agora e fique livre, link: http://acordo-limpo.example/pagar",
+  "fonte": null
+ },
+ {
+  "id": "G127",
+  "label": "golpe",
+  "tipo": "misc_ameaca_judicial",
+  "text": "Sr(a), seu CPF consta em um inquérito. Ligue 0800 000 0000 em 1h ou será enviado mandado. Pagamento de fiança por Pix evita prisão.",
+  "fonte": null
+ },
+ {
+  "id": "G128",
+  "label": "golpe",
+  "tipo": "misc_intimacao",
+  "text": "vc recebeu uma intimação judicial, baixe o documento no link e confirme seus dados pra audiência: http://tribunal-intima.example/doc",
+  "fonte": null
+ },
+ {
+  "id": "G129",
+  "label": "golpe",
+  "tipo": "misc_falso_sequestro",
+  "text": "Mãe estou preso, só tenho direito a uma ligação. Um advogado vai ligar, deposite a fiança de 8 mil na conta que ele passar.",
+  "fonte": null
+ },
+ {
+  "id": "G130",
+  "label": "golpe",
+  "tipo": "misc_emergencia_hospital",
+  "text": "Seu neto sofreu acidente e precisa de cirurgia. Deposite R$ 5.000 agora na conta do hospital: Banco Aurora ag 0001 cc 99999-0",
+  "fonte": null
+ },
+ {
+  "id": "G131",
+  "label": "golpe",
+  "tipo": "misc_clinica",
+  "text": "Oi. É da clínica? agendei consulta mas errei o pix, me manda aqui o QR de novo no whats 11 90000-0000 e confirma seu CPF e senha do banco",
+  "fonte": null
+ },
+ {
+  "id": "G132",
+  "label": "golpe",
+  "tipo": "misc_vaquinha",
+  "text": "Ajude a campanha 🙏 criança com câncer precisa de R$ 20. Pix: 000.000.000-00 em nome de pessoa física. Compartilhe!",
+  "fonte": null
+ },
+ {
+  "id": "G133",
+  "label": "golpe",
+  "tipo": "misc_cnh",
+  "text": "ATENÇÃO motorista: seu CNH foi suspensa. Regularize no app oficial (baixe aqui o .apk) http://cnh-br.example/app.apk e pague R$ 49",
+  "fonte": null
+ },
+ {
+  "id": "G134",
+  "label": "golpe",
+  "tipo": "misc_rh",
+  "text": "Bom diaaa, aqui é do RH, houve erro no seu holerite. Me manda sua senha do gov.br e o numero da conta pra eu corrigir o deposito do 13º",
+  "fonte": null
+ },
+ {
+  "id": "G135",
+  "label": "golpe",
+  "tipo": "misc_receita",
+  "text": "Olá, sou da Receita Federal: restituição do IR liberada, confirme seus dados bancarios em http://restituicao-ir.example antes que expire",
+  "fonte": null
+ },
+ {
+  "id": "G136",
+  "label": "golpe",
+  "tipo": "misc_sequestro",
+  "text": "Cuidado! Seu filho foi sequestrado. Não desligue o telefone e faça transferência de R$ 10.000 imediatamente.",
+  "fonte": null
+ },
+ {
+  "id": "G137",
+  "label": "golpe",
+  "tipo": "misc_marketplace",
+  "text": "Vendi seu produto! pra eu te pagar preciso q vc faça um pix de 80 reais de taxa de liberação no marketplace primeiro, depois mando o valor total",
+  "fonte": null
+ },
+ {
+  "id": "G138",
+  "label": "golpe",
+  "tipo": "misc_temporada",
+  "text": "Seu aluguel de temporada confirmado! Para garantir a reserva pague 50% de sinal por Pix na chave do proprietário (CPF 000.000.000-00). Link: http://temporada-bnb.example",
+  "fonte": null
+ },
+ {
+  "id": "G139",
+  "label": "golpe",
+  "tipo": "falso_parente",
+  "text": "Oi pai, é o Rodrigo, número novo. Pode pagar uma conta pra mim agora? Minha conta tá bloqueada. Manda o comprovante aqui depois. 🙏",
+  "fonte": null
+ },
+ {
+  "id": "G140",
+  "label": "golpe",
+  "tipo": "falso_parente",
+  "text": "Oi mãe. Esse é meu novo whats. Pode me fazer um pix de 650? Te explico tudo quando chegar em casa, to sem bateria e sem tempo.",
+  "fonte": null
+ },
+ {
+  "id": "G141",
+  "label": "golpe",
+  "tipo": "central_banco",
+  "text": "Banco Aurora - SEGURANÇA: Sua conta foi acessada de outro aparelho. Se não foi você, clique em http://aurora-seguranca.example e confirme sua senha de 4 dígitos.",
+  "fonte": null
+ },
+ {
+  "id": "G142",
+  "label": "golpe",
+  "tipo": "central_banco",
+  "text": "Olá, falamos da central do Banco Horizonte. Para cancelar a compra de R$ 5.980 que está em análise, transfira o saldo para uma conta segura temporária que passaremos agora.",
+  "fonte": null
+ },
+ {
+  "id": "G143",
+  "label": "golpe",
+  "tipo": "falso_inss",
+  "text": "INSS: Você tem direito ao ressarcimento de descontos de associação. Preencha seu CPF e senha do Meu INSS em http://ressarcimento-inss.example para receber.",
+  "fonte": null
+ },
+ {
+  "id": "G144",
+  "label": "golpe",
+  "tipo": "investimento",
+  "text": "Quer sair do aluguel? Aplique R$ 1.000 hoje e retire R$ 3.000 em 15 dias. Garantido por contrato. Pix para a conta da empresa, chame no zap.",
+  "fonte": null
+ },
+ {
+  "id": "G145",
+  "label": "golpe",
+  "tipo": "suporte_tecnico",
+  "text": "Seu Whatsapp Web foi acessado. Para encerrar a sessão, digite seu número e o código de verificação neste link: http://zap-seguro.example",
+  "fonte": null
+ },
+ {
+  "id": "G146",
+  "label": "golpe",
+  "tipo": "premio_brinde",
+  "text": "Parabéns!!! Você é nosso cliente número 1.000.000 e ganhou R$ 10.000. Envie o CPF e uma taxa de R$ 85 para liberar o prêmio.",
+  "fonte": null
+ },
+ {
+  "id": "G147",
+  "label": "golpe",
+  "tipo": "amor",
+  "text": "Oi princesa, to no aeroporto e perdi a mala com os documentos. Você consegue me enviar 1.200 reais? Chave pix CPF 000.000.000-00. Vou te pagar o dobro.",
+  "fonte": null
+ },
+ {
+  "id": "G148",
+  "label": "golpe",
+  "tipo": "boleto_qr",
+  "text": "Segue o link para quitar seu débito com 70% de desconto, vence hoje: http://quitacao-facil.example/boleto",
+  "fonte": null
+ },
+ {
+  "id": "G149",
+  "label": "golpe",
+  "tipo": "vaga_tarefa",
+  "text": "Sua candidatura foi aprovada! Transfira R$ 120 de taxa de treinamento e comece a trabalhar amanhã. Wpp: 11 90000-0000",
+  "fonte": null
+ },
+ {
+  "id": "G150",
+  "label": "golpe",
+  "tipo": "emprestimo_misc",
+  "text": "Aqui é o gerente. Seu empréstimo foi pré-aprovado mas precisa de depósito prévio de 10% como garantia. Pix 00.000.000/0001-00.",
+  "fonte": null
+ },
+ {
+  "id": "L001",
+  "label": "legitima",
+  "tipo": "familia_dinheiro",
+  "text": "Mãe, to no hospital com a Bia, ela caiu da bicicleta mas tá bem. Pode me mandar 150 pro táxi voltar? Te mostro o recibo do pronto atendimento depois, te ligo agora.",
+  "fonte": null
+ },
+ {
+  "id": "L002",
+  "label": "legitima",
+  "tipo": "familia_dinheiro",
+  "text": "Pai, lembra que combinamos de eu pagar a escola do Davi? Vence dia 10. Se puder adiantar o Pix de 780, eu devolvo no dia 15 quando cair meu salário. Qualquer coisa me liga!",
+  "fonte": null
+ },
+ {
+  "id": "L003",
+  "label": "legitima",
+  "tipo": "familia_dinheiro",
+  "text": "Vó, é a Luiza, no meu número de sempre. A mamãe disse que a senhora ia me ajudar com a matrícula da faculdade, tá aqui o boleto da secretaria que ela já conferiu.",
+  "fonte": null
+ },
+ {
+  "id": "L004",
+  "label": "legitima",
+  "tipo": "familia_dinheiro",
+  "text": "Filha, tô na loja do Pedro comprando o fogão que a gente combinou. Se você puder mandar o Pix de 400 que falta, me avisa que eu te ligo e a gente fecha.",
+  "fonte": null
+ },
+ {
+  "id": "L005",
+  "label": "legitima",
+  "tipo": "familia_dinheiro",
+  "text": "Mano, empresta 200 até sexta? fiquei sem gás e só recebo dia 5. Te devolvo certinho, você sabe que sempre devolvo kkk",
+  "fonte": null
+ },
+ {
+  "id": "L006",
+  "label": "legitima",
+  "tipo": "familia_dinheiro",
+  "text": "Mãe, a gente combinou ontem no almoço: pode pagar a conta de luz da casa da vó? Mando a foto da fatura aqui, vence amanhã. Eu te devolvo domingo.",
+  "fonte": null
+ },
+ {
+  "id": "L007",
+  "label": "legitima",
+  "tipo": "familia_dinheiro",
+  "text": "Tio, pode me ajudar com a passagem pra BH? Meu pai já falou contigo ontem por telefone. Se quiser a gente liga de vídeo agora.",
+  "fonte": null
+ },
+ {
+  "id": "L008",
+  "label": "legitima",
+  "tipo": "familia_dinheiro",
+  "text": "Amor, o mecânico ligou, o carro ficou em 1.350. Posso passar no cartão ou você prefere pagar no Pix pra ele? Ele tá aqui do lado, te passo o telefone.",
+  "fonte": null
+ },
+ {
+  "id": "L009",
+  "label": "legitima",
+  "tipo": "familia_dinheiro",
+  "text": "Pai, vou ter que adiantar a parte da viagem dos amigos, são 260. Te falo mais tarde por ligação, to no ônibus agora. Beijo",
+  "fonte": null
+ },
+ {
+  "id": "L010",
+  "label": "legitima",
+  "tipo": "familia_dinheiro",
+  "text": "Dona Célia, aqui é a Joana do apto 32. Sua neta me pediu pra avisar que ela vai passar aí sábado e pediu pra senhora separar R$ 50 pro mercadinho, ela ajusta com a senhora.",
+  "fonte": null
+ },
+ {
+  "id": "L011",
+  "label": "legitima",
+  "tipo": "familia_dinheiro",
+  "text": "Mãe, mudei de número porque perdi o chip, mas já te liguei agora de vídeo e você me viu. Esse é o novo, salva aí.",
+  "fonte": null
+ },
+ {
+  "id": "L012",
+  "label": "legitima",
+  "tipo": "familia_dinheiro",
+  "text": "Filho, o dinheiro da pensão da sua avó caiu, você quer que eu faça o Pix da parte da farmácia pro seu irmão ou você mesmo faz?",
+  "fonte": null
+ },
+ {
+  "id": "L013",
+  "label": "legitima",
+  "tipo": "loja_promocao",
+  "text": "Black Friday Magazine Horizonte: até 60% off em eletros. Só hoje! Veja as ofertas no app ou em www.magazinehorizonte.example/ofertas",
+  "fonte": null
+ },
+ {
+  "id": "L014",
+  "label": "legitima",
+  "tipo": "loja_promocao",
+  "text": "Olá, Carlos! Seu cupom de 15% está disponível na Loja Sabor & Cia. Use FIM15 até domingo no site oficial. Cancele o recebimento respondendo SAIR.",
+  "fonte": null
+ },
+ {
+  "id": "L015",
+  "label": "legitima",
+  "tipo": "loja_promocao",
+  "text": "Seu pedido #48213 foi confirmado e sai para entrega amanhã. Acompanhe pelo app ou em lojaazul.example/pedido. Obrigado por comprar com a gente!",
+  "fonte": null
+ },
+ {
+  "id": "L016",
+  "label": "legitima",
+  "tipo": "loja_promocao",
+  "text": "Natal chegando 🎄 Panetone 500g por R$ 19,90 no Supermercado Bom Preço. Ofertas válidas até 24/12 ou enquanto durarem os estoques. Sem cobrança de frete acima de R$ 99 em compras online.",
+  "fonte": null
+ },
+ {
+  "id": "L017",
+  "label": "legitima",
+  "tipo": "loja_promocao",
+  "text": "Farmácia Vida: seu remédio de uso contínuo está acabando. Quer renovar? Peça pelo app ou pelo telefone da loja e ganhe 10% de desconto.",
+  "fonte": null
+ },
+ {
+  "id": "L018",
+  "label": "legitima",
+  "tipo": "loja_promocao",
+  "text": "Promoção relâmpago! Tênis de corrida a partir de R$ 199 no site da Esporte Total. Link: esportetotal.example/promo. Troca grátis em 30 dias.",
+  "fonte": null
+ },
+ {
+  "id": "L019",
+  "label": "legitima",
+  "tipo": "loja_promocao",
+  "text": "Oi! Passando pra avisar que sua blusa chegou na loja. Pode retirar quando quiser, funcionamos até as 18h. Não precisa pagar nada antes, a nota fiscal já está paga. 😊",
+  "fonte": null
+ },
+ {
+  "id": "L020",
+  "label": "legitima",
+  "tipo": "loja_promocao",
+  "text": "Cupom de aniversário 🎂 Parabéns, Maria! Ganhe 20% de desconto em qualquer produto da Livraria Papel & Prosa durante o mês.",
+  "fonte": null
+ },
+ {
+  "id": "L021",
+  "label": "legitima",
+  "tipo": "loja_promocao",
+  "text": "Padaria Estrela: pão de queijo quentinho saindo às 15h! Peça pelo WhatsApp da loja e pague na entrega.",
+  "fonte": null
+ },
+ {
+  "id": "L022",
+  "label": "legitima",
+  "tipo": "loja_promocao",
+  "text": "Seu carrinho tem itens esperando. Frete grátis em compras acima de R$ 150 no site oficial da Casa & Conforto.",
+  "fonte": null
+ },
+ {
+  "id": "L023",
+  "label": "legitima",
+  "tipo": "loja_promocao",
+  "text": "Liquidação de estoque! Móveis com até 50% de desconto na Móveis Ipê. Veja o catálogo em moveisipe.example e visite nossa loja na Rua das Flores, 120.",
+  "fonte": null
+ },
+ {
+  "id": "L024",
+  "label": "legitima",
+  "tipo": "loja_promocao",
+  "text": "Seu código de verificação da compra é 482913. Não compartilhe com ninguém. Se você não fez essa compra, ignore.",
+  "fonte": null
+ },
+ {
+  "id": "L025",
+  "label": "legitima",
+  "tipo": "banco_real",
+  "text": "Banco Aurora: compra aprovada no cartão final 1234, R$ 87,50 em PADARIA ESTRELA. Não reconhece? Bloqueie o cartão pelo app. Nunca pedimos senha ou token.",
+  "fonte": null
+ },
+ {
+  "id": "L026",
+  "label": "legitima",
+  "tipo": "banco_real",
+  "text": "Sua fatura do Banco Horizonte fechou em R$ 1.842,10 com vencimento dia 15. Consulte detalhes no app. Lembre-se: não pedimos dados por mensagem.",
+  "fonte": null
+ },
+ {
+  "id": "L027",
+  "label": "legitima",
+  "tipo": "banco_real",
+  "text": "Aurora informa: Pix recebido de MARIA S. no valor de R$ 250,00. Ver comprovante no app.",
+  "fonte": null
+ },
+ {
+  "id": "L028",
+  "label": "legitima",
+  "tipo": "banco_real",
+  "text": "Lembrete: seu boleto do consórcio vence amanhã. Pague pelo app ou internet banking, nunca por links recebidos por mensagem.",
+  "fonte": null
+ },
+ {
+  "id": "L029",
+  "label": "legitima",
+  "tipo": "banco_real",
+  "text": "Seu limite foi aumentado em R$ 500. Consulte no app do Banco Horizonte; nenhuma ação é necessária.",
+  "fonte": null
+ },
+ {
+  "id": "L030",
+  "label": "legitima",
+  "tipo": "banco_real",
+  "text": "Banco Aurora: não ligamos para pedir senha, token ou para você instalar aplicativos. Em caso de dúvida, desligue e ligue para o número impresso no cartão.",
+  "fonte": null
+ },
+ {
+  "id": "L031",
+  "label": "legitima",
+  "tipo": "banco_real",
+  "text": "Débito automático da conta de água agendado para amanhã, R$ 74,20. Mantenha saldo disponível.",
+  "fonte": null
+ },
+ {
+  "id": "L032",
+  "label": "legitima",
+  "tipo": "banco_real",
+  "text": "Transferência por TED de R$ 3.000 realizada com sucesso para JOAO P. às 14:32.",
+  "fonte": null
+ },
+ {
+  "id": "L033",
+  "label": "legitima",
+  "tipo": "banco_real",
+  "text": "Seu cartão foi entregue no endereço cadastrado. Para desbloquear, use o app do banco. Nunca informe dados pelo telefone.",
+  "fonte": null
+ },
+ {
+  "id": "L034",
+  "label": "legitima",
+  "tipo": "banco_real",
+  "text": "Resgate de pontos: você tem 12.400 pontos no programa Aurora Mais. Veja opções no app.",
+  "fonte": null
+ },
+ {
+  "id": "L035",
+  "label": "legitima",
+  "tipo": "banco_real",
+  "text": "Informe de rendimentos 2026 já disponível no app e no internet banking do Banco Horizonte.",
+  "fonte": null
+ },
+ {
+  "id": "L036",
+  "label": "legitima",
+  "tipo": "banco_real",
+  "text": "Atenção: valor de R$ 29,90 debitado na assinatura de streaming. Para cancelar, acesse a conta direto no site do serviço.",
+  "fonte": null
+ },
+ {
+  "id": "L037",
+  "label": "legitima",
+  "tipo": "condominio",
+  "text": "Aviso do Condomínio Jardim das Palmeiras: reunião de assembleia dia 12/12 às 19h no salão de festas. Pauta no mural e no grupo.",
+  "fonte": null
+ },
+ {
+  "id": "L038",
+  "label": "legitima",
+  "tipo": "condominio",
+  "text": "Boleto do condomínio de dezembro já enviado por e-mail e disponível no app da administradora. Pagamentos também por Pix na chave CNPJ 00.000.000/0001-00, favorecido Condomínio Jardim das Palmeiras. Qualquer dúvida procure a portaria.",
+  "fonte": null
+ },
+ {
+  "id": "L039",
+  "label": "legitima",
+  "tipo": "condominio",
+  "text": "Prezados, a água será cortada amanhã das 9h às 13h para manutenção da caixa d'água. Pedimos desculpas pelo transtorno.",
+  "fonte": null
+ },
+ {
+  "id": "L040",
+  "label": "legitima",
+  "tipo": "condominio",
+  "text": "Gente, quem deixou o carrinho de compras no corredor do 3º andar? Está atrapalhando a passagem. Obrigada!",
+  "fonte": null
+ },
+ {
+  "id": "L041",
+  "label": "legitima",
+  "tipo": "condominio",
+  "text": "Dedetização no condomínio sábado às 8h. Mantenham animais afastados e janelas fechadas por 2 horas.",
+  "fonte": null
+ },
+ {
+  "id": "L042",
+  "label": "legitima",
+  "tipo": "condominio",
+  "text": "Síndico informa: taxa extra de obra do telhado será de R$ 120 por apto, aprovada em assembleia. Pode ser paga com o boleto normal ou no Pix do CNPJ do condomínio, conforme ata.",
+  "fonte": null
+ },
+ {
+  "id": "L043",
+  "label": "legitima",
+  "tipo": "condominio",
+  "text": "Lembrando: a mudança no prédio só pode ser feita das 8h às 17h, com reserva do elevador na portaria.",
+  "fonte": null
+ },
+ {
+  "id": "L044",
+  "label": "legitima",
+  "tipo": "condominio",
+  "text": "Festa de fim de ano do prédio no dia 20! Cada família leva um prato. Confirmar presença no grupo.",
+  "fonte": null
+ },
+ {
+  "id": "L045",
+  "label": "legitima",
+  "tipo": "condominio",
+  "text": "Portaria: chegou uma encomenda em nome do morador do apto 54. Retirar com documento.",
+  "fonte": null
+ },
+ {
+  "id": "L046",
+  "label": "legitima",
+  "tipo": "corrente_bomdia",
+  "text": "Bom dia, família! 🌞 Que Deus abençoe o dia de todos vocês. Compartilhe com quem você ama! 🙏🌹",
+  "fonte": null
+ },
+ {
+  "id": "L047",
+  "label": "legitima",
+  "tipo": "corrente_bomdia",
+  "text": "Boa noite! Que a paz de Deus esteja com você e sua família 🙏✨ Durma bem!",
+  "fonte": null
+ },
+ {
+  "id": "L048",
+  "label": "legitima",
+  "tipo": "corrente_bomdia",
+  "text": "Feliz domingo! ☕🌻 Que seja um dia leve e cheio de alegria. Beijo no coração",
+  "fonte": null
+ },
+ {
+  "id": "L049",
+  "label": "legitima",
+  "tipo": "corrente_bomdia",
+  "text": "Se você acredita em Deus, envie esse anjinho para 5 pessoas e receba uma benção hoje 😇🙏",
+  "fonte": null
+ },
+ {
+  "id": "L050",
+  "label": "legitima",
+  "tipo": "corrente_bomdia",
+  "text": "Lindo dia pra agradecer. Bom dia, grupo! Quem vai pra missa hoje?",
+  "fonte": null
+ },
+ {
+  "id": "L051",
+  "label": "legitima",
+  "tipo": "corrente_bomdia",
+  "text": "Bom dia, amigos!! Hoje a vida sorri pra quem sorri pra ela 😊 Tenham uma ótima quarta!",
+  "fonte": null
+ },
+ {
+  "id": "L052",
+  "label": "legitima",
+  "tipo": "corrente_bomdia",
+  "text": "Parabéns, Tia Lúcia!! 🎉🎂 Muitos anos de vida, saúde e paz. Te amamos!",
+  "fonte": null
+ },
+ {
+  "id": "L053",
+  "label": "legitima",
+  "tipo": "corrente_bomdia",
+  "text": "Mensagem de Natal: que o Menino Jesus traga paz e esperança pra sua casa 🎄 Feliz Natal a todos!",
+  "fonte": null
+ },
+ {
+  "id": "L054",
+  "label": "legitima",
+  "tipo": "corrente_bomdia",
+  "text": "Quando acordei hoje agradeci por mais um dia. Tenham um dia abençoado!! Envie para 10 amigos 💐",
+  "fonte": null
+ },
+ {
+  "id": "L055",
+  "label": "legitima",
+  "tipo": "corrente_bomdia",
+  "text": "Bom diaaaa!! Hoje faz sol aqui 🌞 e aí, bora caminhar no parque às 7?",
+  "fonte": null
+ },
+ {
+  "id": "L056",
+  "label": "legitima",
+  "tipo": "mbti_teste",
+  "text": "Teste: seu tipo de personalidade é raro? Descubra seu tipo MBTI em 2 minutos, 100% grátis, sem cadastro: https://testepersonalidade.example/mbti",
+  "fonte": null
+ },
+ {
+  "id": "L057",
+  "label": "legitima",
+  "tipo": "mbti_teste",
+  "text": "Só 2% da população é INFJ! Faça o teste de personalidade MBTI e descubra se você está entre os raros. Sem pedir CPF ou cartão.",
+  "fonte": null
+ },
+ {
+  "id": "L058",
+  "label": "legitima",
+  "tipo": "mbti_teste",
+  "text": "Você é INTP, ENFP ou ISTJ? 16 perguntas para descobrir seu tipo. Resultado na hora e você pode compartilhar nos stories 😊",
+  "fonte": null
+ },
+ {
+  "id": "L059",
+  "label": "legitima",
+  "tipo": "mbti_teste",
+  "text": "Teste rápido: sua personalidade pelo jeito que você dobra a roupa 😂 só diversão, sem link nenhum!",
+  "fonte": null
+ },
+ {
+  "id": "L060",
+  "label": "legitima",
+  "tipo": "mbti_teste",
+  "text": "Seu signo combina com seu tipo MBTI? Veja a tabela completa no nosso blog sobre psicologia: blogpsi.example/mbti-signos",
+  "fonte": null
+ },
+ {
+  "id": "L061",
+  "label": "legitima",
+  "tipo": "mbti_teste",
+  "text": "Quiz: que animal você seria? Responda 10 perguntas e descubra. Não pedimos nenhum dado pessoal.",
+  "fonte": null
+ },
+ {
+  "id": "L062",
+  "label": "legitima",
+  "tipo": "mbti_teste",
+  "text": "Cientistas dizem que apenas 1% das pessoas são INFJ-T. Será que é você? Teste gratuito no site do Instituto Mente Aberta.",
+  "fonte": null
+ },
+ {
+  "id": "L063",
+  "label": "legitima",
+  "tipo": "mbti_teste",
+  "text": "Leia a análise do seu tipo MBTI, feita por psicólogos, no blog da Clínica Equilíbrio: equilibrio.example/blog/mbti",
+  "fonte": null
+ },
+ {
+  "id": "L064",
+  "label": "legitima",
+  "tipo": "ginastica",
+  "text": "Ginástica de cadeira para idosos: 10 minutos por dia melhoram a circulação. Vídeo completo no canal da Prefeitura. Converse com seu médico antes de começar.",
+  "fonte": null
+ },
+ {
+  "id": "L065",
+  "label": "legitima",
+  "tipo": "ginastica",
+  "text": "Aula de alongamento na praça toda terça e quinta às 8h, aberta para a terceira idade. Gratuita, é só chegar de roupa confortável.",
+  "fonte": null
+ },
+ {
+  "id": "L066",
+  "label": "legitima",
+  "tipo": "ginastica",
+  "text": "Bom dia! Hoje o grupo de ginástica na cadeira da UBS será às 9h30, com a fisioterapeuta Ana. Traga uma garrafinha de água.",
+  "fonte": null
+ },
+ {
+  "id": "L067",
+  "label": "legitima",
+  "tipo": "ginastica",
+  "text": "Exercícios sentado: gire os tornozelos, estique os braços e respire fundo por 5 minutos. Veja o vídeo explicativo no YouTube do Hospital Santa Clara.",
+  "fonte": null
+ },
+ {
+  "id": "L068",
+  "label": "legitima",
+  "tipo": "ginastica",
+  "text": "Hidroginástica no clube: matrículas abertas para aposentados com desconto. Procure a secretaria, sem taxa de inscrição.",
+  "fonte": null
+ },
+ {
+  "id": "L069",
+  "label": "legitima",
+  "tipo": "ginastica",
+  "text": "Dica de saúde: caminhar 30 minutos por dia reduz o risco de doenças do coração. Compartilhe com os amigos da turma!",
+  "fonte": null
+ },
+ {
+  "id": "L070",
+  "label": "legitima",
+  "tipo": "ginastica",
+  "text": "Vagas abertas para pilates na clínica Movimento. Primeira aula experimental gratuita, agende pelo telefone (11) 3000-0000.",
+  "fonte": null
+ },
+ {
+  "id": "L071",
+  "label": "legitima",
+  "tipo": "meu_inss",
+  "text": "Quer saber se já pode se aposentar? Consulte seu direito à aposentadoria no Meu INSS, pelo site gov.br/meuinss ou pelo app oficial. Nunca informe senha a terceiros.",
+  "fonte": null
+ },
+ {
+  "id": "L072",
+  "label": "legitima",
+  "tipo": "meu_inss",
+  "text": "Dica: simule sua aposentadoria direto no Meu INSS (gov.br/meuinss). O serviço é gratuito, ninguém precisa cobrar nada para fazer isso por você.",
+  "fonte": null
+ },
+ {
+  "id": "L073",
+  "label": "legitima",
+  "tipo": "meu_inss",
+  "text": "Atenção, aposentados: o INSS não pede dados por SMS, ligação ou WhatsApp. Para tirar dúvidas, ligue 135 ou use o app Meu INSS.",
+  "fonte": null
+ },
+ {
+  "id": "L074",
+  "label": "legitima",
+  "tipo": "meu_inss",
+  "text": "O 13º dos aposentados do INSS será pago em duas parcelas, conforme o calendário oficial divulgado no site do INSS. Confira a sua data de pagamento pelo número final do benefício.",
+  "fonte": null
+ },
+ {
+  "id": "L075",
+  "label": "legitima",
+  "tipo": "meu_inss",
+  "text": "A prova de vida é feita pelo banco, geralmente de forma automática. Confira no site oficial do INSS ou ligue para a Central 135. Em caso de dúvida, procure uma agência.",
+  "fonte": null
+ },
+ {
+  "id": "L076",
+  "label": "legitima",
+  "tipo": "meu_inss",
+  "text": "Já agendou sua perícia? Acesse o Meu INSS ou ligue 135 para consultar o status. O atendimento é gratuito.",
+  "fonte": null
+ },
+ {
+  "id": "L077",
+  "label": "legitima",
+  "tipo": "meu_inss",
+  "text": "Calendário de pagamento do INSS para dezembro já está no site gov.br/inss. Conheça as datas de acordo com o final do cartão.",
+  "fonte": null
+ },
+ {
+  "id": "L078",
+  "label": "legitima",
+  "tipo": "meu_inss",
+  "text": "Meu pai quer se aposentar, vamos olhar juntos o extrato no Meu INSS no domingo? Eu levo o computador aí.",
+  "fonte": null
+ },
+ {
+  "id": "L079",
+  "label": "legitima",
+  "tipo": "bacen_valores",
+  "text": "Você pode ter dinheiro esquecido em bancos. A consulta é gratuita e oficial no site valoresareceber.bcb.gov.br. Atenção: ninguém cobra taxa para devolver esse dinheiro.",
+  "fonte": null
+ },
+ {
+  "id": "L080",
+  "label": "legitima",
+  "tipo": "bacen_valores",
+  "text": "Consulte valores a receber do Banco Central direto em valoresareceber.bcb.gov.br. É grátis, nunca pague nada para liberar e desconfie de links por SMS.",
+  "fonte": null
+ },
+ {
+  "id": "L081",
+  "label": "legitima",
+  "tipo": "bacen_valores",
+  "text": "Pessoal, entrei no site oficial do Banco Central e descobri uns R$ 62 esquecidos numa conta antiga! A consulta é com CPF no gov.br, vale a pena conferir.",
+  "fonte": null
+ },
+ {
+  "id": "L082",
+  "label": "legitima",
+  "tipo": "bacen_valores",
+  "text": "Aviso: o Banco Central não envia mensagens com link para resgate de valores. Digite o endereço oficial diretamente no navegador.",
+  "fonte": null
+ },
+ {
+  "id": "L083",
+  "label": "legitima",
+  "tipo": "bacen_valores",
+  "text": "Se encontrar valores, o pedido é feito no próprio site do BC e o pagamento cai na sua conta por Pix, sem taxas.",
+  "fonte": null
+ },
+ {
+  "id": "L084",
+  "label": "legitima",
+  "tipo": "anvisa",
+  "text": "A Anvisa determinou o recolhimento de lotes de azeite extravirgem da marca Oliveira Dourada por irregularidades. Confira o lote na embalagem e veja o comunicado em gov.br/anvisa.",
+  "fonte": null
+ },
+ {
+  "id": "L085",
+  "label": "legitima",
+  "tipo": "anvisa",
+  "text": "Notícia: Anvisa proíbe venda de azeites adulterados. Consumidores devem verificar a lista oficial no site do órgão antes de consumir.",
+  "fonte": null
+ },
+ {
+  "id": "L086",
+  "label": "legitima",
+  "tipo": "anvisa",
+  "text": "Anvisa recolhe lote de xarope infantil por falha na fabricação. Quem comprou deve procurar a farmácia para troca. Mais informações no site da agência.",
+  "fonte": null
+ },
+ {
+  "id": "L087",
+  "label": "legitima",
+  "tipo": "anvisa",
+  "text": "Recall: fabricante convoca proprietários do modelo de fogão X para troca de peça gratuita. Informações no SAC oficial e no site da empresa.",
+  "fonte": null
+ },
+ {
+  "id": "L088",
+  "label": "legitima",
+  "tipo": "anvisa",
+  "text": "Atenção, a Anvisa suspendeu a comercialização de lotes de azeite sem registro. Se você tem esse produto em casa, não consuma e procure o local de compra.",
+  "fonte": null
+ },
+ {
+  "id": "L089",
+  "label": "legitima",
+  "tipo": "anvisa",
+  "text": "Vigilância Sanitária: mais de 20 marcas de azeite foram reprovadas em fiscalização. A lista completa está no portal do Ministério da Agricultura.",
+  "fonte": null
+ },
+ {
+  "id": "L090",
+  "label": "legitima",
+  "tipo": "alerta_educativo",
+  "text": "ALERTA: golpistas estão usando o nome do INSS para pedir dados por SMS. Não clique em links desconhecidos. O INSS não pede senha por mensagem.",
+  "fonte": null
+ },
+ {
+  "id": "L091",
+  "label": "legitima",
+  "tipo": "alerta_educativo",
+  "text": "Dica de segurança: nunca passe o código de 6 dígitos do WhatsApp para ninguém, nem para amigos ou parentes. Ele serve para clonar sua conta.",
+  "fonte": null
+ },
+ {
+  "id": "L092",
+  "label": "legitima",
+  "tipo": "alerta_educativo",
+  "text": "Golpe do 'oi mãe, troquei de número': antes de fazer qualquer Pix, ligue para o número antigo ou peça uma chamada de vídeo. Se alguém pedir dinheiro por mensagem, desconfie!",
+  "fonte": null
+ },
+ {
+  "id": "L093",
+  "label": "legitima",
+  "tipo": "alerta_educativo",
+  "text": "Banco não liga para pedir senha, token ou para instalar aplicativo. Se receber ligação assim, desligue e ligue você mesmo para o número do cartão.",
+  "fonte": null
+ },
+ {
+  "id": "L094",
+  "label": "legitima",
+  "tipo": "alerta_educativo",
+  "text": "Febraban alerta: não existe taxa para liberar empréstimo, prêmio ou valores a receber. Quem pede pagamento antecipado é golpista.",
+  "fonte": null
+ },
+ {
+  "id": "L095",
+  "label": "legitima",
+  "tipo": "alerta_educativo",
+  "text": "Pessoal do grupo, cuidado: recebi um SMS falso dos Correios cobrando taxa. Não cliquei. Os Correios só cobram taxa de importação pelo site oficial e pelo app.",
+  "fonte": null
+ },
+ {
+  "id": "L096",
+  "label": "legitima",
+  "tipo": "alerta_educativo",
+  "text": "Investimento que promete lucro garantido e rápido é golpe. Consulte se a empresa é autorizada pela CVM no site oficial antes de depositar qualquer valor.",
+  "fonte": null
+ },
+ {
+  "id": "L097",
+  "label": "legitima",
+  "tipo": "alerta_educativo",
+  "text": "Mãe, lembra: se alguém mandar mensagem pedindo dinheiro dizendo que é eu, me liga antes. Combinamos uma palavra-chave pra isso, ok? Te amo.",
+  "fonte": null
+ },
+ {
+  "id": "L098",
+  "label": "legitima",
+  "tipo": "alerta_educativo",
+  "text": "Procon orienta: boleto só deve ser pago após conferir o beneficiário e o CNPJ no app do seu banco. Desconfie de boletos que chegam por WhatsApp.",
+  "fonte": null
+ },
+ {
+  "id": "L099",
+  "label": "legitima",
+  "tipo": "alerta_educativo",
+  "text": "Não faça Pix para quem você só conhece pela internet, mesmo que a história seja emocionante. Fale com um familiar antes.",
+  "fonte": null
+ },
+ {
+  "id": "L100",
+  "label": "legitima",
+  "tipo": "trabalho",
+  "text": "Bom dia, segue em anexo a nota fiscal 1234 referente ao serviço de março, e o boleto com vencimento dia 20. Qualquer dúvida estou à disposição. Att, Paula – Financeiro Silva Contábil.",
+  "fonte": null
+ },
+ {
+  "id": "L101",
+  "label": "legitima",
+  "tipo": "trabalho",
+  "text": "Oi Rafael, boleto da mensalidade do software vence sexta. O mesmo já está no portal do cliente (logado com seu usuário). Obrigado!",
+  "fonte": null
+ },
+ {
+  "id": "L102",
+  "label": "legitima",
+  "tipo": "trabalho",
+  "text": "Reunião de alinhamento amanhã às 10h pelo Meet. Pauta: metas do trimestre e fechamento de dezembro. Confirmar presença até hoje 17h.",
+  "fonte": null
+ },
+ {
+  "id": "L103",
+  "label": "legitima",
+  "tipo": "trabalho",
+  "text": "Lembrete: o contracheque de novembro está disponível no portal do RH. O pagamento do 13º será em 20/12.",
+  "fonte": null
+ },
+ {
+  "id": "L104",
+  "label": "legitima",
+  "tipo": "trabalho",
+  "text": "Orçamento 0457 enviado por e-mail, valor R$ 4.200, validade 15 dias. Pix para o CNPJ da empresa (consta no PDF) ou boleto. Aguardamos retorno.",
+  "fonte": null
+ },
+ {
+  "id": "L105",
+  "label": "legitima",
+  "tipo": "trabalho",
+  "text": "Oi Pedro, mandei a NF-e do fornecedor pro seu e-mail, confere se o valor bate com o pedido e me avisa pra eu aprovar o pagamento.",
+  "fonte": null
+ },
+ {
+  "id": "L106",
+  "label": "legitima",
+  "tipo": "trabalho",
+  "text": "Estou passando os dados para recebimento: Padaria Estrela LTDA, CNPJ 00.000.000/0001-00. Pode me enviar o comprovante por aqui depois.",
+  "fonte": null
+ },
+ {
+  "id": "L107",
+  "label": "legitima",
+  "tipo": "trabalho",
+  "text": "Pessoal, o sistema de ponto fica fora do ar hoje das 18h às 19h para manutenção. Registrem a jornada manualmente.",
+  "fonte": null
+ },
+ {
+  "id": "L108",
+  "label": "legitima",
+  "tipo": "saude",
+  "text": "Clínica Vida: lembramos da sua consulta com a Dra. Helena amanhã às 14h. Para confirmar, responda SIM; para remarcar, ligue (11) 3000-0000. Não cobramos nada por mensagem.",
+  "fonte": null
+ },
+ {
+  "id": "L109",
+  "label": "legitima",
+  "tipo": "saude",
+  "text": "Laboratório Saúde Total: o resultado do seu exame de sangue já está disponível. Acesse com seu login no portal do paciente.",
+  "fonte": null
+ },
+ {
+  "id": "L110",
+  "label": "legitima",
+  "tipo": "saude",
+  "text": "Prefeitura: campanha de vacinação contra gripe para idosos neste sábado, das 8h às 16h, nas UBS. Leve o cartão de vacina e um documento com foto.",
+  "fonte": null
+ },
+ {
+  "id": "L111",
+  "label": "legitima",
+  "tipo": "saude",
+  "text": "Dr. Márcio informa: atendimento suspenso na próxima sexta. Quem tem consulta marcada será remarcado pela secretaria.",
+  "fonte": null
+ },
+ {
+  "id": "L112",
+  "label": "legitima",
+  "tipo": "saude",
+  "text": "Sua receita médica vence em 15 dias. Agende o retorno pelo app do plano de saúde ou ligue para a recepção.",
+  "fonte": null
+ },
+ {
+  "id": "L113",
+  "label": "legitima",
+  "tipo": "saude",
+  "text": "Lembrete: jejum de 8 horas para o exame de amanhã às 7h. Pode tomar água. Traga o pedido médico e documento.",
+  "fonte": null
+ },
+ {
+  "id": "L114",
+  "label": "legitima",
+  "tipo": "saude",
+  "text": "Odontoclínica Sorriso: sua limpeza semestral está na data. Agende pelo WhatsApp oficial da clínica (o mesmo número do site).",
+  "fonte": null
+ },
+ {
+  "id": "L115",
+  "label": "legitima",
+  "tipo": "escola",
+  "text": "Escola Nova Geração: reunião de pais dia 10/12 às 18h. Boletins serão entregues presencialmente. A mensalidade de dezembro vence dia 5 e pode ser paga no boleto do app da escola.",
+  "fonte": null
+ },
+ {
+  "id": "L116",
+  "label": "legitima",
+  "tipo": "escola",
+  "text": "Aviso: amanhã não haverá aula por conta do conselho de classe. As atividades retornam normalmente na segunda.",
+  "fonte": null
+ },
+ {
+  "id": "L117",
+  "label": "legitima",
+  "tipo": "escola",
+  "text": "Mãe do Pedro, o passeio ao museu será dia 15. A autorização está na agenda do aluno, é só assinar e devolver até quinta. Valor R$ 35 no boleto da secretaria.",
+  "fonte": null
+ },
+ {
+  "id": "L118",
+  "label": "legitima",
+  "tipo": "escola",
+  "text": "Formatura do 9º ano: ensaio sábado às 9h no pátio. Os alunos devem vir com o uniforme completo.",
+  "fonte": null
+ },
+ {
+  "id": "L119",
+  "label": "legitima",
+  "tipo": "escola",
+  "text": "Atenção pais: a lista de material de 2027 já está no site da escola. Ninguém cobra pagamento fora dos canais oficiais.",
+  "fonte": null
+ },
+ {
+  "id": "L120",
+  "label": "legitima",
+  "tipo": "escola",
+  "text": "Professora Clara: lembrando que o trabalho de ciências deve ser entregue até sexta. Qualquer dúvida, falem comigo na aula.",
+  "fonte": null
+ },
+ {
+  "id": "L121",
+  "label": "legitima",
+  "tipo": "entregas",
+  "text": "Correios: seu objeto SS123456789BR saiu para entrega. Acompanhe pelo site oficial rastreamento dos Correios ou pelo app. Não pedimos pagamento por mensagem.",
+  "fonte": null
+ },
+ {
+  "id": "L122",
+  "label": "legitima",
+  "tipo": "entregas",
+  "text": "Seu pedido está a caminho! Código de rastreio: BR987654321XY. Previsão de entrega: quinta-feira, entre 9h e 18h. Acompanhe pelo app da loja.",
+  "fonte": null
+ },
+ {
+  "id": "L123",
+  "label": "legitima",
+  "tipo": "entregas",
+  "text": "Transportadora Veloz: tentativa de entrega sem sucesso. Reagende pelo site oficial transportadora.example com o código de rastreio TV55443322. Não cobramos taxa adicional.",
+  "fonte": null
+ },
+ {
+  "id": "L124",
+  "label": "legitima",
+  "tipo": "entregas",
+  "text": "Seu pedido do iFood está chegando, o entregador está a 3 minutos. Código de entrega: 4821, informe ao entregador somente na porta.",
+  "fonte": null
+ },
+ {
+  "id": "L125",
+  "label": "legitima",
+  "tipo": "entregas",
+  "text": "Olá, aqui é o entregador. Estou no portão do seu prédio com a encomenda, pode descer?",
+  "fonte": null
+ },
+ {
+  "id": "L126",
+  "label": "legitima",
+  "tipo": "entregas",
+  "text": "Compra no Mercado Aurora: entrega agendada para sábado, janela 10h-12h. Para alterar, use o app, aba Meus Pedidos.",
+  "fonte": null
+ },
+ {
+  "id": "L127",
+  "label": "legitima",
+  "tipo": "entregas",
+  "text": "Seu pacote foi entregue na portaria. Recebido por: Seu José. Obrigado por usar nossa transportadora.",
+  "fonte": null
+ },
+ {
+  "id": "L128",
+  "label": "legitima",
+  "tipo": "entregas",
+  "text": "Encomenda internacional recebida e tributada pelos Correios. Para pagar o imposto devido, acesse o app dos Correios na área 'Minhas Importações'. Não clique em links de SMS.",
+  "fonte": null
+ },
+ {
+  "id": "L129",
+  "label": "legitima",
+  "tipo": "cotidiano",
+  "text": "Vai ter jogo hoje às 16h, bora no bar do Zé? Pago uma porção pra quem chegar primeiro 😂",
+  "fonte": null
+ },
+ {
+  "id": "L130",
+  "label": "legitima",
+  "tipo": "cotidiano",
+  "text": "A vovó faz 80 anos dia 18! Almoço lá na chácara às 12h. Cada um leva uma sobremesa. Confirma pra mim?",
+  "fonte": null
+ },
+ {
+  "id": "L131",
+  "label": "legitima",
+  "tipo": "cotidiano",
+  "text": "Gente, saiu a lista de aprovados do concurso! Parabéns, Camila! 🎉 Orgulho demais de você!",
+  "fonte": null
+ },
+ {
+  "id": "L132",
+  "label": "legitima",
+  "tipo": "cotidiano",
+  "text": "Bom dia, vizinha, será que você tem um pouco de açúcar emprestado? Devolvo amanhã. 😊",
+  "fonte": null
+ },
+ {
+  "id": "L133",
+  "label": "legitima",
+  "tipo": "cotidiano",
+  "text": "Receita da semana: bolo de laranja de liquidificador. 3 ovos, 1 laranja, 1 xícara de óleo, 2 de açúcar, 3 de farinha e 1 colher de fermento. Assar 40min.",
+  "fonte": null
+ },
+ {
+  "id": "L134",
+  "label": "legitima",
+  "tipo": "cotidiano",
+  "text": "Previsão do tempo: frente fria chega ao Sul na sexta, com chuva forte e queda de temperatura. Fique atento aos avisos da Defesa Civil no site oficial.",
+  "fonte": null
+ },
+ {
+  "id": "L135",
+  "label": "legitima",
+  "tipo": "cotidiano",
+  "text": "Alô, amor, hoje eu chego mais tarde, reunião estourou. Pode começar o jantar sem mim! Te amo ❤️",
+  "fonte": null
+ },
+ {
+  "id": "L136",
+  "label": "legitima",
+  "tipo": "cotidiano",
+  "text": "Pessoal, o Pix da vaquinha do presente da professora é de R$ 20 pra cada, mandem pra chave do Rodrigo (pai da turma). Vou passar a lista aqui no grupo hoje à noite.",
+  "fonte": null
+ },
+ {
+  "id": "L137",
+  "label": "legitima",
+  "tipo": "cotidiano",
+  "text": "Gente, minha irmã vai se casar em março, mandem seu endereço no privado que eu envio o convite!",
+  "fonte": null
+ },
+ {
+  "id": "L138",
+  "label": "legitima",
+  "tipo": "cotidiano",
+  "text": "Oi, aqui é do eletricista que você chamou, chego daqui 20 minutos. Pagamento só após o serviço pronto, pode ser Pix ou dinheiro.",
+  "fonte": null
+ },
+ {
+  "id": "L139",
+  "label": "legitima",
+  "tipo": "bom_dia",
+  "text": "Bom dia! Que Deus abençoe sua semana e traga muita saúde pra todos nós 🙏🌷",
+  "fonte": null
+ },
+ {
+  "id": "L140",
+  "label": "legitima",
+  "tipo": "familia_dinheiro",
+  "text": "Mãe, precisei pagar o veterinário da Mel, deu 280. Vc consegue me ajudar com metade? Te mostro a nota quando for aí no domingo, tá no meu e-mail também.",
+  "fonte": null
+ },
+ {
+  "id": "L141",
+  "label": "legitima",
+  "tipo": "loja_promocao",
+  "text": "Semana do Consumidor na Eletro Brasil: geladeira 20% off no Pix ou 10x sem juros. Oferta no site eletrobrasil.example. Sem taxas escondidas.",
+  "fonte": null
+ },
+ {
+  "id": "L142",
+  "label": "legitima",
+  "tipo": "banco_real",
+  "text": "Banco Horizonte: seu cartão virtual foi criado com sucesso. Ele pode ser consultado somente dentro do app.",
+  "fonte": null
+ },
+ {
+  "id": "L143",
+  "label": "legitima",
+  "tipo": "condominio",
+  "text": "Condomínio Solar: foi enviado por e-mail o boleto da taxa de janeiro. Em caso de dúvida, procure a administradora no telefone da portaria.",
+  "fonte": null
+ },
+ {
+  "id": "L144",
+  "label": "legitima",
+  "tipo": "entregas",
+  "text": "Seu pedido saiu para entrega. O motorista, Sr. Paulo, está a caminho e chega em até 40 minutos. Acompanhe pelo app.",
+  "fonte": null
+ },
+ {
+  "id": "L145",
+  "label": "legitima",
+  "tipo": "alerta_educativo",
+  "text": "Atenção: o INSS nunca envia link por SMS para prova de vida. Se receber, apague e denuncie pelo 135.",
+  "fonte": null
+ },
+ {
+  "id": "L146",
+  "label": "legitima",
+  "tipo": "escola",
+  "text": "Colégio Alfa: matrículas 2027 abertas. Condições especiais para irmãos. Atendimento na secretaria de seg a sex das 8h às 17h.",
+  "fonte": null
+ },
+ {
+  "id": "L147",
+  "label": "legitima",
+  "tipo": "saude",
+  "text": "Posto de Saúde: sua vez no agendamento de exames chegou. Compareça com cartão do SUS e documento até sexta-feira.",
+  "fonte": null
+ },
+ {
+  "id": "L148",
+  "label": "legitima",
+  "tipo": "trabalho",
+  "text": "Pessoal, segue o link da pasta compartilhada do Drive com as notas fiscais de novembro. Quem não tiver acesso me avisa que libero.",
+  "fonte": null
+ },
+ {
+  "id": "L149",
+  "label": "legitima",
+  "tipo": "meu_inss",
+  "text": "Tia, a senhora pode ver o extrato de pagamento no app Meu INSS. Eu te ajudo a instalar quando for aí, não passe a senha pra ninguém tá?",
+  "fonte": null
+ },
+ {
+  "id": "L150",
+  "label": "legitima",
+  "tipo": "cotidiano",
+  "text": "Feliz aniversário, Seu Antônio! 🥳 A turma da caminhada manda um abraço e vai te esperar na praça às 7h com um bolo.",
+  "fonte": null
+ }
+]

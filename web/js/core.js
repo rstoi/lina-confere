@@ -55,7 +55,7 @@ export function combine(text, loaded, opts = {}) {
   }
   if (allOfficial && h.risk !== 'baixo' && level !== 'bad') { level = 'warn'; title = 'Canal oficial, mas com pedido estranho.'; lead = 'O canal consta no registro, mas a mensagem tem sinais de pressão. Confirme ligando para o número oficial.'; }
   let reforcado = null;
-  if (opts.reforcado && opts.modelo && level !== 'bad' && !allOfficial) {
+  if (opts.reforcado && opts.modelo && level !== 'bad' && !allOfficial && !h.signals.some((s) => s.id === 'verificacao_feita')) {
     const p = probGolpe(text, opts.modelo);
     const lim = opts.limiar ?? (h.risk !== 'baixo' ? LIMIAR_REFORCADO.comSinal : LIMIAR_REFORCADO.semSinal);
     if (p != null && p > lim) {
