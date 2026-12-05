@@ -2,7 +2,7 @@
 
 Cada item do enunciado ("O que é esperado na solução" e os três níveis) aparece abaixo com o que entregamos, onde está, como foi testado e o que **não** foi feito.
 
-- **Testes:** `node --test "tests/*.test.mjs" "lab/test/*.test.mjs"` executa **232 testes, todos passando**. Eles também rodam no GitHub Actions a cada envio.
+- **Testes:** `node --test "tests/*.test.mjs" "lab/test/*.test.mjs"` executa **234 testes, todos passando**. Eles também rodam no GitHub Actions a cada envio.
 - **Confirmações:** "Confirmado no navegador" quer dizer que a demo publicada (https://rstoi.github.io/lina-confere/) ou a cópia local foi aberta e conferida.
 
 ## O que é esperado na solução
@@ -19,7 +19,7 @@ Cada item do enunciado ("O que é esperado na solução" e os três níveis) apa
 | **Demonstração com casos legítimos e maliciosos**: acertos, erros e taxa de falsos positivos | Aba 5: métricas calculadas ao vivo sobre 51 mensagens, com os erros expostos, e o painel "Aprimoramento até a saturação" | `heuristics.test.mjs` (19); `core.test.mjs` (4); `core-behavior.test.mjs` (5); `synth-messages.test.mjs` (15) | 51 mensagens: **92,6% de detecção, 0% de falso positivo, 96,1% de acerto**. Lotes sintéticos com 6.000 mensagens por medida e 15 rodadas: **proteção de 96,1–96,9% em frases inéditas**, 99,3% em 141 paráfrases escritas à mão, 0% de alarme falso, inclusive em mensagens legítimas virais (MBTI, ginástica de cadeira, Meu INSS, valores a receber, azeite) | Com 0% de alarme falso, 96–97% em frases inéditas; a proteção reforçada (ligada por padrão) fica acima de 99% em todos os seis lotes inéditos de teste (99,4–99,7%) com 1,1–1,3% de alarme falso (`tests/modelo.test.mjs`). O primeiro contato de romance e de pig butchering, sem pedido, fica amarelo. Os dados foram criados pelo time |
 | **Avançado:** simulação da transação (saldo e permissões antes e depois) | Aba 2, quadro antes → depois | `decoder.test.mjs` | Conferido no tour | Simulação local, sem nó de blockchain |
 | **Avançado:** assinatura verificável dos comunicados oficiais | Comunicados assinados com Ed25519; `selo.html` | `verifier.test.mjs` (assinatura do registro válida, adulterada ou vencida); `heuristics.test.mjs` (comunicado oficial que nega pedir senha não vira alarme) | Conferido na aba 7 | A "rede de teste" e a ancoragem do registro são **simuladas** (cadeia de hashes local), não uma testnet pública |
-| **Avançado:** testes automatizados das heurísticas | 232 testes, incluindo usuários e atacantes sintéticos | Todos os arquivos acima | GitHub Actions verde a cada envio | |
+| **Avançado:** testes automatizados das heurísticas | 234 testes, incluindo usuários e atacantes sintéticos | Todos os arquivos acima | GitHub Actions verde a cada envio | |
 | **Avançado:** monitoramento com alerta de incidente | Alertas do laboratório (força bruta, ataque distribuído, sessão adulterada, injeção, upload suspeito, enumeração) e honeypot com iscas e credenciais-canário | `lab.test.mjs`, `fuzz.test.mjs`, `lab/test/honeypot.test.mjs` | **Saturação do honeypot:** captura de atacantes de 1,4% → 92,3%, 0% de alarme falso, 100% de atribuição, nenhum vazamento | O invasor "baixo e lento", que usa senha roubada e age como usuário normal, não toca isca |
 
 ## Níveis

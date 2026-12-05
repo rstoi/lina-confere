@@ -55,6 +55,19 @@ export async function initSaturacao(el) {
         ${(d.limitesConhecidos || []).length ? `<p class="small"><b>Limites conhecidos:</b></p><ul class="small">${d.limitesConhecidos.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
       </details></div>`);
   }
+  // intervalos de confiança e precisão esperada em uso real (melhoria de 05/12)
+  try {
+    const r = await fetch('data/saturacao/metricas-ic.json', { cache: 'no-store' });
+    if (r.ok) {
+      const m = await r.json(); const ic = (x) => (x && x[0] != null ? pct(x[0]) + '–' + pct(x[1]) : '—');
+      const ag = m.agregadoOutrosAutores?.padrao;
+      blocos.unshift(`<div class="card"><h3>Quanto confiar nos números (intervalo de 95% e uso real)</h3>
+        <p class="small">Cada número vem com seu intervalo de confiança de 95%. Mostramos também a <b>precisão esperada em uso real</b>: de cada 100 alertas vermelhos, quantos seriam golpe de verdade se 1% das mensagens recebidas fossem golpe. Conjuntos usados no treino do modelo aparecem marcados e ficam fora do agregado.</p>
+        ${ag ? `<p><b>Mensagens de outros autores nunca usadas no treino (${esc((m.agregadoInclui || []).join(', '))}):</b> proteção ${pct(ag.protecao)} (${ic(ag.protecaoIC)}), alarme falso ${pct(ag.alarmeFalso)} (${ic(ag.alarmeFalsoIC)}), precisão em uso real ${pct(ag.ppv1)} a 1% de golpes.</p>` : ''}
+        <details><summary>Por conjunto</summary><table><tr><th>Conjunto</th><th>Origem</th><th>Proteção (IC 95%)</th><th>Alarme falso (IC 95%)</th><th>Precisão a 1%</th></tr>
+        ${(m.conjuntos || []).map((c) => `<tr><td>${esc(c.conjunto)}${c.usadoNoTreino ? ' <span class="small">(treino)</span>' : ''}</td><td class="small">${esc(c.origem)}</td><td>${pct(c.padrao.protecao)} (${ic(c.padrao.protecaoIC)})</td><td>${pct(c.padrao.alarmeFalso)} (${ic(c.padrao.alarmeFalsoIC)})</td><td>${pct(c.padrao.ppv1)}</td></tr>`).join('')}</table></details></div>`);
+    }
+  } catch {}
   if (!blocos.length) return;
   const sec = document.createElement('section');
   sec.innerHTML = `<h2 style="margin-top:28px;color:var(--petroleo-2)">Aprimoramento até a saturação</h2>

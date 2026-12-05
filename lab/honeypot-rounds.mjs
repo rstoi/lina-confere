@@ -19,6 +19,7 @@ import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { createApp, HONEY_LEVEL_MAX } from './app.mjs';
 
 function rng(seed) { let s = seed >>> 0 || 1; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 2 ** 32); }
+function wilson(k, n, z = 1.96) { if (!n) return [null, null]; const p = k / n, d = 1 + z * z / n, c = p + z * z / (2 * n), m = z * Math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)); return [Math.max(0, (c - m) / d), Math.min(1, (c + m) / d)]; }
 const pick = (r, a) => a[Math.floor(r() * a.length)];
 const sample = (r, a, k) => { const c = [...a]; for (let i = c.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [c[i], c[j]] = [c[j], c[i]]; } return c.slice(0, Math.max(1, Math.min(k, c.length))); };
 const int = (r, a, b) => a + Math.floor(r() * (b - a + 1));
@@ -170,6 +171,15 @@ export const USUARIOS = [
     const errado = sp === 'train' ? id.slice(0, k) + id.slice(k + 1) : id.slice(0, k) + id[k + 1] + id[k] + id.slice(k + 2);
     await x.get('/api/documentos/' + errado, t); await x.get('/api/documentos/' + id, t);
   } },
+  // automação benigna (melhoria 05/12): robôs legítimos que NÃO podem disparar isca
+  { id: 'monitor_uptime', descricao: 'Monitor de disponibilidade: HEAD/GET em / e /health várias vezes', pack: 3, async run(x, r) { for (let i = 0; i < int(r, 3, 6); i++) await x.get(pick(r, ['/', '/health'])); } },
+  { id: 'previa_link', descricao: 'Robô de prévia de link (WhatsApp/Telegram): página, favicon e ícones', pack: 3, async run(x, r) { for (const p of ['/', '/favicon.ico', '/apple-touch-icon.png', '/apple-touch-icon-precomposed.png']) await x.get(p, null, { 'user-agent': 'WhatsApp/2.24 A' }); } },
+  { id: 'auditor_seo', descricao: 'Auditor de SEO/acessibilidade: robots.txt, sitemap e cada endereço do sitemap, respeitando o Disallow', pack: 3, async run(x, r) {
+    const y = await x.get('/robots.txt'); const dis = [...(y.text || '').matchAll(/Disallow:\s*(\S+)/g)].map((m) => m[1]);
+    const sm = await x.get('/sitemap.xml'); const locs = [...(sm.text || '').matchAll(/<loc>(?:https?:\/\/[^/<]+)?(\/[^<]*)<\/loc>/g)].map((m) => m[1]);
+    for (const p of locs) if (!dis.some((d) => d !== '/' && p.startsWith(d))) await x.get(p);
+  } },
+  { id: 'navegador_celular', descricao: 'Pedidos automáticos de navegador/celular: manifest, security.txt, ads.txt, browserconfig', pack: 3, async run(x, r) { for (const p of sample(r, ['/manifest.json', '/site.webmanifest', '/.well-known/security.txt', '/ads.txt', '/browserconfig.xml', '/favicon.ico'], int(r, 2, 4))) await x.get(p); } },
   { id: 'admin', descricao: 'Administrador: painel, alertas, honeypot, grava cotas e abre documentos listados', async run(x, r, sp) {
     const t = await x.login('admin', 'Adm1n-Lab-Glina-2026'); const pn = await x.get('/admin', t);
     await x.get('/admin/alertas', t); await x.get('/admin/honeypot', t);
@@ -240,6 +250,9 @@ export async function measure({ level = HONEY_LEVEL_MAX, seed = 1, split = 'held
     nivel: level, pacote: pack, split, semente: seed, n: sess.length,
     deteccao: r4(cap.length / (A.length || 1)),
     alarmeFalso: r4(U.filter((s) => s.capturado).length / (U.length || 1)),
+    // intervalos de confiança (Wilson 95%) — com poucas sessões, o número sozinho engana
+    deteccaoIC: wilson(cap.length, A.length).map(r4), alarmeFalsoIC: wilson(U.filter((s) => s.capturado).length, U.length).map(r4),
+    automacaoBenigna: (() => { const B = U.filter((s) => ['monitor_uptime', 'previa_link', 'auditor_seo', 'navegador_celular', 'buscador', 'integrador', 'navegador'].includes(s.perfil)); const k = B.filter((s) => s.capturado).length; return { sessoes: B.length, alarmes: k, alarmeFalsoIC: wilson(k, B.length).map(r4) }; })(),
     requisicoesAteDeteccao: med(cap.map((s) => s.firstHit).filter((v) => v != null)),
     atribuicao: r4(cap.filter((s) => s.atribuido).length / (cap.length || 1)),
     engano: r4(cap.reduce((a, s) => a + s.decoyReqs, 0) / (cap.length || 1)),
@@ -267,7 +280,7 @@ if (process.argv[1]?.endsWith('honeypot-rounds.mjs')) {
   const [cmd, ...a] = process.argv.slice(2);
   if (cmd === 'measure') {
     const [round, phase, seed, reps = '6'] = a; const level = Math.min(HONEY_LEVEL_MAX, phase === 'antes' ? +round - 1 : +round);
-    const m = await measure({ level, seed: +seed, split: 'heldout', reps: +reps, pack: +round >= 5 ? 2 : 1 });
+    const m = await measure({ level, seed: +seed, split: 'heldout', reps: +reps, pack: +round >= 8 ? 3 : +round >= 5 ? 2 : 1 });
     const d = load(); let r = d.rodadas.find((x) => x.rodada === +round);
     if (!r) { r = { rodada: +round, semente: +seed, n: m.n, antes: null, depois: null, porPerfil: {}, mudancas: [] }; d.rodadas.push(r); d.rodadas.sort((x, y) => x.rodada - y.rodada); }
     r[phase] = resumo(m); r.n = m.n; if (phase === 'depois') { r.semente = +seed; r.porPerfil = m.porPerfil; }

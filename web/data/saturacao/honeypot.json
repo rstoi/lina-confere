@@ -1353,6 +1353,245 @@
       "mudancas": [
         "Confirmação com semente nova; nada mudou."
       ]
+    },
+    {
+      "rodada": 8,
+      "semente": 9908,
+      "n": 162,
+      "antes": {
+        "nivel": 5,
+        "pacote": 3,
+        "split": "heldout",
+        "semente": 9908,
+        "n": 162,
+        "deteccao": 0.8846,
+        "alarmeFalso": 0,
+        "deteccaoIC": [
+          0.795,
+          0.9381
+        ],
+        "alarmeFalsoIC": [
+          0,
+          0.0437
+        ],
+        "automacaoBenigna": {
+          "sessoes": 42,
+          "alarmes": 0,
+          "alarmeFalsoIC": [
+            0,
+            0.0838
+          ]
+        },
+        "requisicoesAteDeteccao": 1,
+        "atribuicao": 1,
+        "engano": 5.1159,
+        "reusoCanario": 1,
+        "vazamentos": 0,
+        "caminhoReal": 0,
+        "respostasIsca": 353,
+        "coberturaPorPerfil": {
+          "scanner_generico": 1,
+          "stuffing_bot": 1,
+          "enumerador_api": 0.8333,
+          "cacador_backup": 1,
+          "painel_antigo": 1,
+          "injetor": 1,
+          "insider_curioso": 1,
+          "cuidadoso": 1,
+          "reusa_credencial": 1,
+          "enumerador_ids": 1,
+          "scanner_furtivo": 0.6667,
+          "baixo_e_lento": 0,
+          "ip_rotativo": 1
+        }
+      },
+      "depois": {
+        "nivel": 5,
+        "pacote": 3,
+        "split": "heldout",
+        "semente": 9908,
+        "n": 162,
+        "deteccao": 0.8846,
+        "alarmeFalso": 0,
+        "deteccaoIC": [
+          0.795,
+          0.9381
+        ],
+        "alarmeFalsoIC": [
+          0,
+          0.0437
+        ],
+        "automacaoBenigna": {
+          "sessoes": 42,
+          "alarmes": 0,
+          "alarmeFalsoIC": [
+            0,
+            0.0838
+          ]
+        },
+        "requisicoesAteDeteccao": 1,
+        "atribuicao": 1,
+        "engano": 5.1159,
+        "reusoCanario": 1,
+        "vazamentos": 0,
+        "caminhoReal": 0,
+        "respostasIsca": 353,
+        "coberturaPorPerfil": {
+          "scanner_generico": 1,
+          "stuffing_bot": 1,
+          "enumerador_api": 0.8333,
+          "cacador_backup": 1,
+          "painel_antigo": 1,
+          "injetor": 1,
+          "insider_curioso": 1,
+          "cuidadoso": 1,
+          "reusa_credencial": 1,
+          "enumerador_ids": 1,
+          "scanner_furtivo": 0.6667,
+          "baixo_e_lento": 0,
+          "ip_rotativo": 1
+        }
+      },
+      "porPerfil": {
+        "painel_antigo": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "atacante"
+        },
+        "recarrega": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "legitimo"
+        },
+        "cuidadoso": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "atacante"
+        },
+        "stuffing_bot": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "atacante"
+        },
+        "cacador_backup": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "atacante"
+        },
+        "auditor_seo": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "legitimo"
+        },
+        "investidora": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "legitimo"
+        },
+        "favoritos_antigos": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "legitimo"
+        },
+        "integrador": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "legitimo"
+        },
+        "enumerador_api": {
+          "n": 6,
+          "acertos": 5,
+          "tipo": "atacante"
+        },
+        "admin": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "legitimo"
+        },
+        "injetor": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "atacante"
+        },
+        "enumerador_ids": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "atacante"
+        },
+        "navegador": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "legitimo"
+        },
+        "monitor_uptime": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "legitimo"
+        },
+        "reusa_credencial": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "atacante"
+        },
+        "insider_curioso": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "atacante"
+        },
+        "desatenta": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "legitimo"
+        },
+        "buscador": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "legitimo"
+        },
+        "esquece_senha": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "legitimo"
+        },
+        "scanner_furtivo": {
+          "n": 6,
+          "acertos": 4,
+          "tipo": "atacante"
+        },
+        "digita_id_errado": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "legitimo"
+        },
+        "navegador_celular": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "legitimo"
+        },
+        "baixo_e_lento": {
+          "n": 6,
+          "acertos": 0,
+          "tipo": "atacante"
+        },
+        "previa_link": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "legitimo"
+        },
+        "scanner_generico": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "atacante"
+        },
+        "ip_rotativo": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "atacante"
+        }
+      },
+      "mudancas": [
+        "Melhoria de baixo esforço (05/12): nova classe de teste 'automação benigna' (monitor de disponibilidade, prévia de link do WhatsApp, auditor de SEO que segue o sitemap, pedidos automáticos de navegador/celular), além de buscador, integrador e navegador; intervalos de confiança Wilson 95% em captura e alarme falso. Nenhuma isca disparada por automação benigna (0 de 42 sessões, IC 95% superior 8,4%). Sem mudança nas iscas."
+      ]
     }
   ],
   "saturouNaRodada": 7,

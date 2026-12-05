@@ -1,0 +1,92 @@
+{
+  "metodo": "treina sem o conjunto X (gerador com 10 sementes + demais conjuntos) e mede em X",
+  "porConjunto": [
+    {
+      "foraDoTreino": "C",
+      "golpes": 150,
+      "legitimas": 150,
+      "protecao": 1,
+      "alarmeFalso": 0.0133,
+      "reais": 0,
+      "reaisVermelhas": 0
+    },
+    {
+      "foraDoTreino": "D",
+      "golpes": 150,
+      "legitimas": 150,
+      "protecao": 0.9867,
+      "alarmeFalso": 0.0133,
+      "reais": 0,
+      "reaisVermelhas": 0
+    },
+    {
+      "foraDoTreino": "E",
+      "golpes": 150,
+      "legitimas": 150,
+      "protecao": 0.98,
+      "alarmeFalso": 0.0133,
+      "reais": 0,
+      "reaisVermelhas": 0
+    },
+    {
+      "foraDoTreino": "F",
+      "golpes": 150,
+      "legitimas": 150,
+      "protecao": 0.96,
+      "alarmeFalso": 0,
+      "reais": 0,
+      "reaisVermelhas": 0
+    },
+    {
+      "foraDoTreino": "G",
+      "golpes": 150,
+      "legitimas": 150,
+      "protecao": 0.9667,
+      "alarmeFalso": 0,
+      "reais": 0,
+      "reaisVermelhas": 0
+    },
+    {
+      "foraDoTreino": "H",
+      "golpes": 150,
+      "legitimas": 150,
+      "protecao": 0.9933,
+      "alarmeFalso": 0.0133,
+      "reais": 0,
+      "reaisVermelhas": 0
+    },
+    {
+      "foraDoTreino": "L",
+      "golpes": 150,
+      "legitimas": 150,
+      "protecao": 1,
+      "alarmeFalso": 0.0667,
+      "reais": 0,
+      "reaisVermelhas": 0
+    },
+    {
+      "foraDoTreino": "M",
+      "golpes": 150,
+      "legitimas": 150,
+      "protecao": 0.9867,
+      "alarmeFalso": 0.0533,
+      "reais": 0,
+      "reaisVermelhas": 0
+    },
+    {
+      "foraDoTreino": "N",
+      "golpes": 150,
+      "legitimas": 150,
+      "protecao": 0.96,
+      "alarmeFalso": 0.0533,
+      "reais": 0,
+      "reaisVermelhas": 0
+    }
+  ],
+  "agregado": {
+    "protecao": 0.9814814814814815,
+    "alarmeFalso": 0.025185185185185185,
+    "golpes": 1350,
+    "legitimas": 1350
+  }
+}

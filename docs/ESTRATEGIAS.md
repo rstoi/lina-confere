@@ -51,7 +51,7 @@ Todos os dados são fictícios ou sintéticos. Onde a medida vem do nosso própr
 | Assistente diário | Aprende horário, formato da dica e golpe fraco da pessoa | ≥ 90%, 76–88% e ≥ 80% | 30 dias simulados |
 | Treino simulado | Abertura, clique, digitação e envio; tempo até perceber; evolução | Calculados por pessoa | Nada digitado é guardado |
 | Cobertura do enunciado | Itens do Desafio 10 cobertos e testados | Todos, exceto assinatura em testnet pública (parcial) | `docs/COBERTURA.md` |
-| Qualidade | Testes automatizados passando | 232/232 | GitHub Actions a cada envio |
+| Qualidade | Testes automatizados passando | 234/234 | GitHub Actions a cada envio |
 
 ## Estratégia de melhoria (por prioridade)
 
@@ -68,3 +68,31 @@ Todos os dados são fictícios ou sintéticos. Onde a medida vem do nosso própr
 6. **Governança:**
    - Cada número publicado vem acompanhado da sua origem (gerador próprio ou independente) e do seu limite.
    - Toda melhoria passa pelo protocolo: medir antes, corrigir só com dados de treino, medir depois no lote reservado e parar ao saturar.
+
+## Melhorias de baixo esforço implementadas (05/12, ~05h45) e suas métricas
+Itens 1, 2, 8, 10 e 12 da lista do relatório comparativo de soluções.
+
+| # | Melhoria | Onde | Métrica antes | Métrica depois |
+|---|---|---|---|---|
+| 1 | Todo número com **intervalo de confiança** (Wilson 95%) e **precisão esperada em uso real** (de cada 100 alertas vermelhos, quantos são golpe se 1% ou 0,1% das mensagens forem golpe) | `scripts/metricas-ic.mjs`, `web/data/saturacao/metricas-ic.json`, tabela na aba 5 | Números sem incerteza; o 99% do gerador aparecia como manchete | Lacrados I + J (outros autores, nunca usados): **98,0% (IC 95%: 95,7–99,1%)** de proteção, **2,3% (1,1–4,7%)** de alarme falso. Precisão em uso real: **~30% a 1% de prevalência e ~4% a 0,1%**. Ou seja, o alarme falso ainda pesa muito em uso real (ver abaixo) |
+| 2 | **Teste lacrado e "deixa um autor de fora"** | Conjuntos I e J nunca entram no treino; `scripts/synth/deixa-um-autor-fora.mjs` | I e J com o modelo anterior: 96,0% / 2,0% (cada um) | I e J depois do retreino com mais autores: **98,0% / 2,0% e 98,0% / 2,7%**. Deixa um autor de fora: ver tabela abaixo |
+| 8 | **Dificuldade da isca** no relatório de comportamento: cair numa isca difícil pesa menos, e o teste de melhora/piora desconta o acerto esperado em cada dificuldade | `web/js/comportamento.js` (`DIFICULDADES`, `pesoEvento`), `rede-ui.js` | "Piorou" falso quando as iscas ficam mais difíceis (mesma pessoa): **34,8%** dos relatórios | **2,9%**. Os demais indicadores não mudaram (piora brusca 99,7%, gradual 78%, melhora 97%) |
+| 10 | Módulo **"primeiros minutos"** depois de um golpe, no cartão de resultado (vermelho e amarelo) | `web/js/primeiros-minutos.js` | 1 frase genérica ("avise seu banco e registre BO") | 6 caminhos oficiais em ordem: contestação do Pix (MED), número do verso do cartão, Celular Seguro, Meu INSS/135, BO online, Disque 100. Só endereços gov.br (teste automatizado) |
+| 12 | Honeypot: classe de teste **"automação benigna"** e métricas com IC | `lab/honeypot-rounds.mjs` (rodada 8) | Automação benigna não testada; captura sem IC | **0 alarmes em 42 sessões** de automação benigna (IC 95% superior 8,4%): monitor de disponibilidade, prévia de link, auditor de SEO, navegador e celular, buscador e integrador. Captura no lote reservado: 88,5% (IC 79,5–93,8%) |
+
+**O que a melhoria 1 revelou:**
+- A proteção em mensagens de outros autores é alta (cerca de 98%).
+- O alarme falso de cerca de 2% ainda é caro: se só 1% das mensagens forem golpe, cerca de 7 de cada 10 alertas vermelhos seriam engano.
+- A próxima prioridade é **baixar o alarme falso**, por exemplo com atenuantes verificáveis e um limiar mais alto para mensagens sem nenhum sinal de regra. Também é preciso medir com mensagens legítimas reais, porque a proporção real de golpes não é conhecida.
+
+**"Deixa um autor de fora" (melhoria 2):** para cada um dos 9 conjuntos de outros autores, treinamos o modelo sem aquele conjunto e medimos nele. Cada conjunto tem 150 golpes e 150 legítimas (`web/data/saturacao/deixa-um-autor-fora.json`).
+
+| Conjunto fora do treino | C | D | E | F | G | H | L | M | N | **Total (1.350 golpes)** |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Proteção | 100% | 98,7% | 98,0% | 96,0% | 96,7% | 99,3% | 100% | 98,7% | 96,0% | **98,1%** |
+| Alarme falso | 1,3% | 1,3% | 1,3% | 0% | 0% | 1,3% | 6,7% | 5,3% | 5,3% | **2,5%** |
+
+**Leitura:**
+- Mesmo sem ter visto o estilo do autor, a proteção fica entre 96% e 100%.
+- O alarme falso varia muito conforme o autor, de 0% a 6,7%. Os conjuntos de estilo regional (M) e corporativo (N) são os mais difíceis para mensagens legítimas.
+- Isso confirma que a prioridade agora é o alarme falso, não a proteção.

@@ -1,0 +1,427 @@
+{
+  "geradoEm": "2026-12-05T08:40:51.930Z",
+  "metodo": "Wilson 95%; PPV = recall·p / (recall·p + alarmeFalso·(1−p)), p = 1% e 0,1%",
+  "agregadoOutrosAutores": {
+    "regras": {
+      "protecao": 0.7033,
+      "protecaoIC": [
+        0.6493,
+        0.7522
+      ],
+      "alarmeFalso": 0.0167,
+      "alarmeFalsoIC": [
+        0.0071,
+        0.0384
+      ],
+      "golpes": 300,
+      "legitimas": 300,
+      "ppv1": 0.2989,
+      "ppv01": 0.0405
+    },
+    "padrao": {
+      "protecao": 0.98,
+      "protecaoIC": [
+        0.9571,
+        0.9908
+      ],
+      "alarmeFalso": 0.0233,
+      "alarmeFalsoIC": [
+        0.0113,
+        0.0474
+      ],
+      "golpes": 300,
+      "legitimas": 300,
+      "ppv1": 0.2979,
+      "ppv01": 0.0403
+    }
+  },
+  "agregadoInclui": [
+    "I (lacrado)",
+    "J (lacrado)"
+  ],
+  "conjuntos": [
+    {
+      "conjunto": "1º conjunto",
+      "origem": "outro autor (modelo de linguagem sem acesso às regras)",
+      "golpes": 150,
+      "legitimas": 150,
+      "regras": {
+        "protecao": 0.7867,
+        "protecaoIC": [
+          0.7144,
+          0.8446
+        ],
+        "alarmeFalso": 0.0133,
+        "alarmeFalsoIC": [
+          0.0037,
+          0.0473
+        ],
+        "ppv1": 0.3734,
+        "ppv01": 0.0558
+      },
+      "padrao": {
+        "protecao": 0.9867,
+        "protecaoIC": [
+          0.9527,
+          0.9963
+        ],
+        "alarmeFalso": 0.0133,
+        "alarmeFalsoIC": [
+          0.0037,
+          0.0473
+        ],
+        "ppv1": 0.4277,
+        "ppv01": 0.069
+      },
+      "usadoNoTreino": true
+    },
+    {
+      "conjunto": "C",
+      "origem": "outro autor (modelo de linguagem sem acesso às regras)",
+      "golpes": 150,
+      "legitimas": 150,
+      "regras": {
+        "protecao": 0.82,
+        "protecaoIC": [
+          0.7508,
+          0.8732
+        ],
+        "alarmeFalso": 0.0133,
+        "alarmeFalsoIC": [
+          0.0037,
+          0.0473
+        ],
+        "ppv1": 0.3832,
+        "ppv01": 0.058
+      },
+      "padrao": {
+        "protecao": 1,
+        "protecaoIC": [
+          0.975,
+          1
+        ],
+        "alarmeFalso": 0.0133,
+        "alarmeFalsoIC": [
+          0.0037,
+          0.0473
+        ],
+        "ppv1": 0.431,
+        "ppv01": 0.0698
+      },
+      "usadoNoTreino": true
+    },
+    {
+      "conjunto": "D",
+      "origem": "outro autor (modelo de linguagem sem acesso às regras)",
+      "golpes": 150,
+      "legitimas": 150,
+      "regras": {
+        "protecao": 0.7267,
+        "protecaoIC": [
+          0.6504,
+          0.7917
+        ],
+        "alarmeFalso": 0.0133,
+        "alarmeFalsoIC": [
+          0.0037,
+          0.0473
+        ],
+        "ppv1": 0.355,
+        "ppv01": 0.0517
+      },
+      "padrao": {
+        "protecao": 1,
+        "protecaoIC": [
+          0.975,
+          1
+        ],
+        "alarmeFalso": 0.0133,
+        "alarmeFalsoIC": [
+          0.0037,
+          0.0473
+        ],
+        "ppv1": 0.431,
+        "ppv01": 0.0698
+      },
+      "usadoNoTreino": true
+    },
+    {
+      "conjunto": "E",
+      "origem": "outro autor (modelo de linguagem sem acesso às regras)",
+      "golpes": 150,
+      "legitimas": 150,
+      "regras": {
+        "protecao": 0.8,
+        "protecaoIC": [
+          0.7289,
+          0.8562
+        ],
+        "alarmeFalso": 0.0133,
+        "alarmeFalsoIC": [
+          0.0037,
+          0.0473
+        ],
+        "ppv1": 0.3774,
+        "ppv01": 0.0567
+      },
+      "padrao": {
+        "protecao": 1,
+        "protecaoIC": [
+          0.975,
+          1
+        ],
+        "alarmeFalso": 0.0133,
+        "alarmeFalsoIC": [
+          0.0037,
+          0.0473
+        ],
+        "ppv1": 0.431,
+        "ppv01": 0.0698
+      },
+      "usadoNoTreino": true
+    },
+    {
+      "conjunto": "F",
+      "origem": "outro autor (modelo de linguagem sem acesso às regras)",
+      "golpes": 150,
+      "legitimas": 150,
+      "regras": {
+        "protecao": 0.72,
+        "protecaoIC": [
+          0.6433,
+          0.7857
+        ],
+        "alarmeFalso": 0,
+        "alarmeFalsoIC": [
+          0,
+          0.025
+        ],
+        "ppv1": 0.2256,
+        "ppv01": 0.0281
+      },
+      "padrao": {
+        "protecao": 1,
+        "protecaoIC": [
+          0.975,
+          1
+        ],
+        "alarmeFalso": 0,
+        "alarmeFalsoIC": [
+          0,
+          0.025
+        ],
+        "ppv1": 0.288,
+        "ppv01": 0.0385
+      },
+      "usadoNoTreino": true
+    },
+    {
+      "conjunto": "G",
+      "origem": "outro autor (modelo de linguagem sem acesso às regras)",
+      "golpes": 150,
+      "legitimas": 150,
+      "regras": {
+        "protecao": 0.7733,
+        "protecaoIC": [
+          0.7,
+          0.833
+        ],
+        "alarmeFalso": 0,
+        "alarmeFalsoIC": [
+          0,
+          0.025
+        ],
+        "ppv1": 0.2383,
+        "ppv01": 0.0301
+      },
+      "padrao": {
+        "protecao": 1,
+        "protecaoIC": [
+          0.975,
+          1
+        ],
+        "alarmeFalso": 0,
+        "alarmeFalsoIC": [
+          0,
+          0.025
+        ],
+        "ppv1": 0.288,
+        "ppv01": 0.0385
+      },
+      "usadoNoTreino": true
+    },
+    {
+      "conjunto": "H",
+      "origem": "outro autor (modelo de linguagem sem acesso às regras)",
+      "golpes": 150,
+      "legitimas": 150,
+      "regras": {
+        "protecao": 0.8467,
+        "protecaoIC": [
+          0.7804,
+          0.8956
+        ],
+        "alarmeFalso": 0.0133,
+        "alarmeFalsoIC": [
+          0.0037,
+          0.0473
+        ],
+        "ppv1": 0.3908,
+        "ppv01": 0.0598
+      },
+      "padrao": {
+        "protecao": 1,
+        "protecaoIC": [
+          0.975,
+          1
+        ],
+        "alarmeFalso": 0.0133,
+        "alarmeFalsoIC": [
+          0.0037,
+          0.0473
+        ],
+        "ppv1": 0.431,
+        "ppv01": 0.0698
+      },
+      "usadoNoTreino": true
+    },
+    {
+      "conjunto": "I (lacrado)",
+      "origem": "outro autor (modelo de linguagem sem acesso às regras)",
+      "golpes": 150,
+      "legitimas": 150,
+      "regras": {
+        "protecao": 0.68,
+        "protecaoIC": [
+          0.6017,
+          0.7494
+        ],
+        "alarmeFalso": 0.02,
+        "alarmeFalsoIC": [
+          0.0068,
+          0.0571
+        ],
+        "ppv1": 0.2556,
+        "ppv01": 0.0329
+      },
+      "padrao": {
+        "protecao": 0.98,
+        "protecaoIC": [
+          0.9429,
+          0.9932
+        ],
+        "alarmeFalso": 0.02,
+        "alarmeFalsoIC": [
+          0.0068,
+          0.0571
+        ],
+        "ppv1": 0.3311,
+        "ppv01": 0.0468
+      },
+      "usadoNoTreino": false
+    },
+    {
+      "conjunto": "J (lacrado)",
+      "origem": "outro autor (modelo de linguagem sem acesso às regras)",
+      "golpes": 150,
+      "legitimas": 150,
+      "regras": {
+        "protecao": 0.7267,
+        "protecaoIC": [
+          0.6504,
+          0.7917
+        ],
+        "alarmeFalso": 0.0133,
+        "alarmeFalsoIC": [
+          0.0037,
+          0.0473
+        ],
+        "ppv1": 0.355,
+        "ppv01": 0.0517
+      },
+      "padrao": {
+        "protecao": 0.98,
+        "protecaoIC": [
+          0.9429,
+          0.9932
+        ],
+        "alarmeFalso": 0.0267,
+        "alarmeFalsoIC": [
+          0.0104,
+          0.0666
+        ],
+        "ppv1": 0.2707,
+        "ppv01": 0.0355
+      },
+      "usadoNoTreino": false
+    },
+    {
+      "conjunto": "gerador 16010",
+      "origem": "gerador próprio (lote reservado)",
+      "golpes": 2884,
+      "legitimas": 3000,
+      "regras": {
+        "protecao": 0.9626,
+        "protecaoIC": [
+          0.955,
+          0.9689
+        ],
+        "alarmeFalso": 0,
+        "alarmeFalsoIC": [
+          0,
+          0.0013
+        ],
+        "ppv1": 0.8838,
+        "ppv01": 0.4297
+      },
+      "padrao": {
+        "protecao": 0.9955,
+        "protecaoIC": [
+          0.9923,
+          0.9974
+        ],
+        "alarmeFalso": 0.0027,
+        "alarmeFalsoIC": [
+          0.0014,
+          0.0053
+        ],
+        "ppv1": 0.7904,
+        "ppv01": 0.272
+      }
+    },
+    {
+      "conjunto": "51 originais",
+      "origem": "escritas pelo time",
+      "golpes": 27,
+      "legitimas": 24,
+      "regras": {
+        "protecao": 0.9259,
+        "protecaoIC": [
+          0.7663,
+          0.9794
+        ],
+        "alarmeFalso": 0,
+        "alarmeFalsoIC": [
+          0,
+          0.138
+        ],
+        "ppv1": 0.0635,
+        "ppv01": 0.0067
+      },
+      "padrao": {
+        "protecao": 0.963,
+        "protecaoIC": [
+          0.8172,
+          0.9934
+        ],
+        "alarmeFalso": 0,
+        "alarmeFalsoIC": [
+          0,
+          0.138
+        ],
+        "ppv1": 0.0659,
+        "ppv01": 0.0069
+      }
+    }
+  ]
+}
