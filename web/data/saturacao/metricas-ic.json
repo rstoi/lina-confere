@@ -1,45 +1,49 @@
 {
-  "geradoEm": "2026-12-05T09:55:53.911Z",
+  "geradoEm": "2026-12-05T10:07:38.646Z",
   "metodo": "Wilson 95%; PPV = recall·p / (recall·p + alarmeFalso·(1−p)), p = 1% e 0,1%",
   "agregadoOutrosAutores": {
     "regras": {
-      "protecao": 0.815,
+      "protecao": 0.763,
       "protecaoIC": [
-        0.774,
-        0.85
-      ],
-      "alarmeFalso": 0.02,
-      "alarmeFalsoIC": [
-        0.0102,
-        0.039
-      ],
-      "golpes": 400,
-      "legitimas": 400,
-      "ppv1": 0.2916,
-      "ppv01": 0.0392
-    },
-    "padrao": {
-      "protecao": 0.9975,
-      "protecaoIC": [
-        0.986,
-        0.9996
+        0.7357,
+        0.7883
       ],
       "alarmeFalso": 0.025,
       "alarmeFalsoIC": [
-        0.0136,
-        0.0454
+        0.0152,
+        0.0408
       ],
-      "golpes": 400,
-      "legitimas": 400,
-      "ppv1": 0.2873,
-      "ppv01": 0.0384
+      "golpes": 1000,
+      "legitimas": 600,
+      "ppv1": 0.2356,
+      "ppv01": 0.0296
+    },
+    "padrao": {
+      "protecao": 0.993,
+      "protecaoIC": [
+        0.9856,
+        0.9966
+      ],
+      "alarmeFalso": 0.0283,
+      "alarmeFalsoIC": [
+        0.0178,
+        0.0449
+      ],
+      "golpes": 1000,
+      "legitimas": 600,
+      "ppv1": 0.2615,
+      "ppv01": 0.0339
     }
   },
   "agregadoInclui": [
     "P (lacrado)",
     "Q (lacrado)",
     "R (lacrado)",
-    "S (lacrado)"
+    "S (lacrado)",
+    "T (lacrado)",
+    "U (lacrado)",
+    "V (lacrado)",
+    "W (lacrado)"
   ],
   "conjuntos": [
     {
@@ -529,6 +533,146 @@
         ],
         "ppv1": 0.25,
         "ppv01": 0.032
+      },
+      "usadoNoTreino": false
+    },
+    {
+      "conjunto": "T (lacrado)",
+      "origem": "outro autor (modelo de linguagem sem acesso às regras)",
+      "golpes": 150,
+      "legitimas": 50,
+      "regras": {
+        "protecao": 0.74,
+        "protecaoIC": [
+          0.6644,
+          0.8036
+        ],
+        "alarmeFalso": 0.02,
+        "alarmeFalsoIC": [
+          0.0035,
+          0.105
+        ],
+        "ppv1": 0.2721,
+        "ppv01": 0.0357
+      },
+      "padrao": {
+        "protecao": 0.9867,
+        "protecaoIC": [
+          0.9527,
+          0.9963
+        ],
+        "alarmeFalso": 0.02,
+        "alarmeFalsoIC": [
+          0.0035,
+          0.105
+        ],
+        "ppv1": 0.3326,
+        "ppv01": 0.0471
+      },
+      "usadoNoTreino": false
+    },
+    {
+      "conjunto": "U (lacrado)",
+      "origem": "outro autor (modelo de linguagem sem acesso às regras)",
+      "golpes": 150,
+      "legitimas": 50,
+      "regras": {
+        "protecao": 0.7533,
+        "protecaoIC": [
+          0.6786,
+          0.8154
+        ],
+        "alarmeFalso": 0.04,
+        "alarmeFalsoIC": [
+          0.011,
+          0.1346
+        ],
+        "ppv1": 0.1598,
+        "ppv01": 0.0185
+      },
+      "padrao": {
+        "protecao": 1,
+        "protecaoIC": [
+          0.975,
+          1
+        ],
+        "alarmeFalso": 0.04,
+        "alarmeFalsoIC": [
+          0.011,
+          0.1346
+        ],
+        "ppv1": 0.2016,
+        "ppv01": 0.0244
+      },
+      "usadoNoTreino": false
+    },
+    {
+      "conjunto": "V (lacrado)",
+      "origem": "outro autor (modelo de linguagem sem acesso às regras)",
+      "golpes": 150,
+      "legitimas": 50,
+      "regras": {
+        "protecao": 0.72,
+        "protecaoIC": [
+          0.6433,
+          0.7857
+        ],
+        "alarmeFalso": 0.08,
+        "alarmeFalsoIC": [
+          0.0315,
+          0.1884
+        ],
+        "ppv1": 0.0833,
+        "ppv01": 0.0089
+      },
+      "padrao": {
+        "protecao": 0.98,
+        "protecaoIC": [
+          0.9429,
+          0.9932
+        ],
+        "alarmeFalso": 0.08,
+        "alarmeFalsoIC": [
+          0.0315,
+          0.1884
+        ],
+        "ppv1": 0.1101,
+        "ppv01": 0.0121
+      },
+      "usadoNoTreino": false
+    },
+    {
+      "conjunto": "W (lacrado)",
+      "origem": "outro autor (modelo de linguagem sem acesso às regras)",
+      "golpes": 150,
+      "legitimas": 50,
+      "regras": {
+        "protecao": 0.7,
+        "protecaoIC": [
+          0.6224,
+          0.7676
+        ],
+        "alarmeFalso": 0,
+        "alarmeFalsoIC": [
+          0,
+          0.0714
+        ],
+        "ppv1": 0.0902,
+        "ppv01": 0.0097
+      },
+      "padrao": {
+        "protecao": 0.9933,
+        "protecaoIC": [
+          0.9632,
+          0.9988
+        ],
+        "alarmeFalso": 0,
+        "alarmeFalsoIC": [
+          0,
+          0.0714
+        ],
+        "ppv1": 0.1233,
+        "ppv01": 0.0137
       },
       "usadoNoTreino": false
     },

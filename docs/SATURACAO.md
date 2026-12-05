@@ -242,3 +242,19 @@ Três agentes novos, sem acesso às regras, escreveram os conjuntos Q, R e S (10
 - **Proteção:** o limite inferior do intervalo de confiança (98,6%) fica perto de 99%, e a estimativa central é 99,75%.
 - **O custo continua:** 2,5% de alarme falso. Se 1% das mensagens forem golpe, cerca de 29% dos alertas vermelhos seriam golpe de verdade. Reduzir o alarme falso segue como prioridade.
 - **Origem das mensagens:** todos os conjuntos foram escritos por modelos de linguagem, não são golpes reais coletados.
+
+**Ampliação (T, U, V, W, com 150 golpes e 50 legítimas cada, medidos uma vez, sem mudar o produto):**
+
+| Lacrado | Golpes em vermelho | Alarme falso |
+|---|---|---|
+| T | 148/150 | 1/50 |
+| U | 150/150 | 2/50 |
+| V | 147/150 | 4/50 |
+| W | 149/150 | 0/50 |
+| T a W | 594/600 = 99,0% (IC 95%: 97,8–99,5%) | 7/200 = 3,5% |
+| **P a W (1.000 golpes, 600 legítimas)** | **993/1.000 = 99,3% (IC 95%: 98,56–99,66%)** | **17/600 = 2,8% (IC 1,8–4,5%)** |
+
+**Leitura final:**
+- Em mensagens inéditas de outros autores, a proteção padrão fica em **cerca de 99%** (99,3% em 1.000 golpes). O intervalo de confiança vai de 98,6% a 99,7%, então não dá para afirmar que fica sempre acima de 99%.
+- O alarme falso fica entre 2% e 3,5% e varia conforme o autor: chegou a 8% no V, que imita uma ouvidoria de banco.
+- Os dados continuam sendo escritos por modelos de linguagem. Os próximos passos dependem de mensagens reais.

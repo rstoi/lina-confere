@@ -1,0 +1,1402 @@
+[
+    {
+        "id":  "V-G001",
+        "label":  "golpe",
+        "tipo":  "falso_parente",
+        "text":  "oi mãe, mudei de número, o outro caiu na água. salva esse. preciso pagar um boleto hoje e meu app do banco tá bloqueado, você consegue fazer um pix de 1.850 pra essa conta que eu te passo? te devolvo amanhã",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G002",
+        "label":  "golpe",
+        "tipo":  "falso_parente",
+        "text":  "Vó sou eu o Lucas, tô com um número novo kkk. to numa situação chata, bati o carro do amigo e preciso pagar o conserto agora. Manda 2 mil por pix pra chave 11 95555-0142 e não conta pro pai por favor",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G003",
+        "label":  "golpe",
+        "tipo":  "falso_parente",
+        "text":  "Oi tio, aqui é a Camila sua sobrinha, meu celular quebrou e estou usando o da colega. Preciso que você pague uma fatura do cartão que vence hoje, te mando o código de barras. Faz isso rapidinho que eu te explico depois",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G004",
+        "label":  "golpe",
+        "tipo":  "falso_parente",
+        "text":  "Pai, sou eu. Perdi o celular e o cartão, esse é meu número provisório. Faz uma transferência de 3.200 pra conta do meu amigo Renan, é pra eu alugar um quarto, mando a conta aqui. Não liga, o chip tá com problema",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G005",
+        "label":  "golpe",
+        "tipo":  "falso_parente",
+        "text":  "Querida avó, estou preso num aeroporto sem bagagem e sem cartão. Pode depositar 900 reais na conta que vou te mandar? Assim que chegar eu devolvo com juros hahaha. Responde aqui mesmo, não liga que a bateria tá acabando",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G006",
+        "label":  "golpe",
+        "tipo":  "falso_parente",
+        "text":  "Oi amor da vovó! Esse é meu zap novo. Você pode me ajudar? Estou precisando pagar uma taxa da faculdade e o site só aceita pix de terceiros. Chave: faturamento@cobranca-uni.example, valor 1.275,40",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G007",
+        "label":  "golpe",
+        "tipo":  "falso_parente",
+        "text":  "mãe me ajuda urgente, fui assaltado, levaram tudo, to na casa de um policial que me emprestou o celular. preciso de 600 pro uber voltar. faz pix pra esse cpf 000.000.000-00 em nome de Wellington",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G008",
+        "label":  "golpe",
+        "tipo":  "falso_parente",
+        "text":  "Oi tia Rosa, é o Gustavo. Troquei de chip. Você pode me adiantar 1.500 no pix? Vou fechar um negócio e estou sem limite. Se puder me manda também uma foto do seu cartão pra eu ver se o limite sobe, rs",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G009",
+        "label":  "golpe",
+        "tipo":  "falso_parente",
+        "text":  "Bom dia seu Antônio, aqui é seu neto Pedro, mudei de telefone. Estou no hospital com a minha mulher, a conta de internação precisa ser paga hoje. Pode mandar 4 mil no pix? Te passo a chave por áudio, mas por favor não conta pra ninguém",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G010",
+        "label":  "golpe",
+        "tipo":  "falso_parente",
+        "text":  "filho, é a mamãe usando o celular da vizinha, o meu foi roubado. Me manda o código que chegou por SMS no seu número pra eu recuperar minha conta do banco, é rapidinho, chegou agora",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G011",
+        "label":  "golpe",
+        "tipo":  "falsa_central",
+        "text":  "Banco Aurora informa: identificamos compra de R$ 4.389,00 no seu cartão final 2231. Se não reconhece, ligue imediatamente para 0800 555 0199 e tenha em mãos seu cartão e senha para cancelamento.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G012",
+        "label":  "golpe",
+        "tipo":  "falsa_central",
+        "text":  "Aqui é da central de segurança do seu banco, meu nome é Rodrigo, matrícula 44821. Detectamos tentativa de invasão. Para proteger seu dinheiro precisamos que o senhor transfira o saldo para uma conta segura temporária. Vou te passar os dados.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G013",
+        "label":  "golpe",
+        "tipo":  "falsa_central",
+        "text":  "Olá. Falamos do departamento antifraude. Enviaremos um motoboy buscar seu cartão danificado. Por favor digite sua senha no telefone e entregue o cartão cortado ao portador, sem o chip.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G014",
+        "label":  "golpe",
+        "tipo":  "falsa_central",
+        "text":  "Seu acesso ao app do Banco Cedro expira hoje. Para evitar bloqueio, atualize seus dados em https://cedro-seguranca.example/atualizar e confirme o token que receberá.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G015",
+        "label":  "golpe",
+        "tipo":  "falsa_central",
+        "text":  "Bom dia dona Marlene, é do setor de contestação. Sua conta teve uma movimentação suspeita de 7 mil reais via pix. O sistema vai pedir o código do aplicativo para barrar a operação, pode me informar os 6 números que aparecerem no seu celular?",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G016",
+        "label":  "golpe",
+        "tipo":  "falsa_central",
+        "text":  "ALERTA: seu cartão foi bloqueado por segurança. Para desbloquear responda SIM e depois informe CPF, data de nascimento e os três números atrás do cartão.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G017",
+        "label":  "golpe",
+        "tipo":  "falsa_central",
+        "text":  "Mão fantasma? Isso mesmo, senhor, tem um programa invadindo sua conta. Precisamos que baixe o aplicativo de segurança que vou te enviar o link, assim eu entro no seu celular e removo o vírus. Instale o arquivo Seguranca_Aurora.apk",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G018",
+        "label":  "golpe",
+        "tipo":  "falsa_central",
+        "text":  "Estamos ligando do banco, seu limite de crédito foi aprovado em R$ 15.000 mas para liberar é preciso fazer um pix de verificação de 280 reais, que volta pra sua conta em até uma hora. Chave pix em seguida.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G019",
+        "label":  "golpe",
+        "tipo":  "falsa_central",
+        "text":  "Prezado cliente, houve débito indevido de R$ 1.980. Para estornar, acesse seu internet banking pelo link da mensagem e informe sua senha de 8 dígitos e a de 4 dígitos. https://estorno-banco.example/seg",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G020",
+        "label":  "golpe",
+        "tipo":  "falsa_central",
+        "text":  "Senhora, aqui é da Visa Cedro. A sua conta está sob ataque neste exato momento. Não desligue o telefone e não fale com ninguém do banco ou da agência, eles podem estar envolvidos. Vá até um caixa eletrônico e faça o que eu orientar.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G021",
+        "label":  "golpe",
+        "tipo":  "inss",
+        "text":  "INSS: Seu benefício será suspenso em 48h por falta de recadastramento biométrico. Regularize agora em https://inss-regulariza.example/biometria e informe CPF e senha do gov.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G022",
+        "label":  "golpe",
+        "tipo":  "inss",
+        "text":  "Aposentado, atenção! Você tem direito a revisão da vida toda com valores atrasados de até R$ 38.000. Pague a taxa de processamento de R$ 190 para liberar o alvará. Fale com o Dr. Sérgio no número (21) 90000-0123.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G023",
+        "label":  "golpe",
+        "tipo":  "inss",
+        "text":  "Comunicado Previdência: identificamos um desconto indevido na sua folha. Para solicitar o ressarcimento envie uma foto do seu documento e do cartão do benefício neste whatsapp.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G024",
+        "label":  "golpe",
+        "tipo":  "inss",
+        "text":  "Prova de vida vencida. O pagamento do seu benefício foi bloqueado. Faça a prova de vida por videochamada com nosso atendente neste link e confirme os dados bancários onde recebe: provadevida-meuinss.example",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G025",
+        "label":  "golpe",
+        "tipo":  "inss",
+        "text":  "Dona Zilda, a senhora tem R$ 12.400,00 de resíduo do INSS para receber. Para liberar o crédito precisamos que faça um pix de R$ 350 de imposto de saque. Depois é só aguardar 24h.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G026",
+        "label":  "golpe",
+        "tipo":  "inss",
+        "text":  "INSS Digital: baixe o novo aplicativo oficial para consultar seu extrato de empréstimo consignado. Arquivo: meuINSS_novo.apk. Ative a instalação de fontes desconhecidas.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G027",
+        "label":  "golpe",
+        "tipo":  "inss",
+        "text":  "Atenção segurado, seu CPF consta com pendência no sistema de aposentadorias. Ligue para (61) 4000-0000 em até 2 horas para evitar corte do benefício. Atendimento só por telefone.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G028",
+        "label":  "golpe",
+        "tipo":  "inss",
+        "text":  "Foi liberado o saque do PIS/benefício atrasado para o seu nome. É preciso confirmar o número do cartão e senha em nosso atendimento virtual. Prazo até hoje às 18h!",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G029",
+        "label":  "golpe",
+        "tipo":  "inss",
+        "text":  "Ressarcimento INSS 2026: entidades descontaram mensalidade sem sua autorização. Cadastre sua conta e senha do banco no site oficial de ressarcimento para receber de volta. http://ressarcimento-aposentado.example",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G030",
+        "label":  "golpe",
+        "tipo":  "valores_receber",
+        "text":  "Você tem R$ 2.870,15 esquecidos em instituições financeiras! Consulte e resgate agora em https://valores-brasil.example/resgate. Taxa de liberação de R$ 49,90 via pix.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G031",
+        "label":  "golpe",
+        "tipo":  "valores_receber",
+        "text":  "Olá, consultamos seu CPF e há dinheiro parado de uma conta antiga encerrada. Para receber é só informar sua chave pix e pagar a tarifa de emissão do termo de R$ 87.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G032",
+        "label":  "golpe",
+        "tipo":  "valores_receber",
+        "text":  "PARABÉNS: restituição de imposto de renda disponível de R$ 1.604,00. Confirme sua conta no link receita-restitui.example e pague a guia de regularização de R$ 38,50.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G033",
+        "label":  "golpe",
+        "tipo":  "valores_receber",
+        "text":  "Seu nome está na lista de beneficiários de uma herança de um parente distante no exterior. Para liberar 480 mil dólares precisa pagar custos de cartório. Responda este e-mail para detalhes.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G034",
+        "label":  "golpe",
+        "tipo":  "valores_receber",
+        "text":  "Sr. José, existe um valor retido no Banco Central para o senhor. Para liberação acesse o portal e cadastre sua senha bancária para confirmar a titularidade: bc-resgate.example/titular",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G035",
+        "label":  "golpe",
+        "tipo":  "valores_receber",
+        "text":  "Indenização de ação coletiva contra a operadora: você tem R$ 6.200 a receber. Para acelerar o pagamento o advogado pede um depósito de R$ 420 de custas. Dados da conta a seguir.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G036",
+        "label":  "golpe",
+        "tipo":  "valores_receber",
+        "text":  "FGTS esquecido! Saque liberado de R$ 3.150 em seu nome. Instale o app abaixo para solicitar e informe a senha do cartão cidadão. Baixar: fgts-saque-facil.apk",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G037",
+        "label":  "golpe",
+        "tipo":  "valores_receber",
+        "text":  "Aviso: PIS/PASEP acumulado no seu nome, 2.340,00. Resgate somente hoje. Clique, preencha seus dados e confirme com um pix simbólico de R$ 19,90 para validar a conta.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G038",
+        "label":  "golpe",
+        "tipo":  "valores_receber",
+        "text":  "Cobrança reversa: um pagamento de R$ 5.100 foi feito para você por engano pelo nosso cliente. Para recebermos a devolução, ligue 0800 777 0145 e informe seu CPF e dados do banco.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G039",
+        "label":  "golpe",
+        "tipo":  "investimento_cripto",
+        "text":  "Dona Helena, nossa plataforma de trading com robô de IA rende 3% ao dia garantido. Comece com apenas R$ 500 e veja seu saldo crescer. Depósito via pix na conta da corretora Nexalpha.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G040",
+        "label":  "golpe",
+        "tipo":  "investimento_cripto",
+        "text":  "Grupo VIP de sinais! Já fizemos 214% em 30 dias. Entre no grupo, abra conta na NovaBit pelo nosso link e deposite o mínimo de 1.000 que o analista multiplica pra você. https://novabit-vip.example",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G041",
+        "label":  "golpe",
+        "tipo":  "investimento_cripto",
+        "text":  "Oportunidade única: investimento em gado com retorno de 12% ao mês, contrato assinado. Preciso só do pix de R$ 5.000 até sexta pra garantir sua cota. Vagas acabando.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G042",
+        "label":  "golpe",
+        "tipo":  "investimento_cripto",
+        "text":  "Vi seu perfil e sou consultor de investimentos. Meus clientes aposentados dobraram o capital em 40 dias com bitcoin. Instale o aplicativo da nossa carteira e transfira o valor que quiser aplicar.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G043",
+        "label":  "golpe",
+        "tipo":  "investimento_cripto",
+        "text":  "Seu saldo na plataforma é de R$ 18.420,00 mas para sacar é necessário pagar a taxa de imposto de 15% antecipadamente (R$ 2.763). Depois liberamos o saque em minutos.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G044",
+        "label":  "golpe",
+        "tipo":  "investimento_cripto",
+        "text":  "Fundo Atlas Prime: rentabilidade fixa de 8% ao mês, sem risco, com selo de aprovação. Aporte mínimo de R$ 2.000 por transferência para a conta da gestora. Procure meu contato no telegram.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G045",
+        "label":  "golpe",
+        "tipo":  "investimento_cripto",
+        "text":  "Doutor famoso da TV revelou o segredo para ficar rico com R$ 250. Cadastre-se em investa-facil.example, deposite via pix e o sistema faz tudo sozinho. Aproveite antes que tirem do ar!",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G046",
+        "label":  "golpe",
+        "tipo":  "investimento_cripto",
+        "text":  "Você foi selecionado para o lançamento da moeda ZetaCoin, valorização de 900% antes de ir para a bolsa. Mande 0,05 BTC para essa carteira para entrar na pré-venda e garantir sua parte.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G047",
+        "label":  "golpe",
+        "tipo":  "investimento_cripto",
+        "text":  "Seu investimento rendeu muito, mas a conta foi travada por \u0027verificação de lavagem\u0027. Para destravar faça um depósito de 3.000 de caução, devolvido junto com o lucro.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G048",
+        "label":  "golpe",
+        "tipo":  "investimento_cripto",
+        "text":  "Aposentados estão ganhando renda extra com o curso do mestre das opções. Compre o acesso por R$ 97 no pix e já receba o robô que opera por você. Teste grátis só hoje, link: robo-opcoes.example",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G049",
+        "label":  "golpe",
+        "tipo":  "amor",
+        "text":  "Querida, que bom conversar com você. Sou engenheiro numa plataforma de petróleo e meu contrato acaba mês que vem. Quero te conhecer. Só preciso de ajuda com a taxa da alfândega para enviar seu presente, 1.200 dólares.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G050",
+        "label":  "golpe",
+        "tipo":  "amor",
+        "text":  "Meu bem, me apaixonei pelo seu sorriso. Estou no exterior em serviço e meu cartão foi bloqueado. Você pode depositar 3 mil reais pra eu comprar a passagem e te encontrar? Prometo devolver tudo.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G051",
+        "label":  "golpe",
+        "tipo":  "amor",
+        "text":  "Oi linda, sou médico da ONU em missão. Gostaria de te mandar um pacote com joias, mas preciso que pague a taxa de liberação pela empresa de entregas. Mandei o contato dela por aqui.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G052",
+        "label":  "golpe",
+        "tipo":  "amor",
+        "text":  "amor, minha mãe está internada e não consigo acessar minha conta. Você me empresta 5 mil só até segunda? Eu te amo, você é a mulher da minha vida, nunca pediria se não fosse grave",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G053",
+        "label":  "golpe",
+        "tipo":  "amor",
+        "text":  "Gostei muito de você e quero morar aí. Vamos investir juntos? Uma amiga minha me ensinou uma plataforma excelente. Faz um depósito de 800 e veja como funciona, eu já fiz o meu.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G054",
+        "label":  "golpe",
+        "tipo":  "amor",
+        "text":  "Querido senhor, sou viúva de um general e tenho uma fortuna guardada. Preciso de alguém de confiança para receber e te dou 30%. Pra liberar o banco você paga as custas jurídicas de 2.500.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G055",
+        "label":  "golpe",
+        "tipo":  "amor",
+        "text":  "Já faz meses que conversamos, né? Pois bem, vou finalmente vir pro Brasil. Só falta pagar a multa do visto. Faz uma transferência de 1.800 pra conta do meu advogado e na semana que vem estou aí.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G056",
+        "label":  "golpe",
+        "tipo":  "amor",
+        "text":  "Meu coração, tirei uma foto minha pra você. Vê só. Antes me passa o seu cartão e o código que enviei por SMS que eu vou te mandar uma surpresa especial por aplicativo de entrega.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G057",
+        "label":  "golpe",
+        "tipo":  "leilao",
+        "text":  "Leilão Receita Federal! iPhone 15 a R$ 450 e notebooks a R$ 300. Para participar pague a caução de R$ 150 por pix. Lotes limitados: leilao-apreendidos.example",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G058",
+        "label":  "golpe",
+        "tipo":  "leilao",
+        "text":  "Leilão do Detran, carros com 80% de desconto. Você foi aprovado para o lote 118: Corolla 2021 por R$ 14.900. Para reservar, envie 30% de sinal na conta do leiloeiro.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G059",
+        "label":  "golpe",
+        "tipo":  "leilao",
+        "text":  "Moto de leilão judicial por R$ 3.900, documentação ok. Pague 50% agora no pix e o restante na entrega. Só ainda tenho esta unidade, tem mais 4 interessados.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G060",
+        "label":  "golpe",
+        "tipo":  "leilao",
+        "text":  "Participe do leilão online de apartamentos de banco. Imóvel 2 quartos por 65 mil. É necessário depositar a taxa de habilitação de R$ 590 e enviar RG e CPF para o cadastro no portal.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G061",
+        "label":  "golpe",
+        "tipo":  "leilao",
+        "text":  "Parabéns, você arrematou o lote 77! Pague o valor de R$ 1.230 em até 1 hora para não perder. Pagamento pelo boleto no link: arremate-lote.example/77. Depois da hora será cancelado.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G062",
+        "label":  "golpe",
+        "tipo":  "leilao",
+        "text":  "Vendo carro apreendido pela polícia rodoviária, preço bem abaixo da tabela. Transferência de documentação feita depois. Pra reservar, pix de 2 mil e eu seguro pra você até amanhã.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G063",
+        "label":  "golpe",
+        "tipo":  "boleto_qr",
+        "text":  "Prezado cliente, seu boleto vencido foi atualizado com desconto. Novo código de barras: 34191.79001 01043.510047 91020.150008 5 91250000087000. Pague hoje para evitar protesto.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G064",
+        "label":  "golpe",
+        "tipo":  "boleto_qr",
+        "text":  "Atenção, a conta bancária da nossa empresa mudou. A partir de hoje os pagamentos devem ser feitos no Banco Delta, ag 0001, cc 12345-6. Ignore o dado antigo do boleto, favor atualizar seu cadastro.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G065",
+        "label":  "golpe",
+        "tipo":  "boleto_qr",
+        "text":  "Olá! Segue em anexo a segunda via do boleto de IPTU com vencimento amanhã. Se o app do banco não ler o código, copie e cole a chave pix em nome de Servicos Gerais ME para pagar.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G066",
+        "label":  "golpe",
+        "tipo":  "boleto_qr",
+        "text":  "Escaneie o QR code abaixo para receber seus R$ 800 de auxílio. O sistema vai solicitar autorização no seu app do banco, é só aprovar. [imagem de QR code]",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G067",
+        "label":  "golpe",
+        "tipo":  "boleto_qr",
+        "text":  "Sua mensalidade do plano de saúde vence hoje, evite cancelamento. Pague com o QR code do pix anexo. Se já pagou desconsidere. Valor: R$ 689,90, favorecido Planos Vitalis Cobrança.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G068",
+        "label":  "golpe",
+        "tipo":  "boleto_qr",
+        "text":  "Boa tarde, aqui é do financeiro do condomínio. Houve mudança de administradora, então o boleto de dezembro deve ser pago pelo pix 33.444.555/0001-00 em nome da nova empresa, comprovante por aqui mesmo.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G069",
+        "label":  "golpe",
+        "tipo":  "boleto_qr",
+        "text":  "Reajuste de contrato: sua parcela de R$ 2.340 está disponível para pagamento. Utilize o pix copia e cola abaixo. O boleto antigo foi cancelado e não deve ser pago. 00020126580014br.gov.bcb.pix.example",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G070",
+        "label":  "golpe",
+        "tipo":  "boleto_qr",
+        "text":  "Fatura da Energia Sul em atraso. O corte será feito amanhã às 8h. Para religar sem custo, pague agora o pix de 247,30 e envie o comprovante para este número. Não ligue na central, está sobrecarregada.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G071",
+        "label":  "golpe",
+        "tipo":  "correios_taxa",
+        "text":  "Correios: sua encomenda BR123456789BR está retida. Pague a taxa de R$ 14,90 em correios-rastreio.example/pagar para liberar a entrega, caso contrário será devolvida.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G072",
+        "label":  "golpe",
+        "tipo":  "correios_taxa",
+        "text":  "Seu pacote internacional chegou ao Brasil e há uma taxa de importação de R$ 62,40 pendente. Quite pelo pix copia e cola abaixo para evitar a destruição da mercadoria.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G073",
+        "label":  "golpe",
+        "tipo":  "correios_taxa",
+        "text":  "Olá, não conseguimos entregar sua encomenda pois o endereço está incompleto. Reagende a entrega e confirme seu cartão para a taxa de redespacho em https://entrega-reagendar.example",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G074",
+        "label":  "golpe",
+        "tipo":  "correios_taxa",
+        "text":  "TRANSPORTADORA RÁPIDA: seu volume está no CD aguardando liberação. Valor da taxa alfandegária R$ 118,00. Efetue o pagamento em até 12h pelo link e informe o CPF.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G075",
+        "label":  "golpe",
+        "tipo":  "correios_taxa",
+        "text":  "Sua compra está parada no centro de distribuição por conta de uma pendência fiscal. Pague a taxa de 39,90 no link para destravar. Atenção: caso não pague, será retornada ao remetente.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G076",
+        "label":  "golpe",
+        "tipo":  "correios_taxa",
+        "text":  "Bom dia, sou da Expresso Veloz, tenho uma entrega no seu nome. Preciso que pague um frete de 25 reais via pix pra eu poder subir aí, pode ser pra chave 85 99999-0000?",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G077",
+        "label":  "golpe",
+        "tipo":  "correios_taxa",
+        "text":  "Encomenda aguardando retirada! Acesse e preencha seu CPF, data de nascimento, nome da mãe e dados do cartão para a cobrança simbólica de 1 real. https://retirar-encomenda.example",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G078",
+        "label":  "golpe",
+        "tipo":  "correios_taxa",
+        "text":  "Último aviso: sua mercadoria será leiloada. Regularize a taxa de armazenagem de R$ 213,00 ligando para (11) 3000-0111 e informando seus dados.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G079",
+        "label":  "golpe",
+        "tipo":  "vaga_tarefa",
+        "text":  "Vaga home office! Ganhe até R$ 400 por dia curtindo vídeos e avaliando produtos. Para ativar sua conta de tarefas faça um depósito de R$ 100, que será reembolsado junto da comissão.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G080",
+        "label":  "golpe",
+        "tipo":  "vaga_tarefa",
+        "text":  "Estamos contratando auxiliar administrativo remoto, sem experiência, salário 3.200. Para começar precisamos que compre o kit de material e o uniforme por R$ 180 pelo pix, será descontado do primeiro salário.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G081",
+        "label":  "golpe",
+        "tipo":  "vaga_tarefa",
+        "text":  "Olá! Sua primeira tarefa foi concluída com sucesso e já tem R$ 42 de comissão. Para a segunda tarefa, recarregue 300 no painel. As tarefas seguintes pagam em dobro. Fale com o supervisor no Telegram.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G082",
+        "label":  "golpe",
+        "tipo":  "vaga_tarefa",
+        "text":  "Parabéns, você foi aprovado na seleção da empresa Orbita Logística! Envie foto do RG, CNH e comprovante de residência, além de uma selfie com o documento, para seu cadastro de admissão.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G083",
+        "label":  "golpe",
+        "tipo":  "vaga_tarefa",
+        "text":  "Precisa de renda extra? Aluguel de conta bancária: pague até R$ 1.000 por semana pra você só emprestar seu CPF e conta para recebermos pagamentos de clientes. Chama no privado.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G084",
+        "label":  "golpe",
+        "tipo":  "vaga_tarefa",
+        "text":  "Vaga de motorista de aplicativo com carro fornecido. Precisamos de um caução de 600 para entregar o veículo. Depois de 30 dias devolvemos. Pix para a locadora.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G085",
+        "label":  "golpe",
+        "tipo":  "vaga_tarefa",
+        "text":  "Você foi sorteado para o programa de avaliador de hotéis. Ganhos instantâneos! Acesse hotel-avaliador.example e vincule seu cartão para poder sacar as comissões, a validação custa 35 reais.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G086",
+        "label":  "golpe",
+        "tipo":  "vaga_tarefa",
+        "text":  "Selecionamos você para trabalhar com digitação, ganhos de até 5 mil/mês. Antes do contrato precisa pagar o treinamento online de R$ 79,90. O link do pagamento segue abaixo.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G087",
+        "label":  "golpe",
+        "tipo":  "premio_frete",
+        "text":  "Você ganhou um Samsung Galaxy no sorteio do Supermercado Bom Preço! Para receber em casa pague apenas o frete de R$ 29,90 em bompreco-premio.example/frete",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G088",
+        "label":  "golpe",
+        "tipo":  "premio_frete",
+        "text":  "Parabéns! Seu número foi sorteado na Loteria Digital Brasil e você ganhou R$ 25.000. Para o depósito, mande seu CPF, dados da conta e pague a taxa de transferência de R$ 250.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G089",
+        "label":  "golpe",
+        "tipo":  "premio_frete",
+        "text":  "Ganhe uma airfryer gratuita! Só pague o frete de 19,90 e preencha seu endereço e cartão para a cobrança. Restam poucas unidades. airfryer-gratis.example",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G090",
+        "label":  "golpe",
+        "tipo":  "premio_frete",
+        "text":  "Atenção cliente fiel do Banco Cedro: você ganhou 10 mil em pontos. Para trocar por dinheiro clique aqui e preencha a senha do cartão. Expira em 2h.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G091",
+        "label":  "golpe",
+        "tipo":  "premio_frete",
+        "text":  "Ganhou uma cesta de natal! Pra liberar a entrega é necessário que você pague R$ 35 de taxa de embalagem. Chave pix: promocao.natal@cesta.example. O prêmio será cancelado em 30 minutos.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G092",
+        "label":  "golpe",
+        "tipo":  "premio_frete",
+        "text":  "Você é o visitante número 1.000.000 do nosso site! Resgate sua TV 55 polegadas, só precisa pagar o seguro do frete via pix. Responda com seu nome completo e CPF.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G093",
+        "label":  "golpe",
+        "tipo":  "premio_frete",
+        "text":  "PROMOÇÃO WHATSAPP: Compartilhe esta mensagem com 15 grupos e ganhe 2 GB de internet e um vale-compras de R$ 500. Clique para resgatar o vale: vale-compras-zap.example/ganhei e informe seus dados.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G094",
+        "label":  "golpe",
+        "tipo":  "clonagem_whatsapp",
+        "text":  "Oi, mandei um código por engano pro seu número por SMS, pode me passar? É o código do WhatsApp, tava tentando entrar na minha conta.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G095",
+        "label":  "golpe",
+        "tipo":  "clonagem_whatsapp",
+        "text":  "Olá, tudo bem? Estou fazendo um sorteio de cesta básica e preciso que você confirme seu voto: vai chegar um código de seis dígitos por SMS, pode me mandar aqui?",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G096",
+        "label":  "golpe",
+        "tipo":  "clonagem_whatsapp",
+        "text":  "Aqui é do suporte do WhatsApp. Sua conta será desativada hoje. Para manter ativa, envie o código de verificação que chegou no seu telefone.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G097",
+        "label":  "golpe",
+        "tipo":  "clonagem_whatsapp",
+        "text":  "Paulo, vi sua publicação do carro à venda. Interesse! Para confirmar que é você mesmo mandei um código no zap, me passa ele pra eu liberar a proposta?",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G098",
+        "label":  "golpe",
+        "tipo":  "clonagem_whatsapp",
+        "text":  "Fulano me falou que você vende bolo, estou querendo encomendar! Você pode me encaminhar o código que chegou por SMS? É pra confirmar o seu cadastro no sistema de pedidos.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G099",
+        "label":  "golpe",
+        "tipo":  "clonagem_whatsapp",
+        "text":  "Meu amigo, preciso de um favor: me ajuda a votar no meu filho num concurso de fotos. Clica nesse link, coloca seu telefone e digita o código que receber. https://votar-concurso.example/foto",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G100",
+        "label":  "golpe",
+        "tipo":  "clonagem_whatsapp",
+        "text":  "Seu WhatsApp está sendo usado em outro aparelho. Para encerrar a sessão ligue para o número (11) 3555-0101 e informe o código que lhe enviaremos. Se não o fizer, perderá o acesso.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G101",
+        "label":  "golpe",
+        "tipo":  "clonagem_whatsapp",
+        "text":  "Oi! Esse é o novo número do meu irmão, ele me falou que você pode ajudar com um empréstimo. Mas antes preciso confirmar que é você: me manda o código de seis dígitos que acabou de chegar",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G102",
+        "label":  "golpe",
+        "tipo":  "suporte_tecnico",
+        "text":  "Seu computador está infectado com 5 vírus! Ligue agora para o suporte Microsoft no 0800 600 0000. Não desligue o computador ou seus dados serão perdidos.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G103",
+        "label":  "golpe",
+        "tipo":  "suporte_tecnico",
+        "text":  "Atenção: Seu iPhone foi bloqueado por atividade suspeita. Chame o suporte técnico certificado pelo número abaixo e pague uma taxa de 249 reais para liberação via cartão-presente.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G104",
+        "label":  "golpe",
+        "tipo":  "suporte_tecnico",
+        "text":  "Olá, sou da assistência da operadora. Estamos atualizando seu chip para o 5G. Para continuar com o sinal você precisa instalar o aplicativo de acesso remoto e me informar o código que aparecer.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G105",
+        "label":  "golpe",
+        "tipo":  "suporte_tecnico",
+        "text":  "Detectamos acesso estranho ao seu e-mail. Para garantir sua segurança verifique a senha em https://verifica-email.example/login. Se não confirmar em 24h, a conta será excluída.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G106",
+        "label":  "golpe",
+        "tipo":  "suporte_tecnico",
+        "text":  "Seu Wi-Fi está sendo invadido, instale o antivírus Protege+ agora (arquivo protege.apk) e libere todas as permissões que ele pedir. Gratuito por 7 dias.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G107",
+        "label":  "golpe",
+        "tipo":  "suporte_tecnico",
+        "text":  "Sua assinatura de antivírus foi renovada por R$ 899,00. Se você não reconhece essa cobrança, ligue para nosso suporte financeiro (11) 4000-1234 para pedir o estorno. Tenha seu app do banco aberto.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G108",
+        "label":  "golpe",
+        "tipo":  "suporte_tecnico",
+        "text":  "Olá, sou técnico do provedor de internet. Houve instabilidade e para corrigir preciso acessar remotamente seu computador. Baixe o programa que vou indicar e passe o ID e a senha que ele mostrar.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G109",
+        "label":  "golpe",
+        "tipo":  "pix_errado",
+        "text":  "Boa noite, desculpe incomodar. Fiz um pix de R$ 1.600 pra você por engano. Pode devolver pra mim pela chave 21 98888-0000? Estou desesperado, era pra pagar um aluguel.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G110",
+        "label":  "golpe",
+        "tipo":  "pix_errado",
+        "text":  "Oi, acabei de depositar na sua conta um valor errado de 740 reais. Preciso que devolva por pix para o meu CPF, não pelo estorno do banco, porque demora muito.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G111",
+        "label":  "golpe",
+        "tipo":  "pix_errado",
+        "text":  "Boa tarde! Recebi o comprovante errado e fiz um pix a mais pra você, 980. Você devolve? Por favor mande para a conta do meu marido, que a minha está bloqueada.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G112",
+        "label":  "golpe",
+        "tipo":  "pix_errado",
+        "text":  "Ei, vi que caiu um dinheiro na sua conta, é meu! Era do pagamento da minha moto. Me devolve pelo pix que eu te passo. Fiz com a chave errada, nossa que vergonha.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G113",
+        "label":  "golpe",
+        "tipo":  "pix_errado",
+        "text":  "Olá, mandei 3.200 reais pra seu número sem querer. Devolva por transferência, se quiser fico com uma parte pela sua boa vontade, 200 reais. O comprovante em anexo.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G114",
+        "label":  "golpe",
+        "tipo":  "pix_errado",
+        "text":  "Bom dia, o seu banco pode ligar dizendo que o pix foi feito errado. Eu já avisei lá, mas só devolva por TED na conta que vou te informar. Não faça o estorno oficial que dá multa.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G115",
+        "label":  "golpe",
+        "tipo":  "consorcio",
+        "text":  "Você foi contemplado no consórcio de carro! Para receber a carta de crédito de R$ 55.000 pague o lance obrigatório de 2.500 reais pelo link: consorcio-contemplado.example",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G116",
+        "label":  "golpe",
+        "tipo":  "consorcio",
+        "text":  "Bom dia, consórcio contemplado sem ter dado lance! Para liberar o bem pague a primeira parcela antecipada e a taxa de adesão em uma conta da administradora que será passada pelo atendente.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G117",
+        "label":  "golpe",
+        "tipo":  "consorcio",
+        "text":  "Vendo carta de consórcio contemplada de imóvel, 80 mil em crédito, ágio apenas de 4 mil. Pix de entrada e transferimos o contrato depois no cartório. Interessados chamar.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G118",
+        "label":  "golpe",
+        "tipo":  "consorcio",
+        "text":  "Seu grupo Prime Motos foi encerrado e a devolução de R$ 7.800 está liberada. Para o crédito em conta é preciso comprovar a titularidade enviando selfie com o RG e pagando 150 pra validação.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G119",
+        "label":  "golpe",
+        "tipo":  "consorcio",
+        "text":  "Atenção participante: sua cota está em atraso e será cancelada. Para regularizar quite agora o boleto atualizado enviado pelo whatsapp e confirme com os dados do cartão. Valor 1.930.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G120",
+        "label":  "golpe",
+        "tipo":  "emprestimo_taxa",
+        "text":  "Crédito aprovado! Empréstimo de R$ 10.000 para negativados sem consulta ao Serasa. Para liberar o dinheiro pague o seguro de R$ 280 pelo pix e envie documento e selfie.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G121",
+        "label":  "golpe",
+        "tipo":  "emprestimo_taxa",
+        "text":  "Aposentado ou pensionista, você tem crédito pré aprovado de até 20 mil, sem burocracia. Taxa de liberação de 5% antecipada, depois o valor cai na conta em 15 minutos. Chame no whats 11 97777-0000",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G122",
+        "label":  "golpe",
+        "tipo":  "emprestimo_taxa",
+        "text":  "Empréstimo consignado com a menor taxa do Brasil, mas antes é necessário o pagamento do IOF adiantado no valor de R$ 410. Depois da confirmação o dinheiro cai ainda hoje.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G123",
+        "label":  "golpe",
+        "tipo":  "emprestimo_taxa",
+        "text":  "Dinheiro rápido! Sem comprovação de renda. Pague R$ 99 para análise de crédito, se reprovado devolvemos. Depois que pagar, mande foto do cartão e senha para cadastro.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G124",
+        "label":  "golpe",
+        "tipo":  "emprestimo_taxa",
+        "text":  "Seu empréstimo foi aprovado, mas houve erro e o valor foi pro nome de outra pessoa. Para corrigir deposite uma garantia de R$ 700, que será devolvida junto com o crédito.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G125",
+        "label":  "golpe",
+        "tipo":  "emprestimo_taxa",
+        "text":  "Limpa nome garantido em 24h! Pague R$ 150 pelo pix e eliminamos seus débitos do SPC e Serasa. Escrevo o contrato depois. Pessoas estão limpando suas dívidas com a gente.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G126",
+        "label":  "golpe",
+        "tipo":  "emprestimo_taxa",
+        "text":  "Olá, aqui é do financeiro Credfácil. Seu pedido de crédito de 5 mil está pronto. Basta instalar nosso app credfacil.apk para assinar digitalmente e liberar. Ele solicita acesso aos seus SMS e contatos.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G127",
+        "label":  "golpe",
+        "tipo":  "sequestro_falso",
+        "text":  "Estamos com seu filho. Se quiser vê-lo vivo faça um pix de 15 mil agora e não ligue pra polícia. Você tem 30 minutos. Chave: 000.111.222-33.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G128",
+        "label":  "golpe",
+        "tipo":  "sequestro_falso",
+        "text":  "Mãe, me ajuda! [choro]. Uma voz masculina: sua filha está aqui, quer que a gente machuque? Transfere 8 mil imediatamente e fica na linha, não desliga o telefone.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G129",
+        "label":  "golpe",
+        "tipo":  "sequestro_falso",
+        "text":  "Sr. João, seu neto sofreu um acidente e causou uma batida em um carro de luxo. O motorista exige 6 mil no local ou chama a polícia. Faça o depósito agora e não avise a família.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G130",
+        "label":  "golpe",
+        "tipo":  "sequestro_falso",
+        "text":  "Sequestramos sua esposa, estamos monitorando você. Vá até a lotérica mais próxima e compre cartões de recarga no valor de 5 mil, depois me passe os códigos por aqui. Não ligue pra ninguém.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G131",
+        "label":  "golpe",
+        "tipo":  "sequestro_falso",
+        "text":  "Aqui quem fala é o delegado Marcos. Seu filho foi detido com drogas, mas posso resolver sem processo. Preciso que deposite 4.500 reais para o pagamento de fiança em nome de um advogado que vou indicar.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G132",
+        "label":  "golpe",
+        "tipo":  "intimacao_multa",
+        "text":  "Detran informa: você possui multa de trânsito pendente de R$ 293,47. Pague em 24h com desconto no link detran-multas.example ou terá a CNH suspensa.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G133",
+        "label":  "golpe",
+        "tipo":  "intimacao_multa",
+        "text":  "Intimação judicial: processo nº 0001234-56.2026 em seu nome. Compareça em 48h ou será preso. Para retirar o mandado acesse intimacao-forum.example e informe CPF e data de nascimento.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G134",
+        "label":  "golpe",
+        "tipo":  "intimacao_multa",
+        "text":  "Receita Federal: seu CPF está irregular e será cancelado. Regularize pagando a multa de R$ 87,00 no link da guia: regulariza-cpf.example/guia",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G135",
+        "label":  "golpe",
+        "tipo":  "intimacao_multa",
+        "text":  "Polícia Federal: constatamos movimentação ilegal em seu nome. Entre em contato imediatamente pelo número (61) 3000-0222 e informe seus dados bancários para auditoria.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G136",
+        "label":  "golpe",
+        "tipo":  "intimacao_multa",
+        "text":  "Notificação de cobrança: dívida em seu nome com a Prefeitura. Evite penhora de bens quitando hoje via pix na chave da prefeitura abaixo. Desconto de 60% para pagamento imediato.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G137",
+        "label":  "golpe",
+        "tipo":  "intimacao_multa",
+        "text":  "Tribunal de Justiça: audiência marcada contra você. Para ver os documentos baixe o aplicativo Tribunal_Digital.apk e informe sua senha do gov.br para acessar o processo.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G138",
+        "label":  "golpe",
+        "tipo":  "marketplace_aluguel",
+        "text":  "Olá, vi seu anúncio do sofá no marketplace, tenho interesse! Posso pagar já, mas pelo sistema de pagamento seguro. Vou te mandar um link, só colocar seu cartão e senha pra receber. https://pagseguro-compra.example",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G139",
+        "label":  "golpe",
+        "tipo":  "marketplace_aluguel",
+        "text":  "Apartamento de 2 quartos, aluguel de R$ 900, mobiliado, perto do metrô. Como o dono mora fora, o contrato é online. Faça o pix da caução de R$ 1.800 e envio as chaves pelo correio.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G140",
+        "label":  "golpe",
+        "tipo":  "marketplace_aluguel",
+        "text":  "Comprei seu produto e paguei a mais por engano, o comprovante falso está anexo. Devolve a diferença de 300 reais por pix que eu libero o resto. Rápido, o banco tá cobrando taxa.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G141",
+        "label":  "golpe",
+        "tipo":  "marketplace_aluguel",
+        "text":  "Casa de praia pra temporada de Natal, R$ 150 a diária. Já fechei com vários. Reserva com 50% via pix agora. Não pode ver o local, mas mando fotos. Dono mora no exterior.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G142",
+        "label":  "golpe",
+        "tipo":  "marketplace_aluguel",
+        "text":  "Vendo PlayStation 5 novo lacrado por R$ 1.800, urgente, mudança. Pagamento adiantado por pix, envio pelo motoboy. Não tenho como mostrar pessoalmente.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G143",
+        "label":  "golpe",
+        "tipo":  "marketplace_aluguel",
+        "text":  "Interessado no seu carro. Mandei o pagamento mas apareceu retido. Para liberar, você precisa pagar uma taxa de segurança de R$ 400 na plataforma pelo link que enviei, e depois recebe tudo de uma vez.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G144",
+        "label":  "golpe",
+        "tipo":  "marketplace_aluguel",
+        "text":  "Aluguel de temporada em Gramado com 40% de desconto até sábado. Sinal de 30% por pix para reservar na conta de pessoa física, é a conta da esposa do proprietário. Mando contrato depois.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G145",
+        "label":  "golpe",
+        "tipo":  "falso_chefe",
+        "text":  "Bom dia, é o Dr. Almeida. Estou numa reunião e não posso falar. Preciso que faça uma transferência urgente de 12 mil para um fornecedor e depois me envie o comprovante aqui. Não comente com o financeiro.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G146",
+        "label":  "golpe",
+        "tipo":  "falso_chefe",
+        "text":  "Oi Marta, aqui é a Carla do RH. Atualizamos a folha. Preciso que você me passe seu CPF, banco, agência e conta para corrigir o pagamento deste mês. É rápido.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G147",
+        "label":  "golpe",
+        "tipo":  "falso_chefe",
+        "text":  "Prezados, informamos que a nossa conta de recebimento foi alterada. Os próximos pagamentos devem ser feitos para a nova conta abaixo. Favor confirmar o recebimento deste e-mail. Atenciosamente, Financeiro da Moveis Aurora.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G148",
+        "label":  "golpe",
+        "tipo":  "falso_chefe",
+        "text":  "Gerente da loja aqui, estou sem acesso ao sistema. Compre 4 cartões-presente de 500 reais pra um cliente VIP e me mande as fotos dos códigos por aqui, depois te reembolso no caixa.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G149",
+        "label":  "golpe",
+        "tipo":  "falso_chefe",
+        "text":  "Oi seu Carlos, aqui é o seu sócio. Troquei o telefone. Preciso que pague agora o boleto do fornecedor da fundição, está atrasado. Código de barras: 23790.12345 60000.000007 12345.678901 2 99990000150000.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-G150",
+        "label":  "golpe",
+        "tipo":  "falso_chefe",
+        "text":  "Atenção funcionários: acesse o novo portal do RH em rh-colaborador.example e atualize sua senha corporativa hoje, sem isso o contracheque não será liberado.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-L001",
+        "label":  "legitima",
+        "tipo":  "familia_contexto",
+        "text":  "Pai, é a Bia. Lembra que te falei que o aluguel do meu apê sobe em janeiro? Pode me emprestar 800 até o dia 10? Te ligo à noite pra combinar, só quis avisar antes. Beijo",
+        "fonte":  null
+    },
+    {
+        "id":  "V-L002",
+        "label":  "legitima",
+        "tipo":  "familia_contexto",
+        "text":  "Vó, o Dudu pediu pra eu te avisar: o material da escola dele custou 320, pode mandar pro pix da mãe dele quando puder? Ela falou ontem no almoço que ia te lembrar. Bjs, Tânia",
+        "fonte":  null
+    },
+    {
+        "id":  "V-L003",
+        "label":  "legitima",
+        "tipo":  "familia_contexto",
+        "text":  "Oi mãe, cheguei bem em Curitiba. Aquele dinheiro da passagem da volta, 450, você pode transferir pra mim quando acordar? Estou com saudade, amanhã te ligo de vídeo.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-L004",
+        "label":  "legitima",
+        "tipo":  "familia_contexto",
+        "text":  "Tio Beto, conversei com o papai e ele disse que você ainda tem aquela dívida de 600 do conserto do telhado. Sem pressa, só pra gente fechar as contas da família. Pix quando der, tá?",
+        "fonte":  null
+    },
+    {
+        "id":  "V-L005",
+        "label":  "legitima",
+        "tipo":  "familia_contexto",
+        "text":  "Mãe, a escolinha do Théo cobrou a mensalidade de dezembro, 780 reais. Vou transferir da minha conta hoje à noite e você me devolve no domingo quando eu for aí almoçar, combinado?",
+        "fonte":  null
+    },
+    {
+        "id":  "V-L006",
+        "label":  "legitima",
+        "tipo":  "vaquinha",
+        "text":  "Pessoal do prédio, estamos fazendo uma vaquinha pro presente de aposentadoria do seu Raimundo, porteiro há 22 anos. Quem quiser contribuir me entrega na portaria ou fala comigo no 304. Sem valor mínimo!",
+        "fonte":  null
+    },
+    {
+        "id":  "V-L007",
+        "label":  "legitima",
+        "tipo":  "vaquinha",
+        "text":  "Galera da turma de 1990, estou organizando o churrasco de 35 anos. Cada um paga 80 reais, quem for pode me dar o valor no dia ou fazer pix pra mim, o Marcelo, que sou eu quem compro a carne. Pode confirmar no grupo.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-L008",
+        "label":  "legitima",
+        "tipo":  "vaquinha",
+        "text":  "A Dona Nilda da nossa igreja precisa de ajuda com as despesas de uma cirurgia. A vaquinha está no site oficial do hospital filantrópico, que a senhora pode conferir ligando na secretaria da paróquia. Participe se puder.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-L009",
+        "label":  "legitima",
+        "tipo":  "promo_link",
+        "text":  "Black Friday da Livraria Pitanga: até 40% de desconto em todo o site, só até domingo. Veja as ofertas em https://livrariapitanga.example/blackfriday. Para sair da lista responda SAIR.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-L010",
+        "label":  "legitima",
+        "tipo":  "promo_link",
+        "text":  "Oi, é a Drogaria Vida Saudável! Receba 15% off nas compras de dezembro mostrando o CPF no balcão. Confira as lojas participantes em vidasaudavel.example/lojas",
+        "fonte":  null
+    },
+    {
+        "id":  "V-L011",
+        "label":  "legitima",
+        "tipo":  "promo_link",
+        "text":  "Sua pizzaria preferida está com promoção, 2 pizzas grandes por 69,90 de quarta a sexta. Pedidos pelo app ou pelo telefone (11) 2000-0100. Cardápio completo: pizzariadonna.example",
+        "fonte":  null
+    },
+    {
+        "id":  "V-L012",
+        "label":  "legitima",
+        "tipo":  "promo_link",
+        "text":  "Mercado Bom Dia: Oferta da semana, arroz 5kg por 24,90 e feijão 1kg por 7,49. Vale para retirada em loja. Todos os folhetos em mercadobomdia.example/ofertas. Até acabar o estoque.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-L013",
+        "label":  "legitima",
+        "tipo":  "banco_real",
+        "text":  "Banco Aurora: compra aprovada de R$ 89,90 em Padaria Estrela no cartão final 4410. Não reconhece? Use a opção Cartões no aplicativo ou ligue para o número que está no verso do cartão. Não pedimos senhas nem códigos por mensagem.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-L014",
+        "label":  "legitima",
+        "tipo":  "banco_real",
+        "text":  "Aviso do Banco Cedro: sua fatura de dezembro já está disponível no aplicativo. Vencimento em 10/12. Lembre que nunca pedimos dados pessoais por SMS, WhatsApp ou ligação.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-L015",
+        "label":  "legitima",
+        "tipo":  "banco_real",
+        "text":  "Seu pix de R$ 120,00 para Maria Aparecida foi realizado com sucesso. Comprovante disponível no app. Em caso de dúvida acesse a área de ajuda no aplicativo do Banco Delta.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-L016",
+        "label":  "legitima",
+        "tipo":  "banco_real",
+        "text":  "Banco Aurora lembra: o atendimento na agência 0120 funciona das 10h às 16h e no sábado haverá plantão do gerente para dúvidas. Se preferir, agende pelo app. Nenhuma operação será solicitada por telefone.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-L017",
+        "label":  "legitima",
+        "tipo":  "condominio_escola_clinica",
+        "text":  "Condomínio Jardim das Palmeiras: assembleia geral dia 12/12 às 19h no salão de festas. Pauta: reforma da fachada e prestação de contas. Edital afixado no elevador. Presença importante.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-L018",
+        "label":  "legitima",
+        "tipo":  "condominio_escola_clinica",
+        "text":  "Escola Pequeno Prisma: lembramos que a reunião de pais do 3º ano será na terça às 18h. As boletas de dezembro estão no portal dos pais, com o mesmo vencimento. Dúvidas na secretaria.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-L019",
+        "label":  "legitima",
+        "tipo":  "condominio_escola_clinica",
+        "text":  "Clínica Saúde Integral: confirmamos sua consulta com a Dra. Patrícia dia 09/12 às 14h30. Para confirmar responda SIM, para remarcar responda REMARCAR. Chegue 10 minutos antes com seu documento e carteirinha.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-L020",
+        "label":  "legitima",
+        "tipo":  "condominio_escola_clinica",
+        "text":  "Aviso do síndico: a limpeza da caixa d\u0027água será na quinta, das 8h às 15h, e o abastecimento ficará suspenso. Armazenem água na véspera. Desculpem o transtorno.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-L021",
+        "label":  "legitima",
+        "tipo":  "condominio_escola_clinica",
+        "text":  "Escola Pequeno Prisma: o passeio ao museu será dia 15/12 e a autorização está na agenda do aluno. O valor do ingresso, R$ 25, pode ser pago na secretaria até sexta, em dinheiro ou cartão.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-L022",
+        "label":  "legitima",
+        "tipo":  "condominio_escola_clinica",
+        "text":  "Laboratório Vitalis: seu resultado de exames está disponível. Para ver, entre no site do laboratório usando o protocolo que consta no comprovante em papel que você recebeu na coleta. Também pode retirar na unidade.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-L023",
+        "label":  "legitima",
+        "tipo":  "bom_dia",
+        "text":  "Bom dia, família! Que Deus abençoe nossa semana, com muita saúde, paz e alegria para todos. Um abraço cheio de carinho!",
+        "fonte":  null
+    },
+    {
+        "id":  "V-L024",
+        "label":  "legitima",
+        "tipo":  "bom_dia",
+        "text":  "Bom dia, grupo! Hoje o sol está lindo, aproveitem para dar uma caminhada. Quem vai ao café da tarde na casa da Neide? Ela falou que faz o bolo de fubá.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-L025",
+        "label":  "legitima",
+        "tipo":  "bom_dia",
+        "text":  "Boa noite, amigos. Que o descanso de vocês seja tranquilo e amanhã seja um dia melhor. Lembrem de tomar os remédios. Bjs da Lourdes.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-L026",
+        "label":  "legitima",
+        "tipo":  "mbti",
+        "text":  "Fiz esse teste de personalidade no 16personalities e deu INFJ, o mediador. Descreve direitinho como eu sou! Quem quiser fazer é de graça, não pede nenhum dado, só responder as perguntas: 16personalidades.example/teste",
+        "fonte":  null
+    },
+    {
+        "id":  "V-L027",
+        "label":  "legitima",
+        "tipo":  "mbti",
+        "text":  "Gente, fiz o teste MBTI que a Júlia mandou e deu ISTJ, o logístico. Não precisa cadastrar nada, o resultado aparece no final. Vou mandar pro vovô fazer também, ele vai gostar.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-L028",
+        "label":  "legitima",
+        "tipo":  "ginastica_cadeira",
+        "text":  "Aula de ginástica na cadeira para terceira idade, segundas e quartas às 9h na praça da matriz, grátis pela prefeitura. Basta levar uma garrafinha de água e roupa confortável. Professora Sandra.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-L029",
+        "label":  "legitima",
+        "tipo":  "ginastica_cadeira",
+        "text":  "Vídeo de 10 minutos de alongamento sentado para fazer em casa, bom para circulação e dores nas costas. Está no canal da fisioterapeuta Ana Paula: https://alongaemcasa.example/cadeira. Faça devagar e pare se sentir dor.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-L030",
+        "label":  "legitima",
+        "tipo":  "meu_inss",
+        "text":  "Lembrete: o extrato de pagamento do seu benefício pode ser consultado no aplicativo Meu INSS, disponível nas lojas oficiais, ou pelo telefone 135. O INSS nunca pede pagamento para liberar benefício.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-L031",
+        "label":  "legitima",
+        "tipo":  "meu_inss",
+        "text":  "Mãe, consegui agendar sua perícia pelo Meu INSS. Foi pra dia 14, às 10h40, na agência da avenida. Já anotei na sua agenda. Leve o laudo do médico e o documento original. Não precisa pagar nada, né.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-L032",
+        "label":  "legitima",
+        "tipo":  "meu_inss",
+        "text":  "Vovô, a prova de vida você pode fazer no próprio banco onde recebe, ou pelo aplicativo Meu INSS usando o reconhecimento facial. Se tiver dificuldade, eu vou com você na agência na terça, sem custo nenhum.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-L033",
+        "label":  "legitima",
+        "tipo":  "valores_bc",
+        "text":  "Tia, vi no jornal que dá pra consultar valores esquecidos no site do Banco Central. Digite \u0027valores a receber\u0027 no Google e entre no .gov.br. Lá é de graça, não paga nada pra consultar nem pra sacar.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-L034",
+        "label":  "legitima",
+        "tipo":  "valores_bc",
+        "text":  "Pai, consultei seu CPF no sistema de valores a receber do Banco Central, e apareceu R$ 43,12 de uma conta antiga. O saque pode ser feito direto pelo site do governo, e cai no seu pix, sem taxa. Se quiser eu te ajudo no domingo.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-L035",
+        "label":  "legitima",
+        "tipo":  "valores_bc",
+        "text":  "Dica: se alguém te mandar um link pedindo pagamento para liberar valores a receber, é golpe. O serviço oficial do Banco Central é gratuito. A consulta é só pelo site valores.bcb.gov.br ou pelo app do governo, sem terceiros.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-L036",
+        "label":  "legitima",
+        "tipo":  "azeite_anvisa",
+        "text":  "Anvisa proibiu a venda de lotes de azeite da marca Oliveira Dourada por irregularidade no rótulo. Quem tem o produto em casa não deve consumir e pode trocar na loja onde comprou. Detalhes no site da Anvisa.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-L037",
+        "label":  "legitima",
+        "tipo":  "azeite_anvisa",
+        "text":  "Gente, atenção ao azeite que compram: saiu a notícia de que a Anvisa mandou recolher dois lotes da marca Campo Verde. Conferi no site e é verdade. Olha o lote na embalagem antes de usar.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-L038",
+        "label":  "legitima",
+        "tipo":  "decimo_terceiro",
+        "text":  "Boa notícia, seus 13º será pago em duas parcelas: a primeira até 30/11 e a segunda até 20/12. Aposentados do INSS recebem a primeira em abril e a segunda em maio, conforme o calendário anunciado. Mais em gov.br/inss.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-L039",
+        "label":  "legitima",
+        "tipo":  "decimo_terceiro",
+        "text":  "Meu 13º caiu hoje! Vou usar metade pra quitar a conta de luz e o resto pra comprar presente das crianças. Tem promoção legal na loja do Seu Ari, ele aceita pix e cartão, é só ir lá no centro.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-L040",
+        "label":  "legitima",
+        "tipo":  "decimo_terceiro",
+        "text":  "RH Móveis Aurora: o pagamento da 2ª parcela do 13º será feito em 20/12 na conta cadastrada. Quem precisa atualizar a conta deve procurar o RH pessoalmente ou pelo portal interno, até dia 10.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-L041",
+        "label":  "legitima",
+        "tipo":  "alerta_educativo",
+        "text":  "Atenção idosos: o banco nunca liga pedindo senha, código ou para transferir dinheiro para conta segura. Se alguém pedir, desligue e ligue no número do verso do cartão. Compartilhe com seus pais e avós.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-L042",
+        "label":  "legitima",
+        "tipo":  "alerta_educativo",
+        "text":  "Golpe do falso parente: se alguém mandar mensagem dizendo ser seu filho com número novo e pedir pix, ligue para o número antigo ou faça uma pergunta que só ele saberia, antes de fazer qualquer transferência.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-L043",
+        "label":  "legitima",
+        "tipo":  "alerta_educativo",
+        "text":  "Cuidado com os golpes do fim de ano: promoções que parecem boas demais, boletos com valores diferentes e mensagens com link para atualizar cadastro. Na dúvida, procure o canal oficial da empresa pelo site ou aplicativo.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-L044",
+        "label":  "legitima",
+        "tipo":  "alerta_educativo",
+        "text":  "Dica do Procon: antes de comprar em site desconhecido, confira o CNPJ, a reputação no Reclame Aqui e se o endereço existe. E desconfie de quem pede pagamento fora da plataforma.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-L045",
+        "label":  "legitima",
+        "tipo":  "alerta_educativo",
+        "text":  "A Febraban alerta: nunca instale aplicativos fora da loja oficial, mesmo que a pessoa diga ser do banco. Nunca informe o código recebido por SMS. Se tiver dúvida de uma mensagem, mostre pra alguém de confiança.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-L046",
+        "label":  "legitima",
+        "tipo":  "trabalho_boleto_nf",
+        "text":  "Bom dia Renata, segue em anexo a NF 4512 da prestação de serviço de novembro, valor R$ 3.200,00, vencimento 15/12. Os dados bancários são os mesmos do contrato e do cadastro. Qualquer dúvida estou à disposição. Abs, Fábio",
+        "fonte":  null
+    },
+    {
+        "id":  "V-L047",
+        "label":  "legitima",
+        "tipo":  "trabalho_boleto_nf",
+        "text":  "Paula, o boleto do fornecedor de embalagens vence amanhã. Está na pasta do financeiro no drive com o pedido de compra 2231 anexo. Pode pagar pelo app da empresa depois de conferir, e me avisa quando foi.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-L048",
+        "label":  "legitima",
+        "tipo":  "trabalho_boleto_nf",
+        "text":  "Lembrete: o fechamento das notas fiscais de dezembro acontece dia 18. Emitam as NFs de serviço até quinta pelo sistema da prefeitura e mandem o PDF para o email financeiro@empresa.example. Quem tiver pendência fala comigo.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-L049",
+        "label":  "legitima",
+        "tipo":  "trabalho_boleto_nf",
+        "text":  "Oi Carlos, o contador pediu os comprovantes de pagamento dos boletos de outubro. Já enviei no email que você me passou semana passada. Se faltar algum, é só dizer que busco no banco.",
+        "fonte":  null
+    },
+    {
+        "id":  "V-L050",
+        "label":  "legitima",
+        "tipo":  "trabalho_boleto_nf",
+        "text":  "Prezado cliente, enviamos o boleto referente à mensalidade de dezembro, com vencimento em 10/12, pelo mesmo e-mail de todos os meses, e também disponível na área do cliente em nossa página. Se preferir, confirme pelo telefone da recepção, que continua o mesmo.",
+        "fonte":  null
+    }
+]
