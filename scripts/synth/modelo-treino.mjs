@@ -1,7 +1,7 @@
 // Segundo detector: regressão logística sobre palavras e pares de palavras (texto normalizado pela Lina).
 // Treinado SÓ com lotes de treino do gerador (+ banco de paráfrases de treino). Exporta pesos para web/data/modelo.json.
 // Uso: node scripts/synth/modelo-treino.mjs [--salvar]
-import { writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { generate } from './msg-gen.mjs';
 import { BANCO_GOLPES, BANCO_LEGITIMAS } from './msg-bank.mjs';
 import { tokens } from '../../web/js/modelo.js';
@@ -15,6 +15,13 @@ for (const seed of SEEDS) for (const m of generate({ seed, n: 3000, split: 'trai
 }
 for (const [, t] of BANCO_GOLPES) docs.push([t, 1]);
 for (const [, t] of BANCO_LEGITIMAS) docs.push([t, 0]);
+// conjuntos independentes de outros autores: só as partes de TREINO (metade A do primeiro conjunto e o conjunto C inteiro).
+// A metade B e o conjunto D nunca entram no treino. Pesam 20x para equilibrar com as ~118 mil mensagens do gerador.
+const IND = [];
+try { for (const m of JSON.parse(readFileSync(new URL('../../web/data/independente.json', import.meta.url), 'utf8'))) if (parseInt(m.id.slice(1), 10) % 2) IND.push(m); } catch {}
+try { IND.push(...JSON.parse(readFileSync(new URL('../../web/data/independente-C.json', import.meta.url), 'utf8'))); } catch {}
+const REP = +(process.env.REP || 20);
+for (const m of IND) for (let k = 0; k < REP; k++) docs.push([m.text, m.label === 'golpe' ? 1 : 0]);
 
 // vocabulário com frequência mínima
 const df = new Map();

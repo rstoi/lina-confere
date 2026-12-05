@@ -149,3 +149,29 @@ Com o limiar 0,7/0,8, dois dos seis lotes ficaram um pouco abaixo de 99%. Para t
 - **Resultado:** todos os seis lotes passaram de 99%, de 99,41% a 99,69%, com alarme falso de 1,1% a 1,3%, cerca de 1 em cada 80 mensagens normais. Esse é o custo da margem.
 - **Mensagens legítimas conhecidas:** as 24 originais e as 67 do banco, incluindo as virais, continuam sem vermelho (`tests/modelo.test.mjs`).
 - **Limite:** os lotes vêm do mesmo conjunto de modelos de frase reservados. O modelo e o gerador são do mesmo time, então em golpes reais o desempenho pode ser menor.
+
+## Conjuntos independentes: a medida mais realista (05/12, ~04h50)
+Pedimos a agentes separados, sem acesso ao repositório nem às regras, que escrevessem mensagens a partir de golpes brasileiros documentados. Cada conjunto tem 150 golpes com pedido e 150 legítimas, incluindo as virais e casos difíceis.
+
+| Conjunto | Papel |
+|---|---|
+| 1º conjunto, metade A | Correções |
+| 1º conjunto, metade B | Reservada (teste) |
+| C | Correções e treino do modelo |
+| D | **Teste puro**, medido uma única vez |
+| E | Treino (próxima rodada) |
+| F | Teste puro (próxima rodada) |
+
+| Momento | Medida | Proteção (padrão) | Alarme falso |
+|---|---|---|---|
+| Antes de tudo | 1º conjunto inteiro | **79,3%** (só regras 65,3%) | 2,0% |
+| Rodada 1 (regras corrigidas com A) | metade B | 76,0% → 81,3% | 1,3% |
+| Rodada 2 (regras corrigidas com C) | metade B | 81,3% → 81,3% (sem ganho) | 1,3% |
+| Rodada 3 (modelo retreinado com A + C) | metade B | 81,3% → **89,3%** | 1,3% |
+| Rodada 3 | **D, teste puro** | **95,3%** (só regras 72,7%) | 2,0% |
+
+**Leitura honesta:**
+- **Gerador versus conjunto independente:** os 99,4–99,7% do gerador próprio caem para 79–95% quando outro autor escreve as mensagens. Esse é o número que importa para o mundo real.
+- **Retreinar funcionou, corrigir regras não:** retreinar o modelo com mais estilos de escrita levou o teste puro D a 95,3%. Corrigir regras a partir de um conjunto não se transferiu para outro (rodada 2).
+- **Regressões:** no gerador, depois do retreino, o lote 16010 ficou em 99,69% de proteção e 1,1% de alarme falso. As 67 legítimas virais do banco continuam sem vermelho.
+- **Teste:** `tests/independente.test.mjs` exige pelo menos 95% de proteção e no máximo 3% de alarme falso no conjunto D.

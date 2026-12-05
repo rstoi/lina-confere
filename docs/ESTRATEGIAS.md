@@ -38,8 +38,8 @@ Todos os dados são fictícios ou sintéticos. Onde a medida vem do nosso própr
 | Indicador | Definição | Valor atual | Observação honesta |
 |---|---|---|---|
 | **Proteção (mensagens)**, gerador próprio | Golpes com pedido que recebem vermelho | **99,4–99,7%** em 6 lotes inéditos (36 mil mensagens) | Mesmo estilo do gerador que treinou o modelo |
-| **Proteção (mensagens)**, conjunto independente | Idem, em mensagens escritas por outro autor | **79,3%** antes das correções; metade reservada **81,3%** depois da rodada 1 (ver SATURACAO) | O número mais realista que temos; mostra a distância entre o laboratório e o mundo |
-| Alarme falso (mensagens) | Legítimas que recebem vermelho | Gerador: 1,1–1,3%; independente: 1,3%; 51 originais: 0% | Botão 🛡️ desligado = só regras, 0% no gerador |
+| **Proteção (mensagens)**, conjunto independente | Idem, em mensagens escritas por outro autor | **79,3%** antes das correções; teste puro D (outro autor) **95,3%** depois do retreino (ver SATURACAO) | O número mais realista que temos; mostra a distância entre o laboratório e o mundo |
+| Alarme falso (mensagens) | Legítimas que recebem vermelho | Gerador: 1,1–1,3%; independente (D): 2,0%; 51 originais: 0% | Botão 🛡️ desligado = só regras, 0% no gerador |
 | Detecção de imitações | Links, telefones, perfis e carteiras parecidos com os oficiais | 96,5–99% com 0% de alarme falso | Lote reservado do gerador |
 | Transações | Transações perigosas classificadas como perigo | 100% com 0% de alarme falso | Casos fictícios do cenário |
 | Laboratório | Atacantes bloqueados e alertados; usuários legítimos prejudicados | 10/10; 0 | Cópia própria, em 127.0.0.1 |
@@ -51,7 +51,7 @@ Todos os dados são fictícios ou sintéticos. Onde a medida vem do nosso própr
 | Assistente diário | Aprende horário, formato da dica e golpe fraco da pessoa | ≥ 90%, 76–88% e ≥ 80% | 30 dias simulados |
 | Treino simulado | Abertura, clique, digitação e envio; tempo até perceber; evolução | Calculados por pessoa | Nada digitado é guardado |
 | Cobertura do enunciado | Itens do Desafio 10 cobertos e testados | Todos, exceto assinatura em testnet pública (parcial) | `docs/COBERTURA.md` |
-| Qualidade | Testes automatizados passando | 231/231 | GitHub Actions a cada envio |
+| Qualidade | Testes automatizados passando | 232/232 | GitHub Actions a cada envio |
 
 ## Estratégia de melhoria (por prioridade)
 
