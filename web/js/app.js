@@ -5,6 +5,7 @@ import { decodeTransaction, explainForSenior } from './decoder.js';
 import { combine as combineCore } from './core.js';
 import { initSaturacao } from './saturacao-ui.js';
 import { registrar } from './comportamento-ui.js';
+import { htmlPrimeirosMinutos } from './primeiros-minutos.js';
 const combine = (text) => combineCore(text, state.loaded, { reforcado: state.reforcado, modelo: state.modelo });
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -92,6 +93,7 @@ function renderConfere(text) {
       ${c.h.advice ? `<p><b>A Lina diz:</b> ${esc(c.h.advice)}</p>` : ''}
       <h3>O que fazer agora</h3>
       <ol class="steps">${steps.map((s) => `<li>${s}</li>`).join('')}</ol>
+      ${c.level === 'bad' || c.level === 'warn' ? htmlPrimeirosMinutos(esc) : ''}
       <div class="actions">
         <button class="btn small" data-act="speak">🔊 Ouvir</button>
         ${tr ? `<a class="btn small" href="tel:${esc(tr.phone)}">📞 Ligar para ${esc(tr.name)}</a>` : ''}

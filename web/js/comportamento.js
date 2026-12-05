@@ -33,6 +33,15 @@ export const EVENTOS = {
 export const TEMAS = ['parente', 'banco', 'investimento', 'link_falso', 'romance'];
 export const FORMATOS = ['texto', 'audio', 'exemplo'];
 export const HORARIOS = ['manha', 'tarde', 'noite'];
+// dificuldade da isca do treino: cair numa isca difícil pesa menos; acertar uma difícil vale mais.
+// Sem isso, um treino adaptativo (que escolhe iscas cada vez mais difíceis) faz a pessoa parecer pior sem ter mudado.
+export const DIFICULDADES = { facil: { bom: 1, ruim: -3, acertoEsperado: 0.9 }, media: { bom: 2, ruim: -2, acertoEsperado: 0.7 }, dificil: { bom: 3, ruim: -1, acertoEsperado: 0.45 } };
+export function pesoEvento(e) {
+  const d = DIFICULDADES[e.dificuldade];
+  if (d && e.tipo === 'treino_bom') return d.bom;
+  if (d && e.tipo === 'treino_ruim') return d.ruim;
+  return EVENTOS[e.tipo]?.peso || 0;
+}
 export const DIA = 24 * 3600e3;
 const ROTULO = { parente: 'falso parente', banco: 'falsa central do banco', investimento: 'investimento milagroso', link_falso: 'link falso', romance: 'golpe do romance', texto: 'texto', audio: 'áudio', exemplo: 'exemplo de mensagem real', manha: 'de manhã', tarde: 'à tarde', noite: 'à noite' };
 export const rotulo = (x) => ROTULO[x] || x;
@@ -89,6 +98,7 @@ export function createTracker({ storage = memoryStorage(), now = () => Date.now(
       if (TEMAS.includes(meta.tema)) e.tema = meta.tema;
       if (FORMATOS.includes(meta.formato)) e.formato = meta.formato;
       if (HORARIOS.includes(meta.horario)) e.horario = meta.horario;
+      if (DIFICULDADES[meta.dificuldade]) e.dificuldade = meta.dificuldade;
       s.eventos.push(e); if (s.eventos.length > 2000) s.eventos.splice(0, s.eventos.length - 2000);
       save(); return true;
     },
@@ -125,10 +135,13 @@ export function createTracker({ storage = memoryStorage(), now = () => Date.now(
 }
 
 export function indice(todos) {
-  const evs = todos.filter((e) => EVENTOS[e.tipo]?.peso);
+  const evs = todos.filter((e) => pesoEvento(e));
   let pos = 0, tot = 0, seguros = 0;
-  for (const e of evs) { const p = EVENTOS[e.tipo]?.peso || 0; if (p > 0) { pos += p; seguros++; } tot += Math.abs(p); }
-  return { valor: tot ? Math.round((100 * pos) / tot) : null, n: evs.length, seguros };
+  let ajuste = 0; // acertos "a mais" ou "a menos" que a dificuldade explica, em relação a uma isca média
+  for (const e of evs) { const d = DIFICULDADES[e.dificuldade]; if (d && (e.tipo === 'treino_bom' || e.tipo === 'treino_ruim')) ajuste += DIFICULDADES.media.acertoEsperado - d.acertoEsperado; }
+  for (const e of evs) { const p = pesoEvento(e); if (p > 0) { pos += p; seguros++; } tot += Math.abs(p); }
+  // segurosAjustados: acertos corrigidos pela dificuldade (usado no teste de melhora/piora)
+  return { valor: tot ? Math.round((100 * pos) / tot) : null, n: evs.length, seguros, segurosAjustados: Math.max(0, Math.min(evs.length, seguros + ajuste)) };
 }
 
 export function percentil(valor, coletivo = COLETIVO_SIMULADO) {
@@ -143,7 +156,8 @@ export const mediana = (a) => { const s = [...a].sort((x, y) => x - y); const m 
 export function tendencia(atual, anterior) {
   if (atual.valor == null || atual.n < MIN_EVENTOS || anterior.valor == null || anterior.n < MIN_EVENTOS) return { tipo: 'poucos_dados', delta: null };
   const d = atual.valor - anterior.valor;
-  const p1 = atual.seguros / atual.n, p0 = anterior.seguros / anterior.n, pp = (atual.seguros + anterior.seguros) / (atual.n + anterior.n);
+  const sa = (x) => x.segurosAjustados ?? x.seguros;
+  const p1 = sa(atual) / atual.n, p0 = sa(anterior) / anterior.n, pp = (sa(atual) + sa(anterior)) / (atual.n + anterior.n);
   const se = Math.sqrt(pp * (1 - pp) * (1 / atual.n + 1 / anterior.n));
   const z = se ? (p1 - p0) / se : 0;
   const sig = Math.abs(z) >= 1.96;

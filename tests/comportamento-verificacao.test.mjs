@@ -5,8 +5,9 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const out = execFileSync(process.execPath, [fileURLToPath(new URL('../scripts/verificar-comportamento.mjs', import.meta.url))], { encoding: 'utf8' });
-const [j, c] = out.split('\n{"regis');
-const r = JSON.parse(j), consent = JSON.parse('{"regis' + c);
+const lines = out.trim().split('\n');
+const consent = JSON.parse(lines.at(-1)), dif = JSON.parse(lines.at(-2)).pioraFalsaIscasMaisDificeis, r = JSON.parse(lines.slice(0, -2).join('\n'));
+test('iscas cada vez mais difíceis não viram "piorou" falso (ajuste por dificuldade): <= 5%', () => { assert.ok(dif.semAjuste > 0.2); assert.ok(dif.comAjuste <= 0.05); });
 
 test('piora brusca detectada em >= 95% dos usuários, em até ~1 semana', () => { assert.ok(r.queda_brusca.detectouMudanca >= 0.95); assert.ok(r.queda_brusca.semanasAteDetectar <= 1.5); });
 test('piora gradual detectada em >= 70% dos usuários', () => assert.ok(r.queda_gradual.detectouMudanca >= 0.7));

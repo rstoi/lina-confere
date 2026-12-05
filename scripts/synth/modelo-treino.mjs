@@ -18,8 +18,9 @@ for (const [, t] of BANCO_LEGITIMAS) docs.push([t, 0]);
 // conjuntos independentes de outros autores: só as partes de TREINO (metade A do primeiro conjunto e o conjunto C inteiro).
 // A metade B e o conjunto D nunca entram no treino. Pesam 20x para equilibrar com as ~118 mil mensagens do gerador.
 const IND = [];
-try { for (const m of JSON.parse(readFileSync(new URL('../../web/data/independente.json', import.meta.url), 'utf8'))) if (parseInt(m.id.slice(1), 10) % 2) IND.push(m); } catch {}
-for (const x of ['C', 'E', 'F']) try { IND.push(...JSON.parse(readFileSync(new URL(`../../web/data/independente-${x}.json`, import.meta.url), 'utf8'))); } catch {}
+const TODO_1 = process.env.IND_TODOS === '1'; // depois de medidos, B, D, G e H também viram treino; I e J ficam lacrados
+try { for (const m of JSON.parse(readFileSync(new URL('../../web/data/independente.json', import.meta.url), 'utf8'))) if (TODO_1 || parseInt(m.id.slice(1), 10) % 2) IND.push(m); } catch {}
+for (const x of (process.env.IND_SETS || 'C,E,F').split(',')) try { IND.push(...JSON.parse(readFileSync(new URL(`../../web/data/independente-${x}.json`, import.meta.url), 'utf8'))); } catch {}
 const REP = +(process.env.REP || 20);
 for (const m of IND) for (let k = 0; k < REP; k++) docs.push([m.text, m.label === 'golpe' ? 1 : 0]);
 
@@ -40,7 +41,7 @@ for (let ep = 0; ep < EP; ep++) {
   }
 }
 const pesos = {}; for (const [w, i] of vocab) if (Math.abs(W[i]) > 0.05) pesos[w] = Math.round(W[i] * 1000) / 1000;
-const out = { versao: 1, treino: { pacote: PACK, sementes: SEEDS, banco: BANCO_GOLPES.length + BANCO_LEGITIMAS.length, documentos: docs.length }, vies: Math.round(b * 1000) / 1000, pesos };
+const out = { versao: 1, treino: { pacote: PACK, sementes: SEEDS, independentes: [...(TODO_1 ? ['independente.json'] : []), ...(process.env.IND_SETS || 'C,E,F').split(',').map((x) => `independente-${x}.json`)], banco: BANCO_GOLPES.length + BANCO_LEGITIMAS.length, documentos: docs.length }, vies: Math.round(b * 1000) / 1000, pesos };
 console.log('documentos', docs.length, 'vocabulário', vocab.size, 'pesos', Object.keys(pesos).length);
 if (process.argv.includes('--salvar')) writeFileSync(new URL('../../web/data/modelo.json', import.meta.url), JSON.stringify(out) + '\n');
 export default out;

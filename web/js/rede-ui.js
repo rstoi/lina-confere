@@ -124,7 +124,9 @@ function initDrill() {
     document.querySelectorAll('#drillBox [data-a]').forEach((b) => (b.onclick = () => {
       const g = gradeDrill(R.drill, b.dataset.a); R.drillHist.push(g);
       // acompanhamento de comportamento (só registra com consentimento; guarda só o tipo da atitude)
-      registrar(g.score >= 70 ? 'treino_bom' : 'treino_ruim');
+      // dificuldade da isca pelo número de pistas visíveis (menos pistas = mais difícil), para não confundir isca difícil com piora
+      const nPistas = (g.tells || []).length; const dificuldade = nPistas >= 4 ? 'facil' : nPistas >= 2 ? 'media' : 'dificil';
+      registrar(g.score >= 70 ? 'treino_bom' : 'treino_ruim', { dificuldade });
       if (b.dataset.a === 'ligou_para_confianca') registrar('pediu_ajuda'); else if (b.dataset.a === 'denunciou') registrar('denunciou');
       const rep = drillReport(R.drillHist);
       $('#drillOut').innerHTML = `<div class="verdict ${g.score >= 70 ? 'v-ok' : g.score >= 40 ? 'v-warn' : 'v-bad'}" style="grid-template-columns:90px 1fr"><img src="img/${g.score >= 70 ? 'lina-comemorando' : 'lina-explicando'}.png" alt="" style="width:90px"><div><h3 style="margin:0">${esc(g.label)} · ${g.score} pontos</h3><p>${esc(g.advice)}</p><p class="small"><b>Pistas que estavam na mensagem:</b> ${g.tells.map((t) => esc(t.label || t)).join(' · ')}</p></div></div><p class="small muted">Seu progresso: ${esc(rep.message)} (${rep.total} treinos, média ${Math.round(rep.averageScore)})</p>`;

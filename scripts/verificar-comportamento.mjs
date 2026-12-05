@@ -53,6 +53,25 @@ for (const perfil of Object.keys(PERFIS)) {
 }
 console.log(JSON.stringify(res, null, 1));
 
+// Melhoria: dificuldade das iscas. A mesma pessoa (habilidade constante) recebe iscas cada vez mais difíceis, como num
+// treino adaptativo. Sem ajuste, isso parece "piora". Medimos o "piorou" falso com e sem a dificuldade registrada.
+function iscasMaisDificeis(seed, comDificuldade) {
+  const r = rng(seed); const ev = []; const DIF = ['facil', 'facil', 'facil', 'facil', 'media', 'media', 'dificil', 'dificil'];
+  const pCair = { facil: 0.1, media: 0.3, dificil: 0.55 };
+  for (let w = 0; w < 8; w++) for (let i = 0; i < 12; i++) {
+    const d = DIF[w]; const e = { tipo: r() < pCair[d] ? 'treino_ruim' : 'treino_bom', t: inicio + w * SEMANA + Math.floor(r() * (SEMANA - 1)) };
+    if (comDificuldade) e.dificuldade = d; ev.push(e);
+  }
+  return ev.sort((x, y) => x.t - y.t);
+}
+const dif = {};
+for (const com of [false, true]) {
+  let piora = 0, tot = 0;
+  for (let k = 0; k < N; k++) { const ev = iscasMaisDificeis(7000 + k, com); for (let w = 3; w <= 8; w++) { tot++; if (montarRelatorio(ev, inicio + w * SEMANA).tendencia.tipo === 'piora') piora++; } }
+  dif[com ? 'comAjuste' : 'semAjuste'] = +(piora / tot).toFixed(3);
+}
+console.log(JSON.stringify({ pioraFalsaIscasMaisDificeis: dif }));
+
 // consentimento
 let t = inicio; const tr = createTracker({ storage: memoryStorage(), now: () => t });
 const semConsent = tr.record('clicou_sem_conferir');
