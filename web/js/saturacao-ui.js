@@ -71,6 +71,6 @@ export async function initSaturacao(el) {
   if (!blocos.length) return;
   const sec = document.createElement('section');
   sec.innerHTML = `<h2 style="margin-top:28px;color:var(--petroleo-2)">Aprimoramento até a saturação</h2>
-    <p>Quatro frentes trabalharam ao mesmo tempo. Em cada rodada, <b>atacantes sintéticos</b> (perfis de golpista ou invasor com técnicas de evasão) e <b>usuários sintéticos</b> (pessoas reais com comportamentos variados) testaram a Lina. Os erros de um lote de treino viraram correções gerais, medidas sempre num lote <b>reservado e inédito</b>. Paramos quando novas rodadas deixaram de trazer ganho. <a href="https://github.com/rstoi/lina-confere/blob/main/docs/SATURACAO.md">Protocolo</a>.</p>${blocos.join('')}`;
+    <p>Cinco frentes trabalharam ao mesmo tempo. Em cada rodada, <b>atacantes sintéticos</b> (perfis de golpista ou invasor com técnicas de evasão) e <b>usuários sintéticos</b> (pessoas reais com comportamentos variados) testaram a Lina. Os erros de um lote de treino viraram correções gerais, medidas sempre num lote <b>reservado e inédito</b>. Paramos quando novas rodadas deixaram de trazer ganho. <a href="https://github.com/rstoi/lina-confere/blob/main/docs/SATURACAO.md">Protocolo</a>.</p>${blocos.join('')}`;
   el.appendChild(sec);
 }
