@@ -8,6 +8,7 @@
 <link rel="icon" href="img/lina-rosto.png">
 <link rel="stylesheet" href="css/app.css">
 <link rel="stylesheet" href="css/guiado.css">
+<link rel="stylesheet" href="css/familia.css">
 </head>
 <body>
 <a class="skip" href="#main">Pular para o conteúdo</a>
@@ -40,6 +41,7 @@
 <nav class="tabs" role="tablist" aria-label="Seções">
   <div class="tabs-group" role="presentation">
     <button role="tab" aria-selected="true"  data-tab="confere">🔎 Conferir mensagem</button>
+    <button role="tab" aria-selected="false" data-tab="familia">👨‍👩‍👧 Família</button>
     <button role="tab" aria-selected="false" data-tab="assinar">✍️ Antes de assinar</button>
     <button role="tab" aria-selected="false" data-tab="protocolo">🆘 Regras e emergência</button>
   </div>
@@ -112,6 +114,65 @@
   </details>
 
   <p class="avaliador small">Avaliando o projeto? <button type="button" class="link" id="tourBtn">▶ Tour guiado (40 s)</button> · <a href="pitch.html">🎬 Vídeo pitch</a> · <a href="slides.html">Slides</a></p>
+</section>
+
+<!-- FAMÍLIA -->
+<section id="tab-familia" class="tab-panel" role="tabpanel" hidden>
+  <div class="lina-fala">
+    <img src="img/lina-explicando.png" alt="Lina explicando" class="hero-lina">
+    <div class="bubble">
+      <h1>A família confere junto, aqui.</h1>
+      <p>Em vez de repassar mensagem estranha no WhatsApp, <b>traga para o mural da família</b>. Eu analiso na hora e pinto de <b class="t-vermelho">vermelho</b> ou <b class="t-laranja">laranja</b> conforme o risco. A família comenta, e quem entende mais de tecnologia dá o parecer.</p>
+    </div>
+  </div>
+
+  <div class="card fam-eu">
+    <div class="label-row">
+      <label for="famEu" class="big-label">Quem está usando agora?</label>
+      <button type="button" class="tip" aria-expanded="false" aria-controls="tip-papeis">❔ Como funciona a família?</button>
+    </div>
+    <div class="tip-bubble" id="tip-papeis" hidden><img src="img/lina-rosto.png" alt=""><div>
+      Cada pessoa tem um <b>papel</b> e um <b>nível de familiaridade com tecnologia</b>:
+      <br>💛 <b>Pessoa protegida</b>: quem a família quer proteger. A Lina mostra tudo do jeito mais simples.
+      <br>🙂 <b>Familiar</b>: ajuda a conferir e comenta.
+      <br>⭐ <b>Conselheiro de tecnologia</b>: a pessoa de referência. O parecer dela aparece em destaque para todos.
+      <br>Quem é <b>iniciante</b> vê só o essencial: a cor, o que a Lina diz e o que fazer.</div></div>
+    <select id="famEu"></select>
+    <p class="small" id="famConselheiroInfo" style="margin:10px 0 0"></p>
+  </div>
+
+  <form class="card passo-card" id="famPost">
+    <label for="famTexto" class="big-label"><span class="passo-n">1</span> Recebeu algo estranho? Traga para a família conferir</label>
+    <textarea id="famTexto" rows="3" placeholder="Cole aqui a mensagem que chegou no WhatsApp, SMS ou e-mail"></textarea>
+    <button type="submit" class="btn primary grande">👨‍👩‍👧 Levar para o mural da família</button>
+    <p class="small" id="famAviso" aria-live="polite" style="margin:8px 0 0"></p>
+  </form>
+
+  <div class="card">
+    <div class="label-row">
+      <h2 style="margin:0">Mural da família</h2>
+      <div class="fam-filtros" id="famFiltros" role="group" aria-label="Filtrar por cor">
+        <button type="button" class="chip" data-f="todas" aria-pressed="true">Todas · <span class="n">0</span></button>
+        <button type="button" class="chip f-vermelho" data-f="bad" aria-pressed="false">🔴 Vermelhas · <span class="n">0</span></button>
+        <button type="button" class="chip f-laranja" data-f="warn" aria-pressed="false">🟠 Laranjas · <span class="n">0</span></button>
+        <button type="button" class="chip f-verde" data-f="ok" aria-pressed="false">🟢 Verdes · <span class="n">0</span></button>
+      </div>
+    </div>
+    <p class="small muted" style="margin:6px 0 12px">Histórico de tudo que a família trouxe. Mensagens repetidas são agrupadas (🔁) para mostrar o que está circulando. Links aparecem desarmados: <b>nunca dá para clicar</b> num link do mural.</p>
+    <div id="famMural" aria-live="polite"></div>
+  </div>
+
+  <details class="card trusted">
+    <summary><span class="trusted-title">👨‍👩‍👧 Pessoas da família</span> <span class="small muted">Adicionar, remover e ver papéis</span></summary>
+    <div id="famMembros" class="membros"></div>
+    <form id="famAdd" class="row wrap" style="margin-top:12px">
+      <input id="famNome" placeholder="Nome (ex.: Pedro, sobrinho)" aria-label="Nome do familiar">
+      <select id="famPapel" aria-label="Papel" style="flex:1 1 180px;width:auto"><option value="familiar">🙂 Familiar</option><option value="protegida">💛 Pessoa protegida</option><option value="conselheiro">⭐ Conselheiro de tecnologia</option></select>
+      <select id="famNivel" aria-label="Familiaridade com tecnologia" style="flex:1 1 160px;width:auto"><option value="iniciante">●○○ Iniciante</option><option value="intermediario" selected>●●○ Intermediário</option><option value="avancado">●●● Avançado</option></select>
+      <button class="btn" type="submit">Adicionar</button>
+    </form>
+    <p class="small muted" style="margin-top:12px">Protótipo: a família e o mural ficam <b>só neste aparelho</b>, com pessoas fictícias. Na versão real, o mural é sincronizado só entre os membros convidados, com criptografia de ponta a ponta: o servidor não lê as mensagens. <button type="button" class="link small" id="famReset">Restaurar o exemplo</button></p>
+  </details>
 </section>
 
 <!-- 2. ASSINAR -->

@@ -6,6 +6,7 @@ import { combine as combineCore } from './core.js';
 import { initSaturacao } from './saturacao-ui.js';
 import { registrar } from './comportamento-ui.js';
 import { htmlPrimeirosMinutos } from './primeiros-minutos.js';
+import { initFamilia, postarNoMural } from './familia.js';
 const combine = (text) => combineCore(text, state.loaded, { reforcado: state.reforcado, modelo: state.modelo });
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -152,7 +153,8 @@ function renderConfere(text) {
     </div>
     <div class="actions">
       ${tr && c.level !== 'ok' ? `<a class="btn primary" href="tel:${esc(tr.phone)}">📞 Ligar para ${esc(tr.name)}</a>` : ''}
-      <button class="btn" data-act="share">📤 Pedir ajuda à família</button>
+      <button class="btn" data-act="familia">👨‍👩‍👧 Levar para o mural da família</button>
+      <button class="btn" data-act="share">📤 Mandar por mensagem</button>
       <button class="btn" data-act="speak">🔊 Ouvir a Lina</button>
     </div>
     ${!tr && c.level !== 'ok' ? `<p class="small" style="margin-top:10px">Dica: cadastre lá embaixo o seu <b>contato de confiança</b>. Da próxima vez, aparece aqui um botão para ligar direto para essa pessoa.</p>` : ''}
@@ -174,6 +176,12 @@ function renderConfere(text) {
   const spoken = `${ABERTURA[c.level] || ''} ${c.title} ${c.lead} ${principal.replace(/<[^>]+>/g, '')}`;
   out.querySelector('[data-act=speak]').onclick = () => { const v = state.voice; state.voice = true; speak(spoken); state.voice = v; };
   out.querySelector('a[href^="tel:"]')?.addEventListener('click', () => registrar('pediu_ajuda'));
+  out.querySelector('[data-act=familia]').onclick = () => {
+    registrar('pediu_ajuda');
+    const r = postarNoMural(text);
+    showTab('familia');
+    const av = $('#famAviso'); if (av && r) av.textContent = r.repetida ? `Essa mensagem já estava no mural. Agora ela chegou ${r.post.vezes} vezes: sinal de que está circulando.` : 'Pronto! Levei a mensagem para o mural. A família já pode ver e comentar.';
+  };
   out.querySelector('[data-act=nova]').onclick = () => { $('#clearBtn').click(); window.scrollTo({ top: 0, behavior: 'smooth' }); $('#confereInput').focus(); };
   out.querySelector('[data-act=share]').onclick = async () => {
     registrar('pediu_ajuda');
@@ -183,7 +191,7 @@ function renderConfere(text) {
   speak(spoken);
   setStep(3);
   $('#heroLina').src = 'img/' + c.pose;
-  const hb = $('#heroBubble'); if (hb) hb.innerHTML = `<h1>${{ bad: 'Calma, estou aqui com você.', warn: 'Vamos com cuidado.', neutral: 'Melhor esperar um pouco.', ok: 'Boa notícia!' }[c.level] || 'Pronto!'}</h1><p>Olhe a resposta logo abaixo. Se ficar em dúvida, toque em <b>Pedir ajuda à família</b>.</p>`;
+  const hb = $('#heroBubble'); if (hb) hb.innerHTML = `<h1>${{ bad: 'Calma, estou aqui com você.', warn: 'Vamos com cuidado.', neutral: 'Melhor esperar um pouco.', ok: 'Boa notícia!' }[c.level] || 'Pronto!'}</h1><p>Olhe a resposta logo abaixo. Se ficar em dúvida, toque em <b>Levar para o mural da família</b>.</p>`;
   out.scrollIntoView({ behavior: 'smooth', block: 'start' });
   $('#respostaLina')?.focus({ preventScroll: true });
 }
@@ -381,6 +389,7 @@ async function boot() {
   state.txs = Array.isArray(txs) ? txs : txs.cases || txs.transactions || [];
   await setRegistryMode('valido');
   renderExamples();
+  try { initFamilia({ combine, esc }); } catch (e) { console.error('Família', e); }
   initTx();
   await initStatic();
   initLab();

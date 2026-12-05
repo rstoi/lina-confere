@@ -1,0 +1,39 @@
+/* Família Lina: membros com papéis e mural colaborativo pintado pelo risco */
+.t-vermelho{color:var(--bad)}.t-laranja{color:#b35a00}
+.fam-filtros{display:flex;flex-wrap:wrap;gap:6px}
+.fam-filtros .chip[aria-pressed="true"]{background:var(--petroleo);color:#fff;border-color:var(--petroleo);font-weight:700}
+.membros{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-top:12px}
+.membro{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;position:relative}
+.membro.conselheiro{border:2px solid #d6a400;background:#fffaf0}
+.membro .link{position:absolute;right:10px;bottom:8px;color:var(--muted)}
+.membro-av{font-size:1.6rem;line-height:1}
+.voce{display:inline-block;background:var(--petroleo);color:#fff;border-radius:999px;font-size:.72rem;padding:1px 8px;font-weight:700}
+.nivel{color:var(--petroleo);letter-spacing:1px}
+.nivel .small{letter-spacing:0;color:var(--muted)}
+
+/* Cartões do mural: a cor de fundo e a faixa lateral dizem o risco antes de qualquer leitura */
+.msg{border-radius:16px;padding:14px 16px 12px 20px;margin:12px 0;border:2px solid;border-left-width:10px;background:#fff}
+.m-vermelho{border-color:var(--bad);background:var(--bad-bg)}
+.m-laranja{border-color:#e08a1e;background:#fff1df}
+.m-verde{border-color:var(--ok);background:var(--ok-bg)}
+.m-cinza{border-color:#9aa5ae;background:var(--neutral-bg)}
+.msg-topo{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+.msg-cor{font-weight:800;font-size:.8rem;text-transform:uppercase;letter-spacing:.4px;color:#fff;border-radius:999px;padding:3px 12px}
+.m-vermelho .msg-cor{background:var(--bad)}.m-laranja .msg-cor{background:#b35a00}.m-verde .msg-cor{background:var(--ok)}.m-cinza .msg-cor{background:var(--neutral)}
+.circulando{font-size:.82rem;font-weight:700;background:#fff;border:1px solid currentColor;border-radius:999px;padding:1px 10px}
+.msg-texto{margin:10px 0;padding:10px 14px;background:#ffffffcc;border-radius:10px;border:1px dashed var(--line);font-size:1rem;word-break:break-word}
+.msg-lina{display:flex;gap:8px;align-items:flex-start;margin:6px 0}
+.msg-lina img{width:30px;height:30px;border-radius:50%;background:#fff;flex:none}
+.nao-repasse{background:#fff;border-radius:10px;padding:8px 12px;margin:8px 0;border:1px solid var(--bad);color:var(--ink)}
+.parecer{background:#fffaf0;border:2px solid #d6a400;border-radius:12px;padding:10px 12px;margin:8px 0}
+.comentarios{list-style:none;padding:0;margin:8px 0}
+.comentarios li{background:#ffffffb3;border-radius:10px;padding:6px 10px;margin:4px 0}
+.reacoes{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.reacoes .chip{background:#fff}
+.reacoes .chip.marcado{background:var(--petroleo);color:#fff;border-color:var(--petroleo)}
+.comentar{display:flex;gap:8px;margin-top:10px}
+.comentar input{flex:1;padding:10px 12px}
+/* Quem é iniciante vê só o essencial: cor, o que a Lina diz e o que fazer */
+body.fam-simples .comentar,body.fam-simples .reacoes .chip:not([data-reage="apaguei"]){display:none}
+body.fam-simples .msg-texto{font-size:1.1rem}
+@media (max-width:700px){.comentar{flex-direction:column}.msg{padding-left:14px}}
