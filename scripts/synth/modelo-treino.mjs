@@ -19,7 +19,7 @@ for (const [, t] of BANCO_LEGITIMAS) docs.push([t, 0]);
 // A metade B e o conjunto D nunca entram no treino. Pesam 20x para equilibrar com as ~118 mil mensagens do gerador.
 const IND = [];
 try { for (const m of JSON.parse(readFileSync(new URL('../../web/data/independente.json', import.meta.url), 'utf8'))) if (parseInt(m.id.slice(1), 10) % 2) IND.push(m); } catch {}
-try { IND.push(...JSON.parse(readFileSync(new URL('../../web/data/independente-C.json', import.meta.url), 'utf8'))); } catch {}
+for (const x of ['C', 'E', 'F']) try { IND.push(...JSON.parse(readFileSync(new URL(`../../web/data/independente-${x}.json`, import.meta.url), 'utf8'))); } catch {}
 const REP = +(process.env.REP || 20);
 for (const m of IND) for (let k = 0; k < REP; k++) docs.push([m.text, m.label === 'golpe' ? 1 : 0]);
 

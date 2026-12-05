@@ -175,3 +175,23 @@ Pedimos a agentes separados, sem acesso ao repositório nem às regras, que escr
 - **Retreinar funcionou, corrigir regras não:** retreinar o modelo com mais estilos de escrita levou o teste puro D a 95,3%. Corrigir regras a partir de um conjunto não se transferiu para outro (rodada 2).
 - **Regressões:** no gerador, depois do retreino, o lote 16010 ficou em 99,69% de proteção e 1,1% de alarme falso. As 67 legítimas virais do banco continuam sem vermelho.
 - **Teste:** `tests/independente.test.mjs` exige pelo menos 95% de proteção e no máximo 3% de alarme falso no conjunto D.
+
+### Rodadas 4 e 5 com conjuntos independentes (05/12, ~05h10)
+| Rodada | Treino do modelo | Teste puro (medido 1 vez, antes de entrar no treino) | Metade reservada B | Alarme falso no teste puro |
+|---|---|---|---|---|
+| 3 | gerador + A + C | D: **95,3%** · E: **96,0%** | 89,3% | D 2,0% · E 2,7% |
+| 4 | + E | F: **92,7%** | 93,3% | F 4,0% → 0,7% depois de corrigir 5 causas gerais de alarme falso* |
+| 5 | + F | G: **96,7%** | 93,3% (sem ganho) | G **0%** |
+
+\* As causas:
+- pedido de senha que atravessava o fim da frase ("Fale conosco. Não compartilhe senhas");
+- Pix já concluído ou que a própria pessoa vai fazer;
+- "baixe o app oficial na loja";
+- "ligar no 135" lido como valor em dinheiro;
+- aviso "se a senhora receber…".
+
+**Leitura:**
+- Em mensagens escritas por outros autores, a proteção padrão fica entre **93% e 97%**, com alarme falso entre 0% e 2,7%.
+- A metade B não subiu na última rodada, e os testes puros oscilam conforme o autor. Com 150 golpes, cada mensagem vale 0,7 ponto.
+- **A meta de 99% foi atingida no gerador próprio (99,4–99,9%), mas não em mensagens de outros autores.**
+- Para aproximar, o caminho é mais estilos de escrita no treino, de preferência mensagens reais denunciadas.

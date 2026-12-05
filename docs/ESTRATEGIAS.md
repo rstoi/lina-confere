@@ -38,8 +38,8 @@ Todos os dados são fictícios ou sintéticos. Onde a medida vem do nosso própr
 | Indicador | Definição | Valor atual | Observação honesta |
 |---|---|---|---|
 | **Proteção (mensagens)**, gerador próprio | Golpes com pedido que recebem vermelho | **99,4–99,7%** em 6 lotes inéditos (36 mil mensagens) | Mesmo estilo do gerador que treinou o modelo |
-| **Proteção (mensagens)**, conjunto independente | Idem, em mensagens escritas por outro autor | **79,3%** antes das correções; teste puro D (outro autor) **95,3%** depois do retreino (ver SATURACAO) | O número mais realista que temos; mostra a distância entre o laboratório e o mundo |
-| Alarme falso (mensagens) | Legítimas que recebem vermelho | Gerador: 1,1–1,3%; independente (D): 2,0%; 51 originais: 0% | Botão 🛡️ desligado = só regras, 0% no gerador |
+| **Proteção (mensagens)**, conjunto independente | Idem, em mensagens escritas por outro autor | **79,3%** antes das correções; testes puros de outros autores **93–97%** depois do retreino (D 95,3%, E 96,0%, F 92,7%, G 96,7%; ver SATURACAO) | O número mais realista que temos; mostra a distância entre o laboratório e o mundo |
+| Alarme falso (mensagens) | Legítimas que recebem vermelho | Gerador: 1,1–1,3%; independentes: 0–2,7%; 51 originais: 0% | Botão 🛡️ desligado = só regras, 0% no gerador |
 | Detecção de imitações | Links, telefones, perfis e carteiras parecidos com os oficiais | 96,5–99% com 0% de alarme falso | Lote reservado do gerador |
 | Transações | Transações perigosas classificadas como perigo | 100% com 0% de alarme falso | Casos fictícios do cenário |
 | Laboratório | Atacantes bloqueados e alertados; usuários legítimos prejudicados | 10/10; 0 | Cópia própria, em 127.0.0.1 |
