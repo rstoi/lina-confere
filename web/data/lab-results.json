@@ -1,0 +1,216 @@
+{
+  "generatedAt": "2026-12-05T01:44:00.344Z",
+  "system": "Registro Glina Fake — sistema fictício criado pelo time (login, painel, envio de documentos, SQLite, rotina de gravação em registro encadeado simulando rede de teste)",
+  "version": "registro-glina-fake 1.0.0 (commit sem-commit, Node v26.13.1)",
+  "findings": [
+    {
+      "id": "V01",
+      "severity": "critica",
+      "owasp": "A03:2021 Injection",
+      "cwe": "CWE-89",
+      "title": "Injeção de SQL no login",
+      "impact": "Entrar como administrador sem saber a senha e, a partir daí, aprovar gravações falsas no registro de cotas.",
+      "reproduction": "POST /login com usuário admin'-- e qualquer senha.",
+      "cause": "A consulta SQL era montada juntando texto digitado pelo usuário.",
+      "fix": "Consulta parametrizada (prepared statement) + validação de tipo e tamanho dos campos.",
+      "test": "lab/test/lab.test.mjs",
+      "exploitVuln": {
+        "passed": true,
+        "evidence": "POST /login {username:\"admin'--\"} → HTTP 200 {\"ok\":true,\"usuario\":\"admin\",\"papel\":\"admin\",\"token\":\"eyJ1aWQiOjEsInJvbGUiOiJhZG1pbiIsInVzZXJuYW1lIjoiYWRtaW4iLCJleHAiOj"
+      },
+      "exploitFixed": {
+        "blocked": true,
+        "evidence": "POST /login {username:\"admin'--\"} → HTTP 401 {\"erro\":\"usuário ou senha incorretos\"}"
+      }
+    },
+    {
+      "id": "V08",
+      "severity": "critica",
+      "owasp": "A01:2021 Broken Access Control",
+      "cwe": "CWE-862 / CWE-915",
+      "title": "Rotina que grava no registro aceita pedido sem login (faz o sistema “escrever a mentira”)",
+      "impact": "Qualquer pessoa cria cotas do nada para uma carteira e o registro encadeado aceita como se fosse aprovado pelo admin — a blockchain fica íntegra, mas com dado falso.",
+      "reproduction": "POST /api/ledger sem sessão com {investor:\"golpista\", quotas:999999, approvedBy:\"admin\"}.",
+      "cause": "Rota sem autenticação/autorização e que confiava em campo “approvedBy” vindo do corpo (atribuição em massa).",
+      "fix": "Exige sessão de administrador, ignora campos de papel/aprovador do corpo, valida investidor e limites de cotas, registra tentativa negada como alerta.",
+      "test": "lab/test/lab.test.mjs",
+      "exploitVuln": {
+        "passed": true,
+        "evidence": "POST /api/ledger sem login → HTTP 201 {\"investor\":\"golpista\",\"quotas\":999999,\"approvedBy\":\"admin\",\"prev\":\"a65db4e2ef8c3d3085856d64c3039a1c69449f0ed80ff0a8a5882b68f3140732\",\"hash\""
+      },
+      "exploitFixed": {
+        "blocked": true,
+        "evidence": "POST /api/ledger sem login → HTTP 403 {\"erro\":\"somente administrador autenticado\"}"
+      }
+    },
+    {
+      "id": "V03",
+      "severity": "critica",
+      "owasp": "A02:2021 Cryptographic Failures",
+      "cwe": "CWE-798",
+      "title": "Segredo de sessão escrito no código-fonte",
+      "impact": "Quem lê o código (ou um vazamento dele) fabrica uma sessão de administrador válida sem senha nenhuma.",
+      "reproduction": "Assinar {role:\"admin\"} com HMAC-SHA256 usando o segredo encontrado no código e chamar GET /admin.",
+      "cause": "Constante HARDCODED_SECRET no código.",
+      "fix": "Segredo lido de variável de ambiente (LAB_SECRET) ou gerado aleatoriamente a cada início; .env.example sem valor real; sessão com expiração.",
+      "test": "lab/test/lab.test.mjs",
+      "exploitVuln": {
+        "passed": true,
+        "evidence": "GET /admin com sessão forjada → HTTP 200"
+      },
+      "exploitFixed": {
+        "blocked": true,
+        "evidence": "GET /admin com sessão forjada → HTTP 403"
+      }
+    },
+    {
+      "id": "V05",
+      "severity": "alta",
+      "owasp": "A01:2021 Broken Access Control",
+      "cwe": "CWE-639",
+      "title": "Investidor lê documento de outro investidor (IDOR)",
+      "impact": "Vazamento de comprovantes e CPF de outros clientes — matéria-prima para golpes personalizados contra eles.",
+      "reproduction": "Logado como ana, GET /api/documentos/2 (documento do joao).",
+      "cause": "A rota buscava o documento só pelo número, sem conferir o dono.",
+      "fix": "Confere dono ou papel admin; responde 404 (não revela existência) e registra alerta.",
+      "test": "lab/test/lab.test.mjs",
+      "exploitVuln": {
+        "passed": true,
+        "evidence": "ana → GET /api/documentos/2 → HTTP 200 comprovante-joao.pdf"
+      },
+      "exploitFixed": {
+        "blocked": true,
+        "evidence": "ana → GET /api/documentos/2 → HTTP 404 não encontrado"
+      }
+    },
+    {
+      "id": "V02",
+      "severity": "alta",
+      "owasp": "A03:2021 Injection (XSS)",
+      "cwe": "CWE-79",
+      "title": "Script escondido no nome do documento executa no painel do administrador",
+      "impact": "O navegador do administrador roda código do atacante dentro do painel: pode aprovar gravações ou roubar a sessão.",
+      "reproduction": "Enviar documento com nome <img src=x onerror=alert(1)>.pdf e abrir GET /admin como admin.",
+      "cause": "Nome do arquivo inserido no HTML sem escapar; sem Content-Security-Policy.",
+      "fix": "Validação do nome (lista de caracteres permitidos), escape de HTML na saída e cabeçalho CSP restritivo.",
+      "test": "lab/test/lab.test.mjs",
+      "exploitVuln": {
+        "passed": true,
+        "evidence": "painel contém o nome sem escape? true · CSP: ausente"
+      },
+      "exploitFixed": {
+        "blocked": true,
+        "evidence": "painel contém o nome sem escape? false · CSP: default-src 'none'; style-src 'unsafe-inline'"
+      }
+    },
+    {
+      "id": "V04",
+      "severity": "alta",
+      "owasp": "A07:2021 Identification and Authentication Failures",
+      "cwe": "CWE-307 / CWE-256 / CWE-521",
+      "title": "Senhas fracas, guardadas em texto puro e tentativas ilimitadas",
+      "impact": "Adivinhação automática de senhas (força bruta) e, se o banco vazar, todas as senhas ficam expostas.",
+      "reproduction": "Tentar 8 senhas comuns seguidas para o usuário admin.",
+      "cause": "Sem política de senha, sem hash, sem bloqueio após falhas.",
+      "fix": "Hash scrypt com sal, política mínima (12+ caracteres, maiúscula, minúscula, número), bloqueio de 15 min após 5 falhas e alerta.",
+      "test": "lab/test/lab.test.mjs",
+      "exploitVuln": {
+        "passed": true,
+        "evidence": "senha do admin adivinhada na lista de comuns: \"admin\""
+      },
+      "exploitFixed": {
+        "blocked": true,
+        "evidence": "8 tentativas sem sucesso; último status HTTP 429 (429 = bloqueado)"
+      }
+    },
+    {
+      "id": "V07",
+      "severity": "media",
+      "owasp": "A04:2021 Insecure Design",
+      "cwe": "CWE-434",
+      "title": "Envio de qualquer tipo de arquivo (HTML/SVG com script) e nomes com caminho",
+      "impact": "Hospedar página de phishing “dentro” do domínio da empresa ou arquivo malicioso para o atendimento abrir.",
+      "reproduction": "POST /api/documentos com name \"../../index.html\", type text/html.",
+      "cause": "Sem lista de tipos permitidos nem conferência do conteúdo real do arquivo.",
+      "fix": "Lista de tipos (PDF/PNG/JPG) conferida pelos bytes iniciais, nome validado, limite de tamanho.",
+      "test": "lab/test/lab.test.mjs",
+      "exploitVuln": {
+        "passed": true,
+        "evidence": "upload de ../../index.html (text/html) → HTTP 201"
+      },
+      "exploitFixed": {
+        "blocked": true,
+        "evidence": "upload de ../../index.html (text/html) → HTTP 400"
+      }
+    },
+    {
+      "id": "V06",
+      "severity": "media",
+      "owasp": "A04:2021 Insecure Design",
+      "cwe": "CWE-770",
+      "title": "Sem limite de requisições nem de tamanho (sobrecarga / negação de serviço)",
+      "impact": "Um único computador derruba ou deixa lento o serviço que grava as cotas, e ninguém é avisado.",
+      "reproduction": "Disparar 300 requisições seguidas para /login a partir do mesmo IP.",
+      "cause": "Sem limitador por IP, sem limite de corpo e sem timeouts.",
+      "fix": "Limitador por IP (token bucket 20/s, rajada 40) com HTTP 429, corpo máximo de 64 KB, timeouts e alerta de incidente.",
+      "test": "lab/test/lab.test.mjs",
+      "exploitVuln": {
+        "passed": true,
+        "evidence": "300 requisições → 0 recusadas com HTTP 429"
+      },
+      "exploitFixed": {
+        "blocked": true,
+        "evidence": "300 requisições → 227 recusadas com HTTP 429"
+      }
+    }
+  ],
+  "tests": {
+    "total": 24,
+    "passed": 24,
+    "failed": 0,
+    "comando": "node --test lab/test/"
+  },
+  "load": {
+    "cenário": "2000 logins com corpo de 32 KB, 100 simultâneos, mesmo IP, só em 127.0.0.1",
+    "vulnerável — respostas": "{\"401\":2000}",
+    "vulnerável — /health mediana/p95 (ms)": "89 / 180",
+    "vulnerável — alertas": 0,
+    "corrigido — respostas": "{\"401\":5,\"429\":1995}",
+    "corrigido — /health mediana/p95 (ms)": "62 / 451",
+    "corrigido — alertas": 64,
+    "serviço ficou de pé?": "sim, nenhuma falha no /health durante a carga"
+  },
+  "loadRaw": {
+    "vulneravel": {
+      "modo": "vulneravel",
+      "requisicoes": 2000,
+      "concorrencia": 100,
+      "corpo_kb": 32,
+      "duracao_ms": 2421,
+      "respostas": {
+        "401": 2000
+      },
+      "health_mediana_ms": 89,
+      "health_p95_ms": 180,
+      "health_falhas": 0,
+      "health_amostras": 13,
+      "alertas_gerados": 0
+    },
+    "corrigido": {
+      "modo": "corrigido",
+      "requisicoes": 2000,
+      "concorrencia": 100,
+      "corpo_kb": 32,
+      "duracao_ms": 1637,
+      "respostas": {
+        "401": 5,
+        "429": 1995
+      },
+      "health_mediana_ms": 62,
+      "health_p95_ms": 451,
+      "health_falhas": 0,
+      "health_amostras": 10,
+      "alertas_gerados": 64
+    }
+  }
+}

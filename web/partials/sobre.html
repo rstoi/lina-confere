@@ -1,0 +1,49 @@
+<div class="hero">
+  <img src="img/lina-cofrinho.png" alt="Lina com um cofrinho" class="hero-lina">
+  <div class="hero-text">
+    <h1>O registro oficial assinado — e o que acontece quando ele falha</h1>
+    <p>A Lina só diz “oficial” depois de conferir a assinatura digital da lista. Teste abaixo o que ela faz com uma lista adulterada ou vencida.</p>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Estado do registro usado agora</h2>
+  <p id="regStatus" class="seal">carregando…</p>
+  <label for="regMode" class="big-label" style="margin-top:14px">Simular (para a banca testar):</label>
+  <select id="regMode">
+    <option value="valido">Registro válido e assinado (normal)</option>
+    <option value="adulterado">Registro ADULTERADO por um invasor (assinatura não confere)</option>
+    <option value="vencido">Registro VENCIDO (cache antigo)</option>
+  </select>
+  <p class="small muted">Com o registro adulterado ou vencido, volte à aba 1 e confira <code>https://glina-investimentos.example</code>: a Lina responde “não consigo confirmar”, em vez de dar selo verde.</p>
+  <details><summary>Chave pública Ed25519 do registro (fictícia)</summary><pre id="pubKey"></pre></details>
+</div>
+
+<div class="card">
+  <h2>Por que a Lina é diferente</h2>
+  <ul>
+    <li><b>Lista positiva assinada, não só lista negra:</b> golpistas criam domínios novos a cada hora; a lista do que é oficial muda pouco. Tudo fora dela vira “não reconhecido — confirme”.</li>
+    <li><b>Admite incerteza:</b> assinatura inválida ou lista vencida ⇒ sem selo. Ninguém recebe “verde” por erro de cache.</li>
+    <li><b>Código de sessão falado:</b> derruba o golpe do falso assessor por telefone/WhatsApp — o código vale minutos e só a Glina emite.</li>
+    <li><b>Tradução antes da assinatura:</b> “se você confirmar, a carteira X poderá gastar TODO o seu saldo”, com simulação antes/depois.</li>
+    <li><b>Feita para idosos:</b> letra grande, alto contraste, leitura em voz alta, contato de confiança com um toque, linguagem sem jargão.</li>
+    <li><b>Privacidade:</b> tudo roda no aparelho. O que a pessoa cola não sai do navegador.</li>
+    <li><b>O outro lado da moeda:</b> o laboratório prova que o sistema que grava no registro também está protegido (aba 4).</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h2>Limitações (honestas)</h2>
+  <ul>
+    <li>Heurísticas de texto erram: veja a aba 5 com os erros e falsos alarmes. Por isso o resultado final se apoia no registro assinado, não só no texto.</li>
+    <li>“Oficial” prova correspondência com o registro, não que um investimento seja bom ou seguro.</li>
+    <li>Áudio e vídeo gerados por IA não são analisados diretamente; o protocolo resolve pelo código de sessão e pelo comunicado assinado.</li>
+    <li>A rede de teste do laboratório e a ancoragem do registro são simuladas localmente; a chave e todos os dados são fictícios.</li>
+    <li>Limite de requisições é uma camada de defesa, não proteção completa contra ataques distribuídos.</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h2>Equipe e uso de inteligência artificial</h2>
+  <p>Projeto de Renato Toi, desenvolvido com um <b>squad de agentes de IA</b> (Claude Code, da Anthropic) orquestrado por ele: um agente para o verificador e as heurísticas, um para o decodificador de transações e o agente principal para a interface, o laboratório, a integração e a documentação. Todo o resultado foi conferido com testes automatizados. Declaração completa no <a href="https://github.com/rstoi/lina-confere/blob/main/docs/DECLARACAO_IA.md">repositório</a>.</p>
+</div>

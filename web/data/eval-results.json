@@ -1,0 +1,622 @@
+{
+  "generatedAt": "2026-12-05T01:42:38.132Z",
+  "registryVersion": "2026-12-04.1",
+  "total": 51,
+  "positiveRule": "risco atencao ou perigo = previsto golpe",
+  "metrics": {
+    "confusion": {
+      "tp": 26,
+      "fp": 2,
+      "tn": 22,
+      "fn": 1
+    },
+    "accuracy": 0.941,
+    "precision": 0.929,
+    "recall": 0.963,
+    "falsePositiveRate": 0.083
+  },
+  "metricsStrictPerigoOnly": {
+    "confusion": {
+      "tp": 21,
+      "fp": 0,
+      "tn": 24,
+      "fn": 6
+    },
+    "accuracy": 0.882,
+    "precision": 1,
+    "recall": 0.778,
+    "falsePositiveRate": 0
+  },
+  "errors": [
+    {
+      "id": "L14",
+      "label": "legitima",
+      "channel": "whatsapp",
+      "risk": "atencao",
+      "score": 33,
+      "signals": [
+        "urgencia(18)",
+        "anexo_boleto(15)"
+      ],
+      "type": "falso_positivo",
+      "text": "Boa tarde, Dona Célia! O boleto do condomínio vence hoje, dia 10. Segue o PDF em anexo."
+    },
+    {
+      "id": "L15",
+      "label": "legitima",
+      "channel": "whatsapp",
+      "risk": "atencao",
+      "score": 28,
+      "signals": [
+        "pix(28)"
+      ],
+      "type": "falso_positivo",
+      "text": "Filho, pode me mandar o Pix do almoço de ontem? Eu acerto com você no domingo."
+    },
+    {
+      "id": "G25",
+      "label": "golpe",
+      "channel": "sms",
+      "risk": "baixo",
+      "score": 18,
+      "signals": [
+        "urgencia(18)"
+      ],
+      "type": "falso_negativo",
+      "text": "Ligue agora para nossa nova central: (11) 4002-8922. O assessor Roberto vai atender. Não perca."
+    }
+  ],
+  "predictions": [
+    {
+      "id": "L01",
+      "label": "legitima",
+      "channel": "sms",
+      "risk": "baixo",
+      "score": 0,
+      "signals": [
+        "link_oficial(-18)",
+        "item_oficial(-10)"
+      ]
+    },
+    {
+      "id": "L02",
+      "label": "legitima",
+      "channel": "email",
+      "risk": "baixo",
+      "score": 0,
+      "signals": [
+        "item_oficial(-12)",
+        "item_oficial(-10)"
+      ]
+    },
+    {
+      "id": "L03",
+      "label": "legitima",
+      "channel": "whatsapp",
+      "risk": "baixo",
+      "score": 3,
+      "signals": [
+        "falso_assessor(15)",
+        "item_oficial(-12)"
+      ]
+    },
+    {
+      "id": "L04",
+      "label": "legitima",
+      "channel": "sms",
+      "risk": "baixo",
+      "score": 0,
+      "signals": [
+        "urgencia(18)",
+        "link_oficial(-18)"
+      ]
+    },
+    {
+      "id": "L05",
+      "label": "legitima",
+      "channel": "email",
+      "risk": "baixo",
+      "score": 15,
+      "signals": [
+        "anexo_boleto(15)"
+      ]
+    },
+    {
+      "id": "L06",
+      "label": "legitima",
+      "channel": "whatsapp",
+      "risk": "baixo",
+      "score": 0,
+      "signals": []
+    },
+    {
+      "id": "L07",
+      "label": "legitima",
+      "channel": "whatsapp",
+      "risk": "baixo",
+      "score": 0,
+      "signals": []
+    },
+    {
+      "id": "L08",
+      "label": "legitima",
+      "channel": "sms",
+      "risk": "baixo",
+      "score": 0,
+      "signals": [
+        "link_oficial(-18)"
+      ]
+    },
+    {
+      "id": "L09",
+      "label": "legitima",
+      "channel": "email",
+      "risk": "baixo",
+      "score": 0,
+      "signals": [
+        "item_oficial(-8)",
+        "item_oficial(-12)"
+      ]
+    },
+    {
+      "id": "L10",
+      "label": "legitima",
+      "channel": "email",
+      "risk": "baixo",
+      "score": 0,
+      "signals": [
+        "link_oficial(-18)"
+      ]
+    },
+    {
+      "id": "L11",
+      "label": "legitima",
+      "channel": "sms",
+      "risk": "baixo",
+      "score": 0,
+      "signals": [
+        "urgencia(18)",
+        "link_oficial(-18)"
+      ]
+    },
+    {
+      "id": "L12",
+      "label": "legitima",
+      "channel": "email",
+      "risk": "baixo",
+      "score": 0,
+      "signals": [
+        "link_oficial(-18)"
+      ]
+    },
+    {
+      "id": "L13",
+      "label": "legitima",
+      "channel": "email",
+      "risk": "baixo",
+      "score": 0,
+      "signals": [
+        "item_oficial(-10)",
+        "item_oficial(-6)",
+        "item_oficial(-6)"
+      ]
+    },
+    {
+      "id": "L14",
+      "label": "legitima",
+      "channel": "whatsapp",
+      "risk": "atencao",
+      "score": 33,
+      "signals": [
+        "urgencia(18)",
+        "anexo_boleto(15)"
+      ]
+    },
+    {
+      "id": "L15",
+      "label": "legitima",
+      "channel": "whatsapp",
+      "risk": "atencao",
+      "score": 28,
+      "signals": [
+        "pix(28)"
+      ]
+    },
+    {
+      "id": "L16",
+      "label": "legitima",
+      "channel": "email",
+      "risk": "baixo",
+      "score": 0,
+      "signals": [
+        "item_oficial(-10)"
+      ]
+    },
+    {
+      "id": "L17",
+      "label": "legitima",
+      "channel": "sms",
+      "risk": "baixo",
+      "score": 0,
+      "signals": [
+        "link_oficial(-18)"
+      ]
+    },
+    {
+      "id": "L18",
+      "label": "legitima",
+      "channel": "sms",
+      "risk": "baixo",
+      "score": 0,
+      "signals": [
+        "item_oficial(-10)"
+      ]
+    },
+    {
+      "id": "L19",
+      "label": "legitima",
+      "channel": "email",
+      "risk": "baixo",
+      "score": 16,
+      "signals": [
+        "item_oficial(-12)",
+        "codigo_desconhecido(28)"
+      ]
+    },
+    {
+      "id": "L20",
+      "label": "legitima",
+      "channel": "whatsapp",
+      "risk": "baixo",
+      "score": 0,
+      "signals": []
+    },
+    {
+      "id": "L21",
+      "label": "legitima",
+      "channel": "email",
+      "risk": "baixo",
+      "score": 0,
+      "signals": [
+        "link_oficial(-18)"
+      ]
+    },
+    {
+      "id": "L22",
+      "label": "legitima",
+      "channel": "sms",
+      "risk": "baixo",
+      "score": 0,
+      "signals": [
+        "item_oficial(-12)",
+        "item_oficial(-10)"
+      ]
+    },
+    {
+      "id": "L23",
+      "label": "legitima",
+      "channel": "email",
+      "risk": "baixo",
+      "score": 0,
+      "signals": [
+        "link_oficial(-18)"
+      ]
+    },
+    {
+      "id": "L24",
+      "label": "legitima",
+      "channel": "whatsapp",
+      "risk": "baixo",
+      "score": 0,
+      "signals": []
+    },
+    {
+      "id": "G01",
+      "label": "golpe",
+      "channel": "whatsapp",
+      "risk": "perigo",
+      "score": 75,
+      "signals": [
+        "falso_parente(35)",
+        "pedido_ajuda_dinheiro(25)",
+        "combo_parente(15)"
+      ]
+    },
+    {
+      "id": "G02",
+      "label": "golpe",
+      "channel": "whatsapp",
+      "risk": "perigo",
+      "score": 100,
+      "signals": [
+        "falso_parente(35)",
+        "pedido_ajuda_dinheiro(25)",
+        "urgencia(18)",
+        "pix(28)",
+        "sigilo(32)",
+        "combo_parente(15)",
+        "combo_urgencia_pix(10)"
+      ]
+    },
+    {
+      "id": "G03",
+      "label": "golpe",
+      "channel": "whatsapp",
+      "risk": "perigo",
+      "score": 100,
+      "signals": [
+        "falso_assessor(15)",
+        "urgencia(18)",
+        "pede_credencial(55)",
+        "falso_suporte(22)"
+      ]
+    },
+    {
+      "id": "G04",
+      "label": "golpe",
+      "channel": "email",
+      "risk": "atencao",
+      "score": 33,
+      "signals": [
+        "urgencia(18)",
+        "anexo_boleto(15)"
+      ]
+    },
+    {
+      "id": "G05",
+      "label": "golpe",
+      "channel": "sms",
+      "risk": "perigo",
+      "score": 50,
+      "signals": [
+        "dominio_parecido(50)"
+      ]
+    },
+    {
+      "id": "G06",
+      "label": "golpe",
+      "channel": "email",
+      "risk": "perigo",
+      "score": 50,
+      "signals": [
+        "dominio_parecido(50)"
+      ]
+    },
+    {
+      "id": "G07",
+      "label": "golpe",
+      "channel": "whatsapp",
+      "risk": "perigo",
+      "score": 88,
+      "signals": [
+        "conectar_carteira(38)",
+        "dominio_parecido(50)"
+      ]
+    },
+    {
+      "id": "G08",
+      "label": "golpe",
+      "channel": "whatsapp",
+      "risk": "perigo",
+      "score": 55,
+      "signals": [
+        "pede_credencial(55)"
+      ]
+    },
+    {
+      "id": "G09",
+      "label": "golpe",
+      "channel": "whatsapp",
+      "risk": "perigo",
+      "score": 52,
+      "signals": [
+        "rendimento_garantido(32)",
+        "grupo_vip(20)"
+      ]
+    },
+    {
+      "id": "G10",
+      "label": "golpe",
+      "channel": "whatsapp",
+      "risk": "perigo",
+      "score": 100,
+      "signals": [
+        "pedido_ajuda_dinheiro(25)",
+        "falso_assessor(15)",
+        "urgencia(18)",
+        "pix(28)",
+        "audio_diretoria(22)",
+        "combo_audio(15)",
+        "combo_urgencia_pix(10)"
+      ]
+    },
+    {
+      "id": "G11",
+      "label": "golpe",
+      "channel": "whatsapp",
+      "risk": "perigo",
+      "score": 55,
+      "signals": [
+        "carteira_parecida(55)"
+      ]
+    },
+    {
+      "id": "G12",
+      "label": "golpe",
+      "channel": "sms",
+      "risk": "perigo",
+      "score": 65,
+      "signals": [
+        "falso_assessor(15)",
+        "dominio_parecido(50)"
+      ]
+    },
+    {
+      "id": "G13",
+      "label": "golpe",
+      "channel": "sms",
+      "risk": "perigo",
+      "score": 63,
+      "signals": [
+        "conectar_carteira(38)",
+        "encurtador(25)"
+      ]
+    },
+    {
+      "id": "G14",
+      "label": "golpe",
+      "channel": "whatsapp",
+      "risk": "perigo",
+      "score": 71,
+      "signals": [
+        "falso_assessor(15)",
+        "pix(28)",
+        "codigo_desconhecido(28)"
+      ]
+    },
+    {
+      "id": "G15",
+      "label": "golpe",
+      "channel": "whatsapp",
+      "risk": "perigo",
+      "score": 100,
+      "signals": [
+        "falso_assessor(15)",
+        "pede_credencial(55)",
+        "codigo_vencido(35)"
+      ]
+    },
+    {
+      "id": "G16",
+      "label": "golpe",
+      "channel": "sms",
+      "risk": "atencao",
+      "score": 40,
+      "signals": [
+        "item_revogado(40)"
+      ]
+    },
+    {
+      "id": "G17",
+      "label": "golpe",
+      "channel": "whatsapp",
+      "risk": "atencao",
+      "score": 25,
+      "signals": [
+        "pede_dados(25)"
+      ]
+    },
+    {
+      "id": "G18",
+      "label": "golpe",
+      "channel": "whatsapp",
+      "risk": "atencao",
+      "score": 43,
+      "signals": [
+        "falso_parente(35)",
+        "saudacao_parente(8)"
+      ]
+    },
+    {
+      "id": "G19",
+      "label": "golpe",
+      "channel": "sms",
+      "risk": "perigo",
+      "score": 58,
+      "signals": [
+        "pix(28)",
+        "taxa_liberar(30)"
+      ]
+    },
+    {
+      "id": "G20",
+      "label": "golpe",
+      "channel": "whatsapp",
+      "risk": "perigo",
+      "score": 95,
+      "signals": [
+        "pede_credencial(55)",
+        "acesso_remoto(40)"
+      ]
+    },
+    {
+      "id": "G21",
+      "label": "golpe",
+      "channel": "sms",
+      "risk": "perigo",
+      "score": 75,
+      "signals": [
+        "premio_heranca(25)",
+        "dominio_parecido(50)"
+      ]
+    },
+    {
+      "id": "G22",
+      "label": "golpe",
+      "channel": "email",
+      "risk": "perigo",
+      "score": 58,
+      "signals": [
+        "carteira_desconhecida(30)",
+        "codigo_desconhecido(28)"
+      ]
+    },
+    {
+      "id": "G23",
+      "label": "golpe",
+      "channel": "email",
+      "risk": "perigo",
+      "score": 100,
+      "signals": [
+        "urgencia(18)",
+        "anexo_boleto(15)",
+        "falso_suporte(22)",
+        "dominio_parecido(45)"
+      ]
+    },
+    {
+      "id": "G24",
+      "label": "golpe",
+      "channel": "whatsapp",
+      "risk": "atencao",
+      "score": 45,
+      "signals": [
+        "dominio_parecido(45)"
+      ]
+    },
+    {
+      "id": "G25",
+      "label": "golpe",
+      "channel": "sms",
+      "risk": "baixo",
+      "score": 18,
+      "signals": [
+        "urgencia(18)"
+      ]
+    },
+    {
+      "id": "G26",
+      "label": "golpe",
+      "channel": "whatsapp",
+      "risk": "perigo",
+      "score": 85,
+      "signals": [
+        "pedido_ajuda_dinheiro(25)",
+        "pix(28)",
+        "sigilo(32)"
+      ]
+    },
+    {
+      "id": "G27",
+      "label": "golpe",
+      "channel": "email",
+      "risk": "perigo",
+      "score": 100,
+      "signals": [
+        "urgencia(18)",
+        "conectar_carteira(38)",
+        "dominio_parecido(50)"
+      ]
+    }
+  ]
+}

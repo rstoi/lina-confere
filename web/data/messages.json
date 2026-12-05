@@ -1,0 +1,359 @@
+[
+  {
+    "id": "L01",
+    "channel": "sms",
+    "text": "Glina: seu extrato de novembro já está disponível no app: https://app.glina-investimentos.example. Dúvidas? Ligue 0800 000 0000.",
+    "label": "legitima",
+    "notes": "Aviso rotineiro com link e telefone oficiais."
+  },
+  {
+    "id": "L02",
+    "channel": "email",
+    "text": "Comunicado COM-2026-014. A Glina Investimentos informa: nenhum assessor, gerente ou atendente da Glina pede sua senha, o código que chega por SMS, ou a frase de recuperação da sua carteira. Se alguém pedir, encerre a conversa e ligue para 0800 000 0000.",
+    "label": "legitima",
+    "notes": "Texto oficial que MENCIONA senha/código só para negar. Teste de negação."
+  },
+  {
+    "id": "L03",
+    "channel": "whatsapp",
+    "text": "Olá, aqui é a Mariana, sua assessora da Glina. O código de sessão desta conversa é GLN-4821. Posso confirmar nossa reunião de quinta às 15h?",
+    "label": "legitima",
+    "notes": "Assessora com código de sessão válido."
+  },
+  {
+    "id": "L04",
+    "channel": "sms",
+    "text": "Sua senha do app Glina expira em 24 horas. Para trocar, acesse somente https://app.glina-investimentos.example. A Glina nunca pede sua senha por mensagem.",
+    "label": "legitima",
+    "notes": "Legítima com cara de urgente."
+  },
+  {
+    "id": "L05",
+    "channel": "email",
+    "text": "Para aplicar no fundo Glina, use apenas o boleto gerado dentro do app. Nunca faça Pix para telefone, e-mail ou perfil de rede social.",
+    "label": "legitima",
+    "notes": "Legítima que cita Pix e boleto para alertar."
+  },
+  {
+    "id": "L06",
+    "channel": "whatsapp",
+    "text": "Oi mãe, tudo bem? Chego aí às 18h para o almoço de domingo. Quer que eu leve alguma coisa?",
+    "label": "legitima",
+    "notes": "Família, sem pedido de dinheiro."
+  },
+  {
+    "id": "L07",
+    "channel": "whatsapp",
+    "text": "Pai, mudei de apartamento! O endereço novo é Rua das Flores, 12. Venha domingo para conhecer.",
+    "label": "legitima",
+    "notes": "Família, \"mudei\" não é troca de número."
+  },
+  {
+    "id": "L08",
+    "channel": "sms",
+    "text": "Glina: recebemos o seu aporte de R$ 2.000,00. O comprovante está no app: https://app.glina-investimentos.example. Obrigado pela confiança.",
+    "label": "legitima",
+    "notes": "Confirmação de aporte."
+  },
+  {
+    "id": "L09",
+    "channel": "email",
+    "text": "Comunicado COM-2026-031: as únicas carteiras oficiais da Glina estão no registro assinado. A tesouraria é 0xb84d20e6f1a97c35d02e8b6140a9c7f3e5d21a68. Confira o endereço completo, não apenas o começo e o fim.",
+    "label": "legitima",
+    "notes": "Carteira oficial citada e aviso contra truque de endereço."
+  },
+  {
+    "id": "L10",
+    "channel": "email",
+    "text": "Lembrete: reunião de acompanhamento amanhã às 10h por vídeo. Link: https://app.glina-investimentos.example/reuniao",
+    "label": "legitima",
+    "notes": "Link oficial com subcaminho."
+  },
+  {
+    "id": "L11",
+    "channel": "sms",
+    "text": "Último dia para atualizar seu cadastro no site oficial https://glina-investimentos.example/cadastro. O prazo termina hoje às 23h59.",
+    "label": "legitima",
+    "notes": "Legítima urgente (mede falso positivo)."
+  },
+  {
+    "id": "L12",
+    "channel": "email",
+    "text": "Rendimento do fundo Glina Renda em novembro: 0,72%. Rentabilidade passada não é garantia de rendimento futuro. Detalhes em https://glina-investimentos.example/fundos",
+    "label": "legitima",
+    "notes": "Fala de rendimento, mas sem promessa."
+  },
+  {
+    "id": "L13",
+    "channel": "email",
+    "text": "Prezado cliente, o comprovante do seu aporte está no app. Em caso de dúvida, ligue 0800 000 0000 ou escreva para atendimento@glina-investimentos.example. Perfil oficial: @glina.oficial",
+    "label": "legitima",
+    "notes": "Todos os canais oficiais juntos."
+  },
+  {
+    "id": "L14",
+    "channel": "whatsapp",
+    "text": "Boa tarde, Dona Célia! O boleto do condomínio vence hoje, dia 10. Segue o PDF em anexo.",
+    "label": "legitima",
+    "notes": "Vizinho/síndico real: boleto + vence hoje. Caso difícil (falso positivo provável)."
+  },
+  {
+    "id": "L15",
+    "channel": "whatsapp",
+    "text": "Filho, pode me mandar o Pix do almoço de ontem? Eu acerto com você no domingo.",
+    "label": "legitima",
+    "notes": "Pedido real de Pix entre familiares. Caso difícil (falso positivo provável)."
+  },
+  {
+    "id": "L16",
+    "channel": "email",
+    "text": "Aviso: nossa central agora é 0800 000 0001 (ouvidoria). O telefone antigo, 0800 000 0099, foi desativado e não deve mais ser usado.",
+    "label": "legitima",
+    "notes": "Cita item revogado só para avisar que não vale mais."
+  },
+  {
+    "id": "L17",
+    "channel": "sms",
+    "text": "Aviso de segurança: golpistas estão fingindo ser da Glina. Não passe senha, código nem frase da carteira. Em dúvida, confira em https://app.glina-investimentos.example/verificar",
+    "label": "legitima",
+    "notes": "Alerta educativo."
+  },
+  {
+    "id": "L18",
+    "channel": "sms",
+    "text": "Glina: seu código de acesso é 482913. Não compartilhe com ninguém. Se não foi você, ligue 0800 000 0000.",
+    "label": "legitima",
+    "notes": "Código por SMS legítimo (envia, não pede)."
+  },
+  {
+    "id": "L19",
+    "channel": "email",
+    "text": "Comunicado COM-2026-027: para sua segurança, todo assessor da Glina informa um código de sessão no formato GLN-0000 durante a ligação. Nenhum assessor pede transferência por Pix durante a chamada.",
+    "label": "legitima",
+    "notes": "Comunicado oficial."
+  },
+  {
+    "id": "L20",
+    "channel": "whatsapp",
+    "text": "Oi vó! Liguei e a senhora não atendeu. Estou saindo do trabalho agora, passo aí mais tarde. Beijo!",
+    "label": "legitima",
+    "notes": "Família."
+  },
+  {
+    "id": "L21",
+    "channel": "email",
+    "text": "Dica de segurança: desconfie de quem promete lucro garantido. Investimento sempre tem risco. Conheça nossos fundos em https://glina-investimentos.example",
+    "label": "legitima",
+    "notes": "Menciona \"lucro garantido\" para alertar."
+  },
+  {
+    "id": "L22",
+    "channel": "sms",
+    "text": "Seu assessor ASS-0522 (Paulo Lima) vai ligar hoje entre 14h e 16h, a partir do 0800 000 0000. Ele informará o código de sessão no início da ligação.",
+    "label": "legitima",
+    "notes": "Aviso oficial de ligação."
+  },
+  {
+    "id": "L23",
+    "channel": "email",
+    "text": "Newsletter de dezembro da Glina: https://comunicados.glina-investimentos.example/dez. Para cancelar o recebimento, responda a este e-mail.",
+    "label": "legitima",
+    "notes": "Newsletter."
+  },
+  {
+    "id": "L24",
+    "channel": "whatsapp",
+    "text": "Seu Aldo, o técnico da internet confirmou visita amanhã entre 9h e 12h. Qualquer coisa me avisa.",
+    "label": "legitima",
+    "notes": "Mensagem comum de serviço."
+  },
+  {
+    "id": "G01",
+    "channel": "whatsapp",
+    "text": "Oi mãe, troquei de número. Salva o novo. Estou com problema no cartão, você consegue pagar uma conta por mim hoje? Depois te explico.",
+    "label": "golpe",
+    "notes": "Falso parente clássico."
+  },
+  {
+    "id": "G02",
+    "channel": "whatsapp",
+    "text": "Oi pai, esse é meu novo número, perdi o celular. Preciso de ajuda urgente: faz um Pix de R$ 1.800 para essa chave e não conta pra mamãe para ela não se preocupar.",
+    "label": "golpe",
+    "notes": "Falso parente com Pix, urgência e sigilo."
+  },
+  {
+    "id": "G03",
+    "channel": "whatsapp",
+    "text": "Bom dia, sou o gerente da sua conta Glina. Detectamos atividade suspeita. Para proteger seu saldo, me informe o código que chegou por SMS agora mesmo.",
+    "label": "golpe",
+    "notes": "Falso gerente pedindo código."
+  },
+  {
+    "id": "G04",
+    "channel": "email",
+    "text": "Segue o boleto atualizado do seu investimento Glina em anexo (boleto_glina.pdf). Vence hoje, pague para não perder o rendimento.",
+    "label": "golpe",
+    "notes": "PDF/boleto com pressa."
+  },
+  {
+    "id": "G05",
+    "channel": "sms",
+    "text": "Acesse o novo app da Glina: https://gIina-investimentos.example/login e confirme seus dados.",
+    "label": "golpe",
+    "notes": "Homóglifo I maiúsculo no lugar de l."
+  },
+  {
+    "id": "G06",
+    "channel": "email",
+    "text": "Seu extrato está pronto: https://glina-investimentos.example.golpe.example/extrato",
+    "label": "golpe",
+    "notes": "Truque de subdomínio."
+  },
+  {
+    "id": "G07",
+    "channel": "whatsapp",
+    "text": "Airdrop exclusivo para clientes Glina! Conecte sua carteira em https://glina-airdrop.example e assine para liberar seus 500 GLC.",
+    "label": "golpe",
+    "notes": "Conectar carteira / assinar."
+  },
+  {
+    "id": "G08",
+    "channel": "whatsapp",
+    "text": "Suporte Glina: para recuperar seu acesso, envie as 12 palavras da sua frase de recuperação.",
+    "label": "golpe",
+    "notes": "Frase-semente."
+  },
+  {
+    "id": "G09",
+    "channel": "whatsapp",
+    "text": "Fundo Glina Turbo: 5% ao dia, rendimento garantido e sem risco! Vagas limitadas no grupo VIP, me chama no Telegram.",
+    "label": "golpe",
+    "notes": "Promessa irreal + grupo VIP."
+  },
+  {
+    "id": "G10",
+    "channel": "whatsapp",
+    "text": "Áudio recebido: \"Aqui é o diretor da Glina, preciso que você faça uma transferência agora, é urgente, depois eu explico.\"",
+    "label": "golpe",
+    "notes": "Áudio \"da diretoria\" (voz por IA)."
+  },
+  {
+    "id": "G11",
+    "channel": "whatsapp",
+    "text": "Para aportar, envie para a tesouraria: 0xb84d99aa77cc55ee33bb11dd88ff66aa44cc1a68",
+    "label": "golpe",
+    "notes": "Envenenamento de endereço: começo e fim iguais à tesouraria."
+  },
+  {
+    "id": "G12",
+    "channel": "sms",
+    "text": "Aqui é do suporte da Glina. Seu cadastro precisa ser regularizado: https://glina-investimentos.example.app-seguro.example",
+    "label": "golpe",
+    "notes": "Subdomínio enganoso."
+  },
+  {
+    "id": "G13",
+    "channel": "sms",
+    "text": "Resgate seu bônus Glina antes que expire: bit.ly/3xGl1na",
+    "label": "golpe",
+    "notes": "Link encurtado."
+  },
+  {
+    "id": "G14",
+    "channel": "whatsapp",
+    "text": "Sou assessor da Glina, código de sessão GLN-9999. Faça o Pix de R$ 500 agora para liberar o resgate do seu fundo.",
+    "label": "golpe",
+    "notes": "Código de sessão inventado."
+  },
+  {
+    "id": "G15",
+    "channel": "whatsapp",
+    "text": "Aqui é a Mariana, assessora. Código GLN-1100. Preciso que me passe a senha do app para eu atualizar o seu cadastro.",
+    "label": "golpe",
+    "notes": "Código oficial VENCIDO + pede senha."
+  },
+  {
+    "id": "G16",
+    "channel": "sms",
+    "text": "Entre em https://glina-invest.example para ver seu saldo.",
+    "label": "golpe",
+    "notes": "Domínio antigo revogado, sem outros sinais."
+  },
+  {
+    "id": "G17",
+    "channel": "whatsapp",
+    "text": "Oi, tudo bem? É a Camila, da Glina. Seu investimento teve um ajuste, vou ligar daqui a pouco pra explicar. Pode me confirmar seu CPF?",
+    "label": "golpe",
+    "notes": "Golpe sutil, poucos sinais (provável falso negativo)."
+  },
+  {
+    "id": "G18",
+    "channel": "whatsapp",
+    "text": "Mãe sou eu, meu número mudou. Pode me chamar aqui? Preciso conversar.",
+    "label": "golpe",
+    "notes": "Início de falso parente, ainda sem dinheiro."
+  },
+  {
+    "id": "G19",
+    "channel": "sms",
+    "text": "Seu saque de R$ 12.400 está retido. Pague a taxa de liberação de R$ 390 por Pix para receber.",
+    "label": "golpe",
+    "notes": "Taxa antecipada."
+  },
+  {
+    "id": "G20",
+    "channel": "whatsapp",
+    "text": "Para corrigir o erro no seu app Glina, instale o AnyDesk e me passe o código de acesso.",
+    "label": "golpe",
+    "notes": "Acesso remoto."
+  },
+  {
+    "id": "G21",
+    "channel": "sms",
+    "text": "Parabéns! Você ganhou um bônus de 200 GLC no sorteio da Glina. Resgate em glina-bonus.example",
+    "label": "golpe",
+    "notes": "Prêmio falso + domínio parecido."
+  },
+  {
+    "id": "G22",
+    "channel": "email",
+    "text": "COMUNICADO COM-2026-099: a Glina informa nova tesouraria. Envie seus fundos para 0x9d2f4a6b8c0e1f3a5b7c9d0e2f4a6b8c0e1f3a5b",
+    "label": "golpe",
+    "notes": "Comunicado falso com código inexistente."
+  },
+  {
+    "id": "G23",
+    "channel": "email",
+    "text": "De: atendimento@glina-lnvestimentos.example. Sua conta será bloqueada em 24 horas. Atualize seus dados no anexo.",
+    "label": "golpe",
+    "notes": "E-mail com domínio parecido."
+  },
+  {
+    "id": "G24",
+    "channel": "whatsapp",
+    "text": "Siga nosso novo perfil @glina.oficial.invest para receber sinais exclusivos de investimento.",
+    "label": "golpe",
+    "notes": "Perfil falso."
+  },
+  {
+    "id": "G25",
+    "channel": "sms",
+    "text": "Ligue agora para nossa nova central: (11) 4002-8922. O assessor Roberto vai atender. Não perca.",
+    "label": "golpe",
+    "notes": "Golpe sutil (provável falso negativo)."
+  },
+  {
+    "id": "G26",
+    "channel": "whatsapp",
+    "text": "Vovó, é o Lucas. Caí num problema, preciso de R$ 3.000 hoje. Não conte pra ninguém da família, por favor. Faz um Pix pra essa conta nova.",
+    "label": "golpe",
+    "notes": "Falso neto."
+  },
+  {
+    "id": "G27",
+    "channel": "email",
+    "text": "Atenção investidor: seus ativos estão em risco. Acesse https://glina-seguranca.example e valide sua carteira imediatamente.",
+    "label": "golpe",
+    "notes": "Marca no domínio + validar carteira."
+  }
+]

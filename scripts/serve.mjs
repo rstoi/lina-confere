@@ -1,0 +1,4 @@
+// Servidor estático local só para testar a demo (127.0.0.1:8080).
+import http from 'node:http'; import { readFile } from 'node:fs/promises'; import path from 'node:path';
+const root = path.resolve(process.argv[2] || 'web'); const T = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.pub': 'text/plain', '.md': 'text/plain; charset=utf-8' };
+http.createServer(async (q, s) => { let p = decodeURIComponent(new URL(q.url, 'http://x').pathname); if (p.endsWith('/')) p += 'index.html'; const f = path.join(root, p); if (!f.startsWith(root)) { s.writeHead(403); return s.end(); } try { const b = await readFile(f); s.writeHead(200, { 'Content-Type': T[path.extname(f)] || 'application/octet-stream' }); s.end(b); } catch { s.writeHead(404); s.end('404'); } }).listen(8080, '127.0.0.1', () => console.log('http://127.0.0.1:8080'));

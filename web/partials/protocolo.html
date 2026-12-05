@@ -1,0 +1,62 @@
+<div class="hero">
+  <img src="img/lina-explicando.png" alt="Lina explicando" class="hero-lina">
+  <div class="hero-text">
+    <h1>Protocolo “Confere, Lina”: três jeitos de checar em 10 segundos</h1>
+    <p>Feito para quem é o alvo preferido das quadrilhas: pessoas idosas e investidores iniciantes. Regras curtas, que cabem num ímã de geladeira.</p>
+  </div>
+</div>
+
+<div class="card">
+  <h2>As 3 regras de ouro (para imprimir e colar na geladeira)</h2>
+  <ol class="steps" style="font-size:1.1rem">
+    <li><b>A Glina nunca pede</b> senha, código do SMS, frase da carteira, Pix para “liberar” investimento ou que você “assine para receber”.</li>
+    <li><b>Recebeu? Confere.</b> Cole o link, telefone, carteira ou código na Lina. Só é oficial o que está no <b>registro assinado</b>.</li>
+    <li><b>Pressa e segredo = golpe.</b> Desligue, fale com seu contato de confiança e ligue para o número que está <b>dentro do app oficial</b>.</li>
+  </ol>
+</div>
+
+<div class="card">
+  <h2>Como o investidor confere (10 segundos)</h2>
+  <table>
+    <tr><th>Situação</th><th>Como conferir</th><th>O que a Lina responde</th></tr>
+    <tr><td>📞 Alguém liga dizendo ser seu assessor</td><td><b>Código de sessão:</b> peça o código falado (ex.: <code>GLN-4821</code>). O assessor real gera o código no sistema da Glina; ele vale poucos minutos e aparece no registro assinado.</td><td>“Oficial — código válido até 14h32, assessor Carla (ID A-102)” ou “Não reconhecido / vencido”.</td></tr>
+    <tr><td>🔗 Link no WhatsApp, SMS ou e-mail</td><td>Cole o link. A Lina compara com os domínios oficiais e detecta imitações (<code>gIina</code> com i maiúsculo, <code>rn</code> no lugar de <code>m</code>, subdomínios enganosos).</td><td>“Oficial”, “Não reconhecido neste registro” ou “Pare! Imita <code>glina-investimentos.example</code>”.</td></tr>
+    <tr><td>💼 “Deposite nesta carteira”</td><td>Cole o endereço. A Lina compara com as carteiras e contratos oficiais e detecta <b>envenenamento de endereço</b> (mesmo começo e fim, meio diferente).</td><td>“Carteira oficial do fundo” ou “Pare! Parecida com a oficial, mas diferente”.</td></tr>
+    <tr><td>📄 Comunicado, PDF ou áudio “da diretoria”</td><td><b>Comunicado assinado:</b> todo comunicado oficial tem um código (ex.: <code>COM-2026-014</code>) e assinatura digital. Cole o código ou o texto.</td><td>“Comunicado autêntico e sem alteração” ou “Não confere com nenhum comunicado oficial”.</td></tr>
+    <tr><td>✍️ A carteira pede para “assinar” ou “aprovar”</td><td>Aba <b>Antes de assinar</b>: a Lina traduz o que sai da carteira, para quem, e mostra saldo/permissões antes e depois.</td><td>Risco <b>baixo / atenção / perigo</b> com o porquê, em uma frase.</td></tr>
+  </table>
+  <p class="small muted"><b>Selo “Isto é oficial?”:</b> páginas e e-mails oficiais exibem um selo que leva para esta verificação com o item já preenchido — o selo em si não vale nada (pode ser copiado); vale a conferência no registro assinado.</p>
+</div>
+
+<div class="card">
+  <h2>O que a Lina consegue concluir — e onde ela admite incerteza</h2>
+  <ul>
+    <li><b>Oficial</b> = corresponde a um item do registro assinado, dentro da validade. <i>Não</i> significa que qualquer investimento seja seguro.</li>
+    <li><b>Não reconhecido</b> = não está na lista. <i>Não</i> é “golpe comprovado”: a orientação é confirmar pelo canal oficial.</li>
+    <li><b>Revogado</b> = já foi oficial e deixou de ser (ex.: domínio antigo, assessor desligado). Tratar como perigoso.</li>
+    <li><b>Não consigo confirmar</b> = a assinatura da lista não confere ou a lista venceu. A Lina <b>não emite selo</b> nesse caso — nem verde, nem vermelho. Teste isso na aba “Registro e sobre”.</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h2>Roteiro da empresa: os primeiros 30 minutos de um golpe</h2>
+  <p>Simulação de mesa (tabletop). Papéis fictícios. <b>Nenhuma mensagem real é enviada durante a simulação.</b></p>
+  <ol class="timeline">
+    <li><span class="t">0–5 min · Detectar e acionar</span><br>Gatilhos: alerta da Lina (picos de consultas “Pare!” sobre o mesmo domínio/carteira), denúncia no SAC, alerta do monitoramento do sistema. <b>Responsável:</b> plantonista de segurança (incident commander) abre o incidente, define severidade e chama comunicação + jurídico + atendimento.</li>
+    <li><span class="t">5–10 min · Preservar evidência</span><br>Salvar prints, cabeçalhos de e-mail, URLs, hashes dos PDFs/áudios, endereços de carteira e horários — em pasta com acesso controlado. <b>Não</b> gravar senhas, tokens ou documentos pessoais em logs (OWASP Logging).</li>
+    <li><span class="t">10–15 min · Conter</span><br>Publicar nova versão do <b>registro assinado</b> com o item afetado em <code>revoked</code> (ex.: assessor cujo WhatsApp foi clonado) e o domínio falso na lista de imitações conhecidas. A validade curta da lista faz todos os aparelhos buscarem a versão nova. Se o incidente for no sistema: bloquear contas/IPs, girar segredos, pausar a rotina que grava na blockchain.</li>
+    <li><span class="t">15–20 min · Avisar investidores</span><br>Comunicado <b>assinado</b> (código <code>COM-…</code>) no app, site e e-mail: o que está acontecendo, o que a Glina nunca pede, como conferir na Lina. Para clientes 60+ do segmento afetado: <b>ligação ativa</b> do atendimento, roteiro curto e calmo.</li>
+    <li><span class="t">20–25 min · Derrubar o golpe</span><br>Pedir derrubada do domínio/perfil falso (registrador, plataforma, provedor), reportar carteira golpista às exchanges/analíticas, notificar CERT.br e, se houver vítima, orientar B.O. e contato com o banco (MED do Pix).</li>
+    <li><span class="t">25–30 min · Atender vítimas e registrar</span><br>Canal prioritário para quem já pagou ou assinou: revogar permissões da carteira, registrar linha do tempo, decidir próximos passos e agendar revisão pós-incidente (o que a Lina, o registro e o sistema deveriam ter pego antes).</li>
+  </ol>
+</div>
+
+<div class="card">
+  <h2>Como o registro assinado funciona (técnico)</h2>
+  <ol class="steps">
+    <li>A Glina mantém a lista de canais oficiais: domínios, telefones, e-mails, perfis, IDs de assessores, carteiras e contratos, códigos de sessão ativos e comunicados.</li>
+    <li>A lista recebe <b>versão</b>, <b>data de emissão</b>, <b>validade curta</b> e uma lista de <b>revogados</b>, e é assinada com <b>Ed25519</b> (chave privada fora do código, fora do repositório).</li>
+    <li>A Lina, no aparelho da pessoa, confere a assinatura com a <b>chave pública</b> fixa antes de usar qualquer dado. Assinatura inválida ou lista vencida ⇒ “não consigo confirmar”.</li>
+    <li>No nível avançado, o hash de cada versão da lista pode ser ancorado em rede de teste, criando um histórico público e auditável das versões.</li>
+  </ol>
+</div>

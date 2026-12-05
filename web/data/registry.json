@@ -1,0 +1,170 @@
+{
+  "payload": {
+    "version": "2026-12-04.1",
+    "issuedAt": "2026-12-04T01:34:25.525Z",
+    "validUntil": "2027-06-03T01:34:25.525Z",
+    "issuer": "Glina Investimentos (FICTÍCIA - Hacklab Glina 2026)",
+    "brands": [
+      "glina"
+    ],
+    "entries": [
+      {
+        "type": "domain",
+        "value": "glina-investimentos.example",
+        "label": "Site oficial da Glina",
+        "includeSubdomains": true
+      },
+      {
+        "type": "domain",
+        "value": "app.glina-investimentos.example",
+        "label": "Aplicativo web da Glina"
+      },
+      {
+        "type": "domain",
+        "value": "comunicados.glina-investimentos.example",
+        "label": "Comunicados oficiais"
+      },
+      {
+        "type": "phone",
+        "value": "0800 000 0000",
+        "label": "Central de atendimento da Glina"
+      },
+      {
+        "type": "phone",
+        "value": "0800 000 0001",
+        "label": "Ouvidoria da Glina"
+      },
+      {
+        "type": "email",
+        "value": "atendimento@glina-investimentos.example",
+        "label": "E-mail de atendimento"
+      },
+      {
+        "type": "email",
+        "value": "comunicados@comunicados.glina-investimentos.example",
+        "label": "E-mail de comunicados"
+      },
+      {
+        "type": "handle",
+        "value": "@glina.oficial",
+        "label": "Perfil oficial (Instagram)"
+      },
+      {
+        "type": "handle",
+        "value": "@glina.investimentos",
+        "label": "Perfil oficial (Telegram/X)"
+      },
+      {
+        "type": "assessor",
+        "value": "ASS-0417",
+        "label": "Assessora Mariana Souza (fictícia)"
+      },
+      {
+        "type": "assessor",
+        "value": "ASS-0522",
+        "label": "Assessor Paulo Lima (fictício)"
+      },
+      {
+        "type": "wallet",
+        "value": "0x7f3a9c21d4b8e605a1f2c93b47d0e8a65b12c4f9",
+        "label": "Contrato do token GLC",
+        "role": "token"
+      },
+      {
+        "type": "wallet",
+        "value": "0x3c9e51b7a02d8f46e1c7b95a30f4d28e6a17b0cd",
+        "label": "Cofre (vault) do fundo Glina",
+        "role": "vault"
+      },
+      {
+        "type": "wallet",
+        "value": "0xb84d20e6f1a97c35d02e8b6140a9c7f3e5d21a68",
+        "label": "Tesouraria da Glina",
+        "role": "treasury"
+      },
+      {
+        "type": "session",
+        "value": "GLN-4821",
+        "label": "Sessão de atendimento (assessora ASS-0417)",
+        "assessor": "ASS-0417",
+        "validUntil": "2027-02-03T01:34:25.525Z"
+      },
+      {
+        "type": "session",
+        "value": "GLN-7305",
+        "label": "Sessão de atendimento (assessor ASS-0522)",
+        "assessor": "ASS-0522",
+        "validUntil": "2027-02-03T01:34:25.525Z"
+      },
+      {
+        "type": "session",
+        "value": "GLN-1100",
+        "label": "Sessão de atendimento antiga",
+        "assessor": "ASS-0417",
+        "validUntil": "2026-12-03T01:34:25.525Z"
+      },
+      {
+        "type": "notice",
+        "value": "COM-2026-014",
+        "label": "Glina nunca pede senha, código ou frase de recuperação",
+        "hash": "4d53b52a7ddf9fa9202db503539b154116f80980a172089afac960b0149e7bc7",
+        "issuedAt": "2026-10-05"
+      },
+      {
+        "type": "notice",
+        "value": "COM-2026-021",
+        "label": "Mudança do site oficial",
+        "hash": "db864636bbdc65d6f6c6d96da13eb1c77d2e4a76dc278fe297b700f66eb4d1d5",
+        "issuedAt": "2026-11-02"
+      },
+      {
+        "type": "notice",
+        "value": "COM-2026-027",
+        "label": "Como confirmar um assessor por telefone",
+        "hash": "bde75dce4e86a34ae2a551f29b14b7b6599f7a3fa4b11ad122304cd7ac499ed3",
+        "issuedAt": "2026-11-18"
+      },
+      {
+        "type": "notice",
+        "value": "COM-2026-031",
+        "label": "Carteiras oficiais da Glina",
+        "hash": "13aa1a3207540998d50f139fb5ad304aa531a9b7be30b68580d3014eadcc7a39",
+        "issuedAt": "2026-11-25"
+      }
+    ],
+    "revoked": [
+      {
+        "type": "domain",
+        "value": "glina-invest.example",
+        "reason": "Endereço antigo, desativado em novembro de 2026.",
+        "revokedAt": "2026-11-01T00:00:00.000Z"
+      },
+      {
+        "type": "assessor",
+        "value": "ASS-0099",
+        "reason": "Este assessor deixou a Glina e não atende mais clientes.",
+        "revokedAt": "2026-09-15T00:00:00.000Z"
+      },
+      {
+        "type": "phone",
+        "value": "0800 000 0099",
+        "reason": "Telefone antigo, desativado.",
+        "revokedAt": "2026-08-01T00:00:00.000Z"
+      },
+      {
+        "type": "wallet",
+        "value": "0x1e6a4c9b30d7f852a4e1c0b96d3f7285ab04e7d1",
+        "reason": "Tesouraria antiga, substituída por segurança.",
+        "revokedAt": "2026-10-20T00:00:00.000Z"
+      },
+      {
+        "type": "handle",
+        "value": "@glina_oficial_",
+        "reason": "Perfil removido; a Glina não usa mais este nome.",
+        "revokedAt": "2026-10-01T00:00:00.000Z"
+      }
+    ]
+  },
+  "signature": "82be6bc310e483f7fd4f31022a3268ddc997f92b42f2cada6ddc703ae5a8aa671afcf7dc9ecc9bf62f08391b05052327ac275d0fac27e9aa1a1465d9ef552a0c",
+  "keyId": "a590c0ed3f2d83e5"
+}

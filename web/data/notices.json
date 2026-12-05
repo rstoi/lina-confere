@@ -1,0 +1,40 @@
+{
+  "notices": [
+    {
+      "id": "COM-2026-014",
+      "title": "Glina nunca pede senha, código ou frase de recuperação",
+      "issuedAt": "2026-10-05",
+      "text": "A Glina Investimentos informa: nenhum assessor, gerente ou atendente da Glina pede sua senha, o código que chega por SMS, ou a frase de recuperação da sua carteira. Se alguém pedir, encerre a conversa e ligue para 0800 000 0000.",
+      "textHash": "4d53b52a7ddf9fa9202db503539b154116f80980a172089afac960b0149e7bc7",
+      "signature": "4090b6e1aa4811a3e664431cc17d4ab2169ba3cb498d55459278d30b019dab3844f6c8de8d3b872fa1b6090d4f356d9dc7aff2f16165405c30f0a70dac1d570d",
+      "keyId": "a590c0ed3f2d83e5"
+    },
+    {
+      "id": "COM-2026-021",
+      "title": "Mudança do site oficial",
+      "issuedAt": "2026-11-02",
+      "text": "A partir de 1 de novembro, o site oficial da Glina passa a ser glina-investimentos.example. O endereço antigo, glina-invest.example, foi desativado e não deve mais ser usado.",
+      "textHash": "db864636bbdc65d6f6c6d96da13eb1c77d2e4a76dc278fe297b700f66eb4d1d5",
+      "signature": "ecaede3885784aa94a7da12b050ac0868eec407bd2b78cce853b04e656e54f7d4e1165ac98cdb5a1330429d7663aece735a0b5b053f8dff2c4b6b6d1ac974205",
+      "keyId": "a590c0ed3f2d83e5"
+    },
+    {
+      "id": "COM-2026-027",
+      "title": "Como confirmar um assessor por telefone",
+      "issuedAt": "2026-11-18",
+      "text": "Para sua segurança, todo assessor da Glina informa um código de sessão no formato GLN-0000 durante a ligação. Confira o código no verificador antes de qualquer decisão. Nenhum assessor pede transferência por Pix durante a chamada.",
+      "textHash": "bde75dce4e86a34ae2a551f29b14b7b6599f7a3fa4b11ad122304cd7ac499ed3",
+      "signature": "607d4cb893e1b50fe5f7b352568d98c29dffd528698b19e830fa9acf6399ed47c07d2581283f6b33fa0364d76495b9244d729c2661a95c91def3a0203d0baa00",
+      "keyId": "a590c0ed3f2d83e5"
+    },
+    {
+      "id": "COM-2026-031",
+      "title": "Carteiras oficiais da Glina",
+      "issuedAt": "2026-11-25",
+      "text": "As únicas carteiras oficiais da Glina são a do contrato do token GLC, a do cofre do fundo e a da tesouraria, todas listadas no registro assinado. Confira o endereço completo, não apenas o começo e o fim.",
+      "textHash": "13aa1a3207540998d50f139fb5ad304aa531a9b7be30b68580d3014eadcc7a39",
+      "signature": "d03f9bda1856c1be5afc58221ab3155f2342c32edf120d64cffdeae1b03990a99f9092bf2a0526077a9e8791fdfa468830cdaf31c64618b37ccfd1e419fb5501",
+      "keyId": "a590c0ed3f2d83e5"
+    }
+  ]
+}
