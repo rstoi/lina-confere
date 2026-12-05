@@ -12,20 +12,20 @@ const PET = '#0f4c5c', PET2 = '#0b3a46', LAR = '#c4622d', BEGE = '#f6efe6';
 
 const scenes = [
   { card: 'title', d: 8, cap: 'Oi! Eu sou a Lina. Antes de clicar, de pagar ou de assinar… pergunta pra Lina.' },
-  { card: 'problem', d: 13, cap: 'Golpistas miram quem mais confia: pessoas idosas e investidores iniciantes. E ninguém consegue conferir o que é oficial.' },
-  { img: 's1', y0: 0, y1: 120, d: 8, tag: '1 · Isto é oficial?', cap: 'Cole uma mensagem, link, telefone, carteira ou código. A Lina confere em milissegundos — no seu aparelho.' },
-  { img: 's2', y0: 400, y1: 860, d: 15, tag: 'Golpe do falso parente', cap: '“Oi mãe, troquei de número… me faz um Pix? Não conta pro pai.” → Pare! A Lina mostra os sinais e o que fazer agora.' },
-  { img: 's3', y0: 400, y1: 820, d: 11, tag: 'Domínio imitador', cap: 'gIina-investimentos.example — um “I” maiúsculo no lugar do “l”. A Lina compara com o registro oficial ASSINADO e pega a imitação.' },
-  { img: 's4', y0: 420, y1: 700, d: 9, tag: 'Código de sessão', cap: 'O assessor de verdade fala um código que vale minutos. Código no registro assinado = oficial. Vencido ou inventado = desligue.' },
-  { img: 's5', y0: 300, y1: 1250, d: 14, tag: '2 · Antes de assinar', cap: 'A carteira mostra códigos. A Lina traduz: “essa carteira poderá gastar TODO o seu saldo, sem limite”. E simula o antes e o depois.' },
-  { img: 's6', y0: 150, y1: 1850, d: 12, tag: '3 · Protocolo e 30 minutos', cap: 'Três jeitos de checar em 10 segundos — e um roteiro para a empresa nos primeiros 30 minutos de um golpe: revogar, avisar, derrubar.' },
-  { img: 's7', y0: 150, y1: 1450, d: 14, tag: '4 · Laboratório de segurança', cap: 'Quem escreve na blockchain é um servidor comum. Invadimos a NOSSA cópia com 8 falhas, corrigimos e provamos com testes automáticos.' },
-  { img: 's8n', y0: 150, y1: 1750, d: 13, tag: '5 · Como medimos', cap: 'Medimos ao vivo, com os erros à mostra e o intervalo de confiança de cada número. Cinco frentes melhoraram a Lina até não haver mais ganho.' },
+  { card: 'problem', d: 12, cap: 'Golpistas miram quem mais confia: pessoas idosas e investidores iniciantes. E ninguém consegue conferir o que é oficial.' },
+  { img: 'n1', y0: 0, y1: 0, d: 9, tag: '1 · Isto é oficial?', cap: 'Telas simples, passo a passo 1-2-3, e a Lina como assistente. Cole a mensagem: ela confere em milissegundos, no seu aparelho.' },
+  { img: 'n2', y0: 0, y1: 0, d: 13, tag: 'Golpe do falso parente', cap: '“Oi mãe, troquei de número… me faz um Pix? Não conta pro pai.” → Pare! Uma ação principal, três passos e os detalhes só se você quiser.' },
+  { img: 's3', y0: 400, y1: 820, d: 10, tag: 'Domínio imitador', cap: 'gIina-investimentos.example — um “I” maiúsculo no lugar do “l”. A Lina compara com o registro oficial ASSINADO e pega a imitação.' },
+  { img: 's4', y0: 420, y1: 700, d: 8, tag: 'Código de sessão', cap: 'O assessor de verdade fala um código que vale minutos. Código no registro assinado = oficial. Vencido ou inventado = desligue.' },
+  { img: 'f1', y0: 0, y1: 0, d: 13, tag: '2 · Família', cap: 'Em vez de repassar no WhatsApp, a família traz a mensagem para o mural. A Lina pinta pelo risco, agrupa o que está circulando e o neto conselheiro dá o parecer.' },
+  { img: 'f2', y0: 0, y1: 0, d: 12, tag: 'Conversa de grupo do WhatsApp', cap: 'Exporte o grupo e a Lina lê no aparelho: acha golpes, links e arquivos disfarçados, como .pdf.apk, e DESCARTA a conversa pessoal. Nomes viram “Participante”.' },
+  { img: 'f3', y0: 0, y1: 0, d: 8, tag: 'Convite por link', cap: 'Um link para filhos e netos entrarem na família com um toque. Leva só nomes e papéis, nunca as mensagens.' },
+  { img: 's5', y0: 300, y1: 1250, d: 13, tag: '3 · Antes de assinar', cap: 'A carteira mostra códigos. A Lina traduz: “essa carteira poderá gastar TODO o seu saldo, sem limite”. E simula o antes e o depois.' },
+  { img: 's7', y0: 150, y1: 1450, d: 13, tag: '4 · Laboratório de segurança', cap: 'Quem escreve na blockchain é um servidor comum. Invadimos a NOSSA cópia com 8 falhas, corrigimos e provamos com testes automáticos.' },
+  { img: 's8n', y0: 150, y1: 1750, d: 12, tag: '5 · Como medimos', cap: 'Medimos ao vivo, com os erros à mostra e o intervalo de confiança de cada número.' },
   { card: 'numbers', d: 12, cap: 'Com mensagens de outros autores, que nunca vimos: cerca de 98% dos golpes ficam vermelhos. E mostramos o custo: 2 a 3% de alarme falso.' },
-  { img: 's9n', y0: 120, y1: 2900, d: 15, tag: '6 · Rede Lina', cap: 'Rede colaborativa com consentimento: alertas anônimos, melhorias assinadas por 2 de 3 mantenedores e um relatório semanal: você melhorou ou piorou?' },
-  { img: 's12', y0: 0, y1: 0, d: 10, tag: 'Treino de golpe simulado', cap: 'Com consentimento, iscas realistas de treino terminam num alerta: “se fosse golpe, você poderia ter perdido…”, com casos reais noticiados.' },
-  { img: 's10', y0: 0, y1: 500, d: 9, tag: 'Selo “Isto é oficial?”', cap: 'O golpista pode copiar o selo — mas o selo leva à Lina, e a Lina confere tudo no registro assinado.' },
-  { card: 'end', d: 11, cap: 'Confiança verificável é o produto. Funciona hoje, no navegador, sem instalar nada. Antes de clicar, pergunta pra Lina!' },
+  { img: 's9n', y0: 120, y1: 2900, d: 13, tag: '6 · Rede Lina', cap: 'Rede colaborativa com consentimento: alertas anônimos, melhorias assinadas por 2 de 3 mantenedores e treinos de golpe simulado.' },
+  { card: 'end', d: 10, cap: 'Confiança verificável é o produto. Funciona hoje, no navegador, sem instalar nada. Antes de clicar, pergunta pra Lina!' },
 ];
 
 function wrap(text, x, y, maxW, lh) {
@@ -81,7 +81,7 @@ function card(kind, p) {
 
 const R = {};
 async function load() {
-  for (const k of ['s1', 's2', 's3', 's4', 's5', 's6', 's7', 's8n', 's9n', 's10', 's12']) R[k] = await img(S + k + '.png');
+  for (const k of ['n1', 'n2', 's3', 's4', 'f1', 'f2', 'f3', 's5', 's7', 's8n', 's9n']) R[k] = await img(S + k + '.png');
   R.face = await img(L + 'lina-rosto.png'); R.ola = await img(L + 'lina-ola.png'); R.pensando = await img(L + 'lina-pensando.png'); R.comemorando = await img(L + 'lina-comemorando.png');
 }
 function frameAt(t) {
