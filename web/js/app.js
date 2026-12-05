@@ -5,22 +5,23 @@ import { decodeTransaction, explainForSenior } from './decoder.js';
 import { combine as combineCore } from './core.js';
 import { initSaturacao } from './saturacao-ui.js';
 import { registrar } from './comportamento-ui.js';
-const combine = (text) => combineCore(text, state.loaded);
+const combine = (text) => combineCore(text, state.loaded, { reforcado: state.reforcado, modelo: state.modelo });
 
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const getJSON = async (p) => { const r = await fetch(p, { cache: 'no-store' }); if (!r.ok) throw new Error(p + ' ' + r.status); return r.json(); };
 const getText = async (p) => { const r = await fetch(p, { cache: 'no-store' }); if (!r.ok) throw new Error(p + ' ' + r.status); return r.text(); };
 
-const state = { pub: null, registries: {}, mode: 'valido', loaded: null, messages: [], txs: [], senior: false, voice: false };
+const state = { pub: null, registries: {}, mode: 'valido', loaded: null, messages: [], txs: [], senior: false, voice: false, reforcado: false, modelo: null };
 
 /* ---------- preferências ---------- */
 function applyPrefs() {
   document.body.classList.toggle('senior', state.senior);
   $('#seniorToggle').setAttribute('aria-pressed', String(state.senior));
   $('#voiceToggle').setAttribute('aria-pressed', String(state.voice));
+  const rf = document.getElementById('reforcoToggle'); if (rf) rf.setAttribute('aria-pressed', String(state.reforcado));
 }
-function savePrefs() { try { localStorage.setItem('lina-prefs', JSON.stringify({ senior: state.senior, voice: state.voice })); } catch {} }
+function savePrefs() { try { localStorage.setItem('lina-prefs', JSON.stringify({ senior: state.senior, voice: state.voice, reforcado: state.reforcado })); } catch {} }
 function loadPrefs() { try { Object.assign(state, JSON.parse(localStorage.getItem('lina-prefs') || '{}')); } catch {} }
 
 function speak(text) {
@@ -273,6 +274,16 @@ async function boot() {
   loadPrefs(); applyPrefs();
   $('#seniorToggle').onclick = () => { state.senior = !state.senior; if (state.senior) state.voice = true; applyPrefs(); savePrefs(); };
   $('#voiceToggle').onclick = () => { state.voice = !state.voice; applyPrefs(); savePrefs(); if (!state.voice) speechSynthesis?.cancel(); };
+  fetch('data/modelo.json').then((r) => (r.ok ? r.json() : null)).then((m) => { state.modelo = m; }).catch(() => {});
+  const rf = document.getElementById('reforcoToggle');
+  if (rf) rf.onclick = () => {
+    state.reforcado = !state.reforcado; applyPrefs(); savePrefs();
+    const t = $('#confereInput')?.value; if (t && t.trim()) renderConfere(t);
+    const n = document.createElement('div'); n.setAttribute('role', 'status'); n.className = 'small';
+    n.style.cssText = 'position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--card);color:var(--ink);border:1px solid currentColor;border-radius:10px;padding:10px 14px;max-width:520px;z-index:50';
+    n.textContent = state.reforcado ? 'Proteção reforçada LIGADA: a Lina pega mais golpes escritos de jeitos novos, mas vai dar mais alarme falso (cerca de 3 em cada 100 mensagens normais).' : 'Proteção reforçada desligada: só as regras da Lina, sem alarme falso nos nossos testes.';
+    document.body.appendChild(n); setTimeout(() => n.remove(), 5000);
+  };
   document.querySelectorAll('.tabs button').forEach((b) => (b.onclick = () => showTab(b.dataset.tab)));
   const tr = trusted(); if (tr) { $('#trustName').value = tr.name; $('#trustPhone').value = tr.phone; $('#trustInfo').textContent = `Salvo: ${tr.name}.`; }
   $('#trustSave').onclick = () => { const v = { name: $('#trustName').value.trim(), phone: $('#trustPhone').value.trim() }; if (!v.name) return; localStorage.setItem('lina-trust', JSON.stringify(v)); $('#trustInfo').textContent = `Salvo: ${v.name}. A Lina vai sugerir ligar para essa pessoa quando algo parecer golpe.`; };

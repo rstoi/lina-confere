@@ -1,13 +1,19 @@
 // Núcleo da decisão da Lina (compartilhado pela demo, pelos slides e pelos testes).
 import { verifyItem } from './verifier.js';
 import { analyzeMessage } from './heuristics.js';
+import { probGolpe } from './modelo.js';
+
+// Proteção reforçada (opcional, ligada pela pessoa ou pela família): um detector estatístico extra que pega mais golpes
+// escritos de jeitos novos, ao custo de mais alarme falso. Medido num lote inédito: 99,3% de proteção, 3,5% de alarme falso
+// (modo padrão: 95,8% e 0%). Ver docs/SATURACAO.md.
+export const LIMIAR_REFORCADO = 0.7;
 
 export function looksLikeSingleItem(text) {
   const t = text.trim();
   return t.length < 120 && !/\s{1,}\S+\s+\S+\s+\S+/.test(t); // até ~3 palavras
 }
 
-export function combine(text, loaded) {
+export function combine(text, loaded, opts = {}) {
 
   const single = looksLikeSingleItem(text);
   const h = analyzeMessage(text, loaded);
@@ -46,5 +52,15 @@ export function combine(text, loaded) {
     title = 'Sem sinais fortes de golpe.'; lead = 'Mesmo assim, confirme sempre pelos canais oficiais.';
   }
   if (allOfficial && h.risk !== 'baixo' && level !== 'bad') { level = 'warn'; title = 'Canal oficial, mas com pedido estranho.'; lead = 'O canal consta no registro, mas a mensagem tem sinais de pressão. Confirme ligando para o número oficial.'; }
-  return { level, title, lead, pose, h, items, loaded };
+  let reforcado = null;
+  if (opts.reforcado && opts.modelo && level !== 'bad' && !allOfficial) {
+    const p = probGolpe(text, opts.modelo);
+    if (p != null && p > (opts.limiar ?? LIMIAR_REFORCADO)) {
+      reforcado = { p };
+      level = 'bad'; pose = 'lina-alerta.png';
+      title = 'Pare! A proteção reforçada achou cara de golpe.';
+      lead = 'O jeito como esta mensagem foi escrita se parece muito com golpes conhecidos. Pode ser alarme falso (acontece com cerca de 3 em cada 100 mensagens normais), então não precisa entrar em pânico: só não pague, não clique e não passe dados antes de confirmar pelo canal oficial ou com alguém de confiança.';
+    }
+  }
+  return { level, title, lead, pose, h, items, loaded, reforcado };
 }

@@ -78,3 +78,28 @@ O honeypot do laboratório (`lab/app.mjs`) tem níveis (`honeyLevel`). Cada roda
 **Limites**
 - O atacante "baixo e lento", que usa uma senha roubada e só faz o que um usuário normal faria, nunca toca isca nenhuma. Ele é 1 dos 13 perfis. Sem ele, a captura fica em 98–100%. Contra ele valem segundo fator e aviso de novo acesso.
 - Iscas e atacantes foram escritos pela mesma equipe. Um invasor que conheça as iscas pode evitá-las, então convém trocá-las de tempos em tempos.
+
+## Proteção reforçada: o custo de chegar a 99% (05/12)
+Nas rodadas 11 a 15, as regras ficaram em 96–97% de proteção em frases inéditas. "Proteção" aqui é a parte dos golpes com pedido (dinheiro, senha, link ou acesso) que recebe vermelho. Para ir além, treinamos um segundo detector, uma regressão logística sobre palavras e pares de palavras (`web/js/modelo.js`, `scripts/synth/modelo-treino.mjs`).
+
+**Como medimos:**
+- **Treino:** só lotes de treino e o banco de paráfrases.
+- **Validação:** o limiar e a regularização foram escolhidos no lote 16002.
+- **Teste:** uma única medida no lote 16003, com 6.000 mensagens nunca usadas.
+
+| Configuração (lote de teste 16003) | Proteção | Alarme falso |
+|---|---|---|
+| Padrão (só regras) | 95,8% | **0%** |
+| Proteção reforçada (regras OU modelo > 0,7) | **99,27%** | 3,47% |
+
+Curva medida na validação:
+
+| Proteção | Alarme falso |
+|---|---|
+| ~97% | 0,2% |
+| ~98% | 1,4% |
+| ~99% | 3,5–5% |
+
+- **Conclusão:** com 0% de alarme falso não conseguimos passar de 96–97% em frases inéditas. Por isso a proteção reforçada é uma escolha da pessoa ou da família (botão 🛡️ no topo da demo), com o custo explicado na tela. Ela pode servir, por exemplo, para quem já caiu em golpe.
+- **Exceção:** canais oficiais do registro nunca viram vermelho só pelo modelo.
+- **Teste:** `tests/modelo.test.mjs`.
