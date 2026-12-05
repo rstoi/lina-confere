@@ -117,3 +117,19 @@ Treinamos o modelo com mais dados: 40 sementes de treino, cerca de 118 mil mensa
 - **Desligar:** a pessoa pode desligar a proteção reforçada no botão 🛡️ e ficar só com as regras.
 - **Testes:** `tests/modelo.test.mjs` exige pelo menos 99% de proteção e no máximo 1% de alarme falso no lote 16004.
 - **Limite:** o modelo e o gerador foram feitos pelo mesmo time. Em mensagens reais de golpistas o desempenho pode ser menor, e só dados reais diriam quanto.
+
+#### Robustez: seis lotes de teste inéditos
+Medimos o mesmo modelo e o mesmo limiar, sem nenhuma mudança, em mais cinco lotes nunca usados. Cada lote tem 6.000 mensagens, 36 mil no total.
+
+| Lote | Proteção | Alarme falso |
+|---|---|---|
+| 16004 | 99,27% | 0,63% |
+| 16005 | 99,27% | 0,87% |
+| 16006 | 98,96% | 0,43% |
+| 16007 | 99,37% | 1,07% |
+| 16008 | 99,06% | 1,00% |
+| 16009 | 98,89% | 1,03% |
+| **Média** | **99,14%** | **0,84%** |
+
+- **Lotes abaixo de 99%:** dois dos seis ficaram um pouco abaixo (98,9% e 99,0%). A média passa de 99%.
+- **O que os lotes medem:** os seis vêm do mesmo conjunto de modelos de frase reservados (pacote 15), com sorteios e combinações de evasão diferentes. Medem a variação entre amostras, não golpes de um estilo totalmente novo.
