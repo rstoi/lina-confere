@@ -254,7 +254,7 @@ async function initMedidas() {
   ${errors.length ? `<ul class="signals">${errors.map((e) => `<li><b>${esc(e.tipo)}</b> · <span class="small">${esc(e.m.id)} (${esc(e.m.channel || '')})</span><br><span class="small">“${esc(e.m.text.slice(0, 220))}”</span><br><span class="small muted">Lina: ${esc(e.c.title)} · ${esc(e.m.notes || '')}</span><br><span class="small"><b>Consequência:</b> ${e.tipo.startsWith('Alarme') ? 'a pessoa liga para o canal oficial e confirma — custo: alguns minutos.' : 'a pessoa recebe amarelo (“não reconhecido, confirme pelo canal oficial”) em vez de vermelho; ainda é orientada a não agir antes de confirmar.'}</span></li>`).join('')}</ul>` : '<p>Nenhum erro neste conjunto — o que provavelmente significa que o conjunto é pequeno. Veja as limitações.</p>'}
   ${txErr.length ? `<p class="small">Transações fora do esperado: ${txErr.map(esc).join('; ')}</p>` : ''}</div>
   <p class="small muted">Conjunto: ${state.messages.length} mensagens fictícias escritas pelo time (${tp.golpe} golpes, ${tp.legit} legítimas), incluindo legítimas com tom urgente para medir alarme falso. É um conjunto pequeno: os números mostram o comportamento, não uma taxa de acerto garantida no mundo real.</p>
-  <p class="small">Estes números são <b>só das regras</b>. Com a <b>proteção reforçada</b> (🛡️, ligada por padrão, detector estatístico extra), neste conjunto o vermelho sobe para 26 de 27 golpes, ainda sem alarme falso; em seis lotes inéditos (36 mil mensagens), 99,1% dos golpes com pedido ficam vermelhos em média, com 0,8% de alarme falso. <a href="https://github.com/rstoi/lina-confere/blob/main/docs/SATURACAO.md">Como medimos</a>.</p>`;
+  <p class="small">Estes números são <b>só das regras</b>. Com a <b>proteção reforçada</b> (🛡️, ligada por padrão, detector estatístico extra), neste conjunto o vermelho sobe para 26 de 27 golpes, ainda sem alarme falso; em seis lotes inéditos (36 mil mensagens), de 99,4% a 99,7% dos golpes com pedido ficam vermelhos, com 1,1–1,3% de alarme falso. <a href="https://github.com/rstoi/lina-confere/blob/main/docs/SATURACAO.md">Como medimos</a>.</p>`;
 }
 
 /* ---------- 3 e 6: conteúdo estático ---------- */
@@ -282,7 +282,7 @@ async function boot() {
     const t = $('#confereInput')?.value; if (t && t.trim()) renderConfere(t);
     const n = document.createElement('div'); n.setAttribute('role', 'status'); n.className = 'small';
     n.style.cssText = 'position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--card);color:var(--ink);border:1px solid currentColor;border-radius:10px;padding:10px 14px;max-width:520px;z-index:50';
-    n.textContent = state.reforcado ? 'Proteção reforçada LIGADA: a Lina pega mais golpes escritos de jeitos novos (99 em cada 100 nos nossos testes), com um pouco mais de alarme falso (cerca de 1 em cada 150 mensagens normais).' : 'Proteção reforçada desligada: só as regras da Lina (cerca de 96 em cada 100 golpes, sem alarme falso nos nossos testes).';
+    n.textContent = state.reforcado ? 'Proteção reforçada LIGADA: a Lina pega mais golpes escritos de jeitos novos (99 em cada 100 nos nossos testes), com um pouco mais de alarme falso (cerca de 1 em cada 80 mensagens normais).' : 'Proteção reforçada desligada: só as regras da Lina (cerca de 96 em cada 100 golpes, sem alarme falso nos nossos testes).';
     document.body.appendChild(n); setTimeout(() => n.remove(), 5000);
   };
   document.querySelectorAll('.tabs button').forEach((b) => (b.onclick = () => showTab(b.dataset.tab)));

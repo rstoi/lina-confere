@@ -5,9 +5,10 @@ import { probGolpe } from './modelo.js';
 
 // Proteção reforçada (opcional, ligada pela pessoa ou pela família): um detector estatístico extra que pega mais golpes
 // escritos de jeitos novos, ao custo de um pouco de alarme falso. Limiar escolhido na validação (16002) e medido num lote
-// inédito (16004): 99,27% de proteção, 0,63% de alarme falso (só regras: ~96% e 0%). Ver docs/SATURACAO.md.
-// O limiar depende do que as regras já viram: com algum sinal (atenção) basta 0,7; sem nenhum sinal, exige 0,8.
-export const LIMIAR_REFORCADO = { comSinal: 0.7, semSinal: 0.8 };
+// inédito: em seis lotes novos (16010–16015) a proteção ficou entre 99,41% e 99,69%, com 1,1–1,3% de alarme falso
+// (só regras: ~96% e 0%). Ver docs/SATURACAO.md.
+// O limiar depende do que as regras já viram: com algum sinal (atenção) basta 0,5; sem nenhum sinal, exige 0,8.
+export const LIMIAR_REFORCADO = { comSinal: 0.5, semSinal: 0.8 };
 
 export function looksLikeSingleItem(text) {
   const t = text.trim();
@@ -61,7 +62,7 @@ export function combine(text, loaded, opts = {}) {
       reforcado = { p };
       level = 'bad'; pose = 'lina-alerta.png';
       title = 'Pare! A proteção reforçada achou cara de golpe.';
-      lead = 'O jeito como esta mensagem foi escrita se parece muito com golpes conhecidos. Pode ser alarme falso (nos nossos testes, cerca de 1 em cada 150 mensagens normais), então não precisa entrar em pânico: só não pague, não clique e não passe dados antes de confirmar pelo canal oficial ou com alguém de confiança.';
+      lead = 'O jeito como esta mensagem foi escrita se parece muito com golpes conhecidos. Pode ser alarme falso (nos nossos testes, cerca de 1 em cada 80 mensagens normais), então não precisa entrar em pânico: só não pague, não clique e não passe dados antes de confirmar pelo canal oficial ou com alguém de confiança.';
     }
   }
   return { level, title, lead, pose, h, items, loaded, reforcado };

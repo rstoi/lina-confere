@@ -133,3 +133,19 @@ Medimos o mesmo modelo e o mesmo limiar, sem nenhuma mudança, em mais cinco lot
 
 - **Lotes abaixo de 99%:** dois dos seis ficaram um pouco abaixo (98,9% e 99,0%). A média passa de 99%.
 - **O que os lotes medem:** os seis vêm do mesmo conjunto de modelos de frase reservados (pacote 15), com sorteios e combinações de evasão diferentes. Medem a variação entre amostras, não golpes de um estilo totalmente novo.
+
+#### Ajuste final: limiar com margem (todos os lotes acima de 99%)
+Com o limiar 0,7/0,8, dois dos seis lotes ficaram um pouco abaixo de 99%. Para ter margem, escolhemos na validação (16002) o limiar que dava pelo menos 99,5% com o menor alarme falso: 0,5 quando as regras já viram algum sinal e 0,8 sem sinal. Na validação, o resultado foi 99,55% de proteção com 1,4% de alarme falso. Depois medimos uma única vez em seis lotes de teste novos (16010–16015), nunca usados:
+
+| Lote | Proteção | Alarme falso |
+|---|---|---|
+| 16010 | 99,58% | 1,33% |
+| 16011 | 99,44% | 1,10% |
+| 16012 | 99,41% | 1,30% |
+| 16013 | 99,48% | 1,10% |
+| 16014 | 99,69% | 1,17% |
+| 16015 | 99,44% | 1,13% |
+
+- **Resultado:** todos os seis lotes passaram de 99%, de 99,41% a 99,69%, com alarme falso de 1,1% a 1,3%, cerca de 1 em cada 80 mensagens normais. Esse é o custo da margem.
+- **Mensagens legítimas conhecidas:** as 24 originais e as 67 do banco, incluindo as virais, continuam sem vermelho (`tests/modelo.test.mjs`).
+- **Limite:** os lotes vêm do mesmo conjunto de modelos de frase reservados. O modelo e o gerador são do mesmo time, então em golpes reais o desempenho pode ser menor.
