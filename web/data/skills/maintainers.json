@@ -1,0 +1,21 @@
+{
+  "threshold": 2,
+  "note": "Chaves públicas FICTÍCIAS de demonstração. Um pack só é instalado com ao menos 2 assinaturas válidas.",
+  "keys": [
+    {
+      "id": "m1",
+      "name": "Mantenedor 1 (fictício)",
+      "publicKey": "3f2e2ba768dd9945bdfda98ae7648939aea9a14f194b5d8c5d9a538f23fa28e2"
+    },
+    {
+      "id": "m2",
+      "name": "Mantenedor 2 (fictício)",
+      "publicKey": "20fae4f3e9fa783cc363f8e9fa339d75317cef11f9607b3cf25c564d3b478fdf"
+    },
+    {
+      "id": "m3",
+      "name": "Mantenedor 3 (fictício)",
+      "publicKey": "6084989b0cd591eb0333351e11a9a5dab14d7e34afcb47bc5246e53f0b0061f4"
+    }
+  ]
+}

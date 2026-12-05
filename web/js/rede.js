@@ -204,7 +204,7 @@ export function createNetwork({ K = 3, seed = 1, fanout = 3, ttl = 10, maxAgeMs 
         const keep = [];
         for (const it of p._pending) {
           if (it.msg.ttl > 0) for (const nb of neighbors(p)) deliveries.push([nb, { ...it.msg, ttl: it.msg.ttl - 1 }]);
-          if (++it.sent < 2) keep.push(it);
+          if (++it.sent < 3) keep.push(it);
         }
         p._pending = keep;
       }
@@ -517,9 +517,10 @@ export function scrubText(t) {
     .replace(new RegExp(`\\b(?:me chamo|meu nome é|sou o|sou a|aqui é o|aqui é a|aqui é)\\s+[${CAP}][\\p{L}]+(?:\\s+[${CAP}][\\p{L}]+)*`, 'gu'), (m) => m.replace(/\s+[A-ZÁÉÍÓÚÂÊÔÃÕÇ].*$/su, ' [nome]'))
     .replace(new RegExp(`\\b[${CAP}][a-záéíóúâêôãõç]+\\s+[${CAP}][a-záéíóúâêôãõç]+\\b`, 'g'), (m) => (/^(Glina|Banco|Receita|Polícia|Central|Caixa|Rede|Leilão|Falso|Golpe|Cota)/.test(m) ? m : '[nome]'));
 }
-const weekKey = (ts) => { const d = new Date(ts); const t = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()); return new Date(t - ((d.getUTCDay() + 6) % 7) * DAY).toISOString().slice(0, 10); };
+const makeWeekKey = (items) => { const mx = Math.max(...items.map((i) => Date.parse(i.ts))); return (ts) => new Date(mx - (Math.floor((mx - Date.parse(ts)) / (7 * DAY)) + 1) * 7 * DAY + 1000).toISOString().slice(0, 10); }; // janelas de 7 dias terminando no item mais recente
 export function analyzeRadar(feed, skills = []) {
   const items = (Array.isArray(feed) ? feed : feed?.items || []).map((i) => ({ ts: i.ts, source: i.source, text: scrubText(i.text) }));
+  const weekKey = items.length ? makeWeekKey(items) : () => "";
   const weeks = [...new Set(items.map((i) => weekKey(i.ts)))].sort();
   const trends = [], termCount = new Map();
   for (const [type, def] of Object.entries(SCAM_TYPES)) {

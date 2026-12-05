@@ -30,7 +30,8 @@
   <button role="tab" aria-selected="false" data-tab="protocolo">3 · Protocolo e 30 minutos</button>
   <button role="tab" aria-selected="false" data-tab="lab">4 · Laboratório de segurança</button>
   <button role="tab" aria-selected="false" data-tab="medidas">5 · Como medimos</button>
-  <button role="tab" aria-selected="false" data-tab="sobre">6 · Registro e sobre</button>
+  <button role="tab" aria-selected="false" data-tab="rede">6 · Rede Lina</button>
+  <button role="tab" aria-selected="false" data-tab="sobre">7 · Registro e sobre</button>
 </nav>
 
 <main id="main">
@@ -123,7 +124,40 @@
   <div id="medidasContent"></div>
 </section>
 
-<!-- 6. SOBRE -->
+<!-- REDE -->
+<section id="tab-rede" class="tab-panel" role="tabpanel" hidden>
+  <div class="hero">
+    <img src="img/lina-ola.png" alt="Lina acenando" class="hero-lina">
+    <div class="hero-text">
+      <h1>Rede Lina: cada pessoa protegida ajuda a proteger as outras</h1>
+      <p>Proteção colaborativa <b>com consentimento</b>: a rede troca só indicadores anônimos (o “código” de um link ou carteira), confirma alertas por quórum, distribui melhorias assinadas e treina a família — sem ler conversas e sem esconder nada. Tudo abaixo roda no seu navegador, com 30 participantes simulados.</p>
+    </div>
+  </div>
+  <div class="card"><h2>Minha Lina — consentimento e transparência</h2><div id="redeMe"></div></div>
+  <div class="card"><h2>Alertas colaborativos por quórum</h2>
+    <div class="actions"><button class="btn primary" id="netDemo1" type="button">▶ Simular: pessoas denunciam um site golpista</button></div>
+    <div class="row wrap" style="margin-top:14px"><input id="netValue" placeholder="Link, carteira 0x… ou telefone" aria-label="Valor para denunciar ou consultar na rede"><button class="btn" id="netReport" type="button">Denunciar como golpe</button><button class="btn ghost" id="netCheck" type="button">Consultar na rede</button></div>
+    <div id="redeNet"></div>
+  </div>
+  <div class="card"><h2>Melhorias que se espalham sozinhas — só se forem assinadas</h2>
+    <p>A Lina aprende regras novas (ex.: o golpe do “leilão de cotas” que apareceu no radar). Cada pacote é <b>só dado</b> (nunca código), precisa de <b>2 de 3 assinaturas</b> de mantenedores, não pode voltar versão e é checado contra expressões que travam o aparelho.</p>
+    <div class="actions"><button class="btn small" id="skV1" type="button">Receber pacote v1</button><button class="btn small" id="skV2" type="button">Receber pacote v2 (aprendeu o falso leilão)</button><button class="btn small" id="skEvil" type="button">Receber pacote malicioso</button><button class="btn small" id="skDist" type="button">Distribuir v2 para toda a rede</button><button class="btn small" id="skTest" type="button">Testar regra nova</button></div>
+    <div id="skillsBox"></div><div id="skillsTest"></div>
+  </div>
+  <div class="card"><h2>Treino: golpes simulados para a família</h2>
+    <p>Com o consentimento da pessoa, a Lina manda <b>dentro do app</b> uma mensagem de golpe de mentira e depois mostra as pistas. Nenhuma mensagem real é enviada.</p>
+    <button class="btn" id="drillNew" type="button">Começar um treino</button><div id="drillBox"></div>
+  </div>
+  <div class="card"><h2>Honeypot: iscas que atraem golpistas e protegem a rede</h2>
+    <button class="btn" id="hpRun" type="button">▶ Simular golpistas mordendo as iscas</button><div id="hpBox"></div>
+  </div>
+  <div class="card"><h2>Radar de tendências (notícias, fóruns e redes sociais)</h2><div id="radarBox"></div></div>
+  <div class="card"><h2>Lina Sempre Ativa no computador</h2>
+    <p>Protótipo de extensão (pasta <code>extension/</code>): ativa só depois do consentimento, ícone sempre visível, confere cada site e link no registro assinado e avisa antes de um site imitador. Botões de pausar e de “desligar e apagar”, e o registro do que ela fez. <a href="https://github.com/rstoi/lina-confere/tree/main/extension">Ver código</a> · <a href="https://github.com/rstoi/lina-confere/blob/main/docs/REDE_LINA.md">Arquitetura, privacidade e limites da rede</a></p>
+  </div>
+</section>
+
+<!-- 7. SOBRE -->
 <section id="tab-sobre" class="tab-panel" role="tabpanel" hidden>
   <div id="sobreContent" class="prose"></div>
 </section>
@@ -136,5 +170,6 @@
 </footer>
 
 <script type="module" src="js/app.js"></script>
+<script type="module">import { initRede } from './js/rede-ui.js'; initRede().catch((e) => { console.error(e); document.getElementById('redeNet').textContent = 'Erro ao iniciar a Rede Lina: ' + e.message; });</script>
 </body>
 </html>

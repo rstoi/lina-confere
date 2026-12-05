@@ -1,5 +1,79 @@
-# Lina Confere
+# Lina Confere: antes de clicar, pergunta pra Lina
 
-Hacklab Glina 2026, Desafio 10. Demo: https://rstoi.github.io/lina-confere/
+**Hacklab Glina 2026 · Desafio 10, "Não caia no golpe nem deixe invadir"**
 
-(README completo em construção.)
+- 🔗 **Demo (abre no navegador, sem login e sem instalar nada):** https://rstoi.github.io/lina-confere/
+- 🎞️ **Apresentação (slides com narração em voz):** https://rstoi.github.io/lina-confere/slides.html
+- ✅ **Testes:** `node --test "tests/*.test.mjs" "lab/test/*.test.mjs"` → 127 testes, também rodando no GitHub Actions a cada envio.
+
+Proteção contra golpes pensada para quem as quadrilhas mais atacam: **pessoas idosas e investidores iniciantes**. Do outro lado, um laboratório que prova que o sistema que grava na blockchain também está protegido.
+
+## O que a solução faz
+
+| Aba da demo | Entrega do desafio |
+|---|---|
+| **1 · Isto é oficial?** | Serviço em que a pessoa cola link, telefone, e-mail, @perfil, carteira, código de sessão ou comunicado e recebe **oficial / não reconhecido / revogado / não consigo confirmar**, conferido contra um **registro assinado (Ed25519)** com versão, validade e revogação. Detecta domínios imitadores (homóglifos, `gIina`, `rn`→`m`, subdomínios enganosos), envenenamento de endereço de carteira e códigos vencidos. Também analisa o texto da mensagem com heurísticas (falso parente, falso assessor, urgência, Pix, sigilo, pedido de código/frase-semente, "assine para liberar"). Tem modo letra grande, leitura em voz alta e contato de confiança. |
+| **2 · Antes de assinar** | Decodificador de transações fictícias: função, parâmetros e contrato; alerta de autorização excessiva e de endereço desconhecido; resumo em 1–2 frases em português, risco **baixo / atenção / perigo** com justificativa e **simulação de saldo e permissões antes/depois**. A voz é a da Lina. 27 casos legítimos e maliciosos (approve ilimitado, setApprovalForAll, Permit/Permit2, multicall com aprovação escondida, etc.). |
+| **3 · Protocolo e 30 minutos** | Protocolo de verificação para o investidor (código de sessão, comunicado assinado, página/selo "isto é oficial?", 3 regras de ouro) e roteiro de resposta da empresa nos primeiros 30 minutos de um golpe. |
+| **4 · Laboratório de segurança** | Sistema fictício criado pelo time (login, painel, envio de documentos, SQLite e a rotina que grava num registro encadeado). Tem 8 falhas plantadas de propósito, demonstradas, corrigidas e cobertas por testes; teste de sobrecarga; limite de requisições; honeypot; alertas de incidente. Detalhes em [`docs/RELATORIO_LAB.md`](docs/RELATORIO_LAB.md). |
+| **5 · Como medimos** | Acertos e falsos positivos medidos **ao vivo** em 51 mensagens fictícias (27 golpes e 24 legítimas, incluindo legítimas com tom urgente), com matriz de confusão e lista dos erros e suas consequências. |
+| **6 · Rede Lina** | Proteção colaborativa **com consentimento**: indicadores anônimos (hash) com alerta por quórum e reputação; pacotes de regras **assinados por 2 de 3 mantenedores** e distribuídos automaticamente (anti-rollback, anti-ReDoS); aprendizado local com humano no circuito; treinos de golpe simulados; honeypot que alimenta a rede; radar de tendências de notícias e fóruns sem perfilar pessoas. Detalhes em [`docs/REDE_LINA.md`](docs/REDE_LINA.md). |
+| **7 · Registro e sobre** | Simule um registro **adulterado** ou **vencido** e veja a Lina recusar o selo. |
+
+**Extra, fora da demo:** a extensão [`extension/`](extension/) "Lina Sempre Ativa" para PCs e notebooks. Só liga com consentimento, deixa o ícone sempre visível, confere sites e links no mesmo registro assinado e tem pausa e "desligar e apagar".
+
+## Como testar (para a banca)
+1. Abra a demo. Na aba 1, clique em **"Experimente um exemplo"**, ou cole:
+   - `https://glina-investimentos.example` → oficial
+   - `https://gIina-investimentos.example/login` → **Pare!** (o "I" maiúsculo imita o "l")
+   - `GLN-4821` → código de sessão válido; `GLN-1100` → vencido
+   - `Oi mãe, troquei de número. Me faz um Pix urgente? Não conta pro pai.` → **Pare!**
+2. Na aba 7, troque para **registro adulterado** e repita o primeiro exemplo: a resposta vira "não consigo confirmar".
+3. Na aba 2, escolha **"Aprovação ILIMITADA para endereço desconhecido"**.
+4. Nas abas 4 e 5, veja as falhas antes e depois e as métricas. Na aba 6, use **"Simular: pessoas denunciam um site golpista"**, receba o pacote malicioso (recusado) e o v2 (instalado), faça um treino e rode o honeypot.
+5. Abra a demo em **duas abas** e denuncie um link na aba 6 de uma delas. O alerta chega na outra pela ponte entre abas (BroadcastChannel).
+
+## Rodar localmente
+Requisito: Node.js 22+ (testado no 26). Não há dependências para instalar.
+```
+node scripts/serve.mjs web                          # demo em http://127.0.0.1:8080
+node --test "tests/*.test.mjs" "lab/test/*.test.mjs" # 127 testes
+LAB_MODE=vulneravel node lab/app.mjs                # laboratório vulnerável (só 127.0.0.1)
+node scripts/lab-report.mjs                         # regenera o relatório do laboratório
+node scripts/evaluate.mjs                           # avaliação das mensagens
+node scripts/sign-registry.mjs                      # re-assina o registro (chave em keys/, fora do git)
+```
+
+## Tecnologias
+- HTML, CSS e JavaScript (módulos ES) puros, sem build e sem CDN. Roda inteiro no navegador; nada do que a pessoa cola sai do aparelho.
+- Ed25519 via [`@noble/ed25519`](https://github.com/paulmillr/noble-ed25519) 3.2.0 (MIT), vendorizado em `web/vendor/`.
+- Laboratório em Node.js só com módulos nativos (`node:http`, `node:sqlite`, `node:crypto`, `node:test`).
+- Speech Synthesis do navegador para a leitura em voz alta; BroadcastChannel para a ponte entre abas.
+- GitHub Actions: roda os testes e publica a demo no GitHub Pages.
+
+## Testes realizados
+- `tests/verifier.test.mjs` e `tests/heuristics.test.mjs`: assinatura inválida, registro vencido, revogação, imitação de domínio, validade de código de sessão, envenenamento de carteira, casos de falso positivo.
+- `tests/decoder.test.mjs`: os 27 casos de transação, dados malformados e casos de borda.
+- `tests/core.test.mjs`: decisão final de ponta a ponta e métricas mínimas, para não haver regressão.
+- `tests/rede.test.mjs`: quórum, Sybil, consentimento, revogação, assinatura e rollback de pacotes, ReDoS, gossip, treino, honeypot, radar e garantia de que o hash nunca contém o valor original.
+- `lab/test/lab.test.mjs`: cada falha **aberta** na versão vulnerável e **fechada** na corrigida, mais as defesas de base e o honeypot.
+
+## Limitações
+- Heurísticas de texto erram. Mostramos os erros na aba 5, e o veredito final se apoia no registro assinado. O conjunto de mensagens é pequeno e foi escrito pelo time, então os números mostram o comportamento, não uma taxa garantida no mundo real.
+- "Oficial" prova correspondência com o registro, não que um investimento seja bom.
+- Áudios e vídeos gerados por IA não são analisados diretamente; o protocolo resolve com o código de sessão e o comunicado assinado.
+- A rede de teste do laboratório e a ancoragem do registro são simuladas localmente (cadeia de hashes). A Rede Lina é simulada no navegador (30 participantes) e usa uma ponte real só entre abas do mesmo navegador.
+- O limite de requisições é uma camada de defesa, não proteção completa contra ataques distribuídos.
+- Hashes de telefones têm pouca entropia e podem ser adivinhados por força bruta; os limites estão em `docs/REDE_LINA.md`.
+
+## Dados fictícios e componentes de terceiros
+- **Tudo é fictício:** domínios `.example`, telefones `0800 000 00xx`, carteiras `0x…` inventadas, usuários e senhas do laboratório, mensagens, notícias do radar e chaves de assinatura. Nenhum dado real da Glina ou de pessoas. Os exemplos não descrevem produtos, taxas ou políticas reais da Glina.
+- `@noble/ed25519` (MIT), com a licença em `web/vendor/LICENSE-noble-ed25519`.
+- Imagens da **Lina**, mascote da Glina, do kit oficial do Hacklab para participantes.
+- Nenhum componente copyleft.
+
+## Uso de inteligência artificial
+Desenvolvido por Renato Toi com um **squad de agentes de IA** (Claude Code, Anthropic). Detalhes em [`docs/DECLARACAO_IA.md`](docs/DECLARACAO_IA.md).
+
+## Licença
+MIT (ver `LICENSE`), sujeita às regras de propriedade intelectual do Edital nº 01/2026 do Hacklab Glina (item 13).

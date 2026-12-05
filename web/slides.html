@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lina Confere — apresentação (Hacklab Glina 2026 · Desafio 10)</title>
+<link rel="icon" href="img/lina-rosto.png">
+<style>
+:root{--p:#0f4c5c;--p2:#0b3a46;--l:#c4622d;--b:#f6efe6;--ink:#1f1a16;--m:#6b5f55;--bad:#b3261e;--ok:#1d7a46;--warn:#9a5b00}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#1b1f22;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.deck{height:100%;display:flex;align-items:center;justify-content:center}
+.slide{display:none;width:min(100vw,177.7vh);height:min(56.25vw,100vh);background:var(--b);color:var(--ink);padding:4.2% 5.5%;position:relative;overflow:hidden;font-size:min(2.1vw,3.7vh)}
+.slide.on{display:flex;flex-direction:column}
+h1{font-size:2.5em;line-height:1.08;margin:0 0 .35em;color:var(--p2)}
+h2{font-size:1.75em;margin:0 0 .5em;color:var(--p2)}
+p,li{line-height:1.4}ul{margin:.2em 0;padding-left:1.1em}li{margin:.25em 0}
+.k{color:var(--l);font-weight:800}
+.lina{position:absolute;right:4%;bottom:0;height:62%}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:4%;flex:1}
+.box{background:#fff;border:1px solid #e3d6c5;border-radius:.6em;padding:.7em .9em}
+.tag{font-size:.7em;letter-spacing:.12em;text-transform:uppercase;color:var(--m);font-weight:700;margin-bottom:.6em}
+.v{display:inline-block;border-radius:2em;padding:.1em .7em;font-weight:800;border:3px solid;background:#fff;margin:.15em 0}
+.ok{color:var(--ok);border-color:var(--ok)}.warn{color:var(--warn);border-color:#e0a63a}.bad{color:var(--bad);border-color:var(--bad)}.neu{color:#4a5560;border-color:#9aa5ae}
+.big{font-size:3.2em;font-weight:900;color:var(--p)}
+.kp{display:grid;grid-template-columns:repeat(4,1fr);gap:3%;margin:.6em 0}
+.kp div{background:#fff;border:1px solid #e3d6c5;border-radius:.6em;padding:.5em .7em}.kp b{display:block;font-size:2em;color:var(--p)}.kp span{font-size:.75em;color:var(--m)}
+.foot{position:absolute;left:5.5%;bottom:2.5%;font-size:.6em;color:var(--m)}
+.nav{position:fixed;bottom:12px;right:16px;display:flex;gap:8px}
+.nav button{font:inherit;font-size:14px;padding:8px 14px;border-radius:10px;border:0;background:#ffffffdd;cursor:pointer}
+code{font-size:.85em;background:#fff;padding:0 .25em;border-radius:.2em}
+.quote{font-size:1.25em;background:#fff;border-left:.3em solid var(--bad);padding:.5em .8em;border-radius:.3em;margin:.4em 0}
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+
+<section class="slide on">
+  <div class="tag">Hacklab Glina 2026 · Desafio 10 · Não caia no golpe nem deixe invadir</div>
+  <h1>Lina Confere</h1>
+  <p style="font-size:1.4em;max-width:60%">Antes de clicar, de pagar ou de assinar, <span class="k">pergunta pra Lina</span>.</p>
+  <p style="max-width:58%">Um verificador “isto é oficial?” com registro assinado, um tradutor de transações em português e uma rede colaborativa de proteção, pensados para quem as quadrilhas mais atacam: <b>pessoas idosas e investidores iniciantes</b>. E do outro lado, o sistema que grava na blockchain <b>blindado e testado</b>.</p>
+  <img class="lina" src="img/lina-ola.png" alt="">
+  <div class="foot">Demo: rstoi.github.io/lina-confere · Código: github.com/rstoi/lina-confere · Dados 100% fictícios</div>
+</section>
+
+<section class="slide">
+  <div class="tag">O problema</div>
+  <h2>Dona Cida, 71 anos, recebe três mensagens numa terça-feira</h2>
+  <div class="quote">“Oi mãe, troquei de número. Preciso pagar um boleto hoje, me faz um Pix? Não conta pro pai.”</div>
+  <div class="quote">“Sou seu assessor da Glina. Seu resgate travou: assine aqui na carteira para liberar.”</div>
+  <div class="quote">PDF com logo + áudio “da diretoria” (voz gerada por IA) com um novo link para investir.</div>
+  <p style="max-width:62%">Ela não tem como conferir se é oficial. A carteira mostra códigos, não diz <b>“você vai entregar todo o seu saldo”</b>. E quando o golpe acontece, a empresa descobre tarde e sem roteiro.</p>
+  <img class="lina" src="img/lina-pensando.png" alt="" style="height:50%">
+</section>
+
+<section class="slide">
+  <div class="tag">A solução em 4 camadas</div>
+  <h2>Uma ideia simples: o que é oficial é assinado. O resto, a Lina explica.</h2>
+  <div class="cols" style="grid-template-columns:1fr 1fr 1fr 1fr;gap:2%">
+    <div class="box"><b>1 · Isto é oficial?</b><p>Cole link, telefone, carteira, código de sessão ou comunicado. Resposta em milissegundos contra um <b>registro assinado (Ed25519)</b>, com versão, validade e revogação.</p></div>
+    <div class="box"><b>2 · Antes de assinar</b><p>Decodifica a transação e diz, em 1 frase, <b>o que sai, para quem e por quê</b>. Risco baixo / atenção / perigo e simulação antes/depois.</p></div>
+    <div class="box"><b>3 · Sistema blindado</b><p>Laboratório próprio: <b><span data-n="labF">8</span> falhas</b> demonstradas e corrigidas, testes automáticos, limite de requisições, honeypot e alertas.</p></div>
+    <div class="box"><b>4 · Rede Lina</b><p>Proteção <b>colaborativa com consentimento</b>: alertas por quórum sem expor dados, regras assinadas distribuídas, treinos de golpe e radar de tendências.</p></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="tag">Demo 1 · Isto é oficial?</div>
+  <h2>Quatro respostas honestas — e nenhuma mentira verde</h2>
+  <div class="cols">
+    <div>
+      <p><span class="v ok">Oficial</span> <code>glina-investimentos.example</code>, código <code>GLN-4821</code>, carteira do cofre do fundo.</p>
+      <p><span class="v bad">Pare!</span> <code>gIina-investimentos.example</code> (i maiúsculo no lugar do L), carteira “gêmea” (envenenamento de endereço), golpe do falso parente.</p>
+      <p><span class="v warn">Não reconhecido</span> “não está na lista; confirme pelo canal oficial” — não é “golpe comprovado”.</p>
+      <p><span class="v neu">Não consigo confirmar</span> registro adulterado ou vencido ⇒ <b>sem selo</b>.</p>
+    </div>
+    <div class="box">
+      <b>Feita para idosos</b>
+      <ul><li>Modo letra grande e alto contraste</li><li>Lina lê o resultado em voz alta</li><li>“O que fazer agora” em passos curtos</li><li>Ligar para o <b>contato de confiança</b> com um toque</li><li>Tudo no aparelho: nada é enviado</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="tag">Demo 2 · Antes de assinar</div>
+  <h2>A carteira mostra <code>0x095ea7b3…ffff</code>. A Lina mostra isto:</h2>
+  <div class="quote" style="border-color:var(--bad)">“Atenção: se você confirmar, a carteira 0xdead…0001 poderá gastar <b>TODO o seu GLC</b>, sem limite e sem pedir de novo. Não é um endereço oficial da Glina.”</div>
+  <div class="cols" style="margin-top:.4em">
+    <div class="box"><b>Decodifica</b> transfer, approve ilimitado, increaseAllowance, transferFrom, setApprovalForAll, permit/Permit2 (assinatura “grátis”), multicall com aprovação escondida, envio de ETH, função desconhecida.</div>
+    <div class="box"><b>Simula</b> saldo e permissões antes/depois. <b><span data-n="txOk">27</span>/<span data-n="txN">27</span></b> casos fictícios (legítimos e maliciosos) no risco esperado, com testes automáticos.</div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="tag">Protocolo</div>
+  <h2>Três jeitos de checar em 10 segundos + 30 minutos de resposta</h2>
+  <div class="cols">
+    <div class="box"><b>Para o investidor</b><ul><li><b>Código de sessão</b> falado pelo assessor real, válido por minutos</li><li><b>Comunicado assinado</b> (COM-…) para PDFs e áudios “oficiais”</li><li><b>Página “isto é oficial?”</b> + selo que leva à verificação</li><li>3 regras de ouro no ímã de geladeira</li></ul></div>
+    <div class="box"><b>Para a empresa — primeiros 30 min</b><ul><li>0–5 detectar e acionar (inclui picos de “Pare!” na Lina)</li><li>5–10 preservar evidência sem dados sensíveis</li><li>10–15 <b>revogar no registro assinado</b> e conter</li><li>15–20 comunicado assinado + ligação ativa para 60+</li><li>20–30 derrubar o golpe e atender vítimas</li></ul></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="tag">Laboratório · o sistema que escreve na blockchain</div>
+  <h2>Invadimos a nossa própria cópia. Depois fechamos cada porta — com prova.</h2>
+  <div class="kp"><div><b data-n="labF">8</b><span>falhas plantadas e demonstradas (SQLi, XSS, segredo no código, IDOR, força bruta, upload, DoS, gravação falsa no registro)</span></div><div><b><span data-n="labV">8</span>/<span data-n="labF">8</span></b><span>ataques funcionaram na versão vulnerável</span></div><div><b><span data-n="labB">8</span>/<span data-n="labF">8</span></b><span>bloqueados após a correção</span></div><div><b data-n="labT">24/24</b><span>testes automáticos passando (também no GitHub Actions)</span></div></div>
+  <p>Mais: limite de requisições (sobrecarga recusada com HTTP 429 e alertas), segredos fora do código, scrypt + bloqueio, cookies seguros, CSP, <b>honeypot</b> com iscas que registram e alertam. Só em <code>127.0.0.1</code>, com dados fictícios.</p>
+  <img class="lina" src="img/lina-bracos-cruzados.png" alt="" style="height:40%">
+</section>
+
+<section class="slide">
+  <div class="tag">Rede Lina · proteção colaborativa</div>
+  <h2>Cada pessoa protegida ajuda a proteger as outras — sem expor ninguém</h2>
+  <div class="cols" style="grid-template-columns:1fr 1fr 1fr;gap:2%">
+    <div class="box"><b>Alertas por quórum</b><p>Troca só <b>hashes</b> de links/carteiras/telefones. Vira alerta com ≥3 relatos independentes ou confirmação da empresa. Reputação contra envenenamento.</p></div>
+    <div class="box"><b>Regras que aprendem</b><p>Pacotes de regras <b>declarativas</b> (dados, não código), assinados por <b>2 de 3</b> mantenedores, anti-rollback e anti-ReDoS. Distribuição automática pela rede.</p></div>
+    <div class="box"><b>Treino e radar</b><p>Golpes <b>simulados</b> (com consentimento) para treinar a família; radar de tendências agregadas de notícias e fóruns; honeypot alimenta a rede.</p></div>
+  </div>
+  <p><b>Lina Sempre Ativa</b> (extensão para PC/notebook): sempre ativa, <b>discreta e nunca oculta</b> — só com consentimento, ícone visível, pausa e “o que a Lina fez”.</p>
+</section>
+
+<section class="slide">
+  <div class="tag">Validação · medimos acertos e erros</div>
+  <h2>Números calculados ao vivo na demo, com os erros à mostra</h2>
+  <div class="kp"><div><b data-n="det">—</b><span>golpes com “Pare!” (vermelho)</span></div><div><b data-n="fp">—</b><span>alarme falso em mensagens legítimas</span></div><div><b data-n="acc">—</b><span>acerto geral nas <span data-n="nMsg">51</span> mensagens</span></div><div><b><span data-n="txOk">27</span>/<span data-n="txN">27</span></b><span>transações no risco esperado</span></div></div>
+  <p>Os golpes que não ganham vermelho recebem amarelo (“não reconhecido, confirme pelo canal oficial”) — a pessoa ainda é orientada a não agir. Alarme falso custa um telefonema. Conjunto pequeno e criado pelo time: mostramos o comportamento, não prometemos taxa no mundo real.</p>
+</section>
+
+<section class="slide">
+  <div class="tag">Por que importa</div>
+  <h1 style="font-size:2em">Confiança verificável é o produto.</h1>
+  <ul style="max-width:62%;font-size:1.1em">
+    <li><b>Impacto:</b> protege quem mais perde com golpes — e reduz o custo de atendimento e reputação da empresa.</li>
+    <li><b>Novo:</b> lista positiva assinada + “não consigo confirmar” + tradução antes da assinatura + rede com quórum e regras assinadas.</li>
+    <li><b>Real:</b> tudo roda hoje no navegador, sem instalar nada; o laboratório prova a defesa com testes.</li>
+    <li><b>Próximos passos:</b> app móvel com permissões explícitas, ancoragem do registro em rede de teste pública, piloto com clientes 60+ e suas famílias.</li>
+  </ul>
+  <p style="font-size:.8em;color:var(--m)">Renato Toi, com um squad de agentes de IA (Claude Code) — declaração de uso de IA no repositório.</p>
+  <img class="lina" src="img/lina-comemorando.png" alt="">
+</section>
+
+</div>
+<div class="nav"><button id="prev" aria-label="Slide anterior">◀</button><button id="cnt" disabled>1</button><button id="next" aria-label="Próximo slide">▶</button></div>
+<script type="module">
+const S=[...document.querySelectorAll('.slide')]; let i=0;
+const go=(n)=>{S[i].classList.remove('on'); i=Math.max(0,Math.min(S.length-1,n)); S[i].classList.add('on'); document.getElementById('cnt').textContent=`${i+1}/${S.length}`; history.replaceState(null,'','#'+(i+1));};
+document.getElementById('prev').onclick=()=>go(i-1); document.getElementById('next').onclick=()=>go(i+1);
+addEventListener('keydown',(e)=>{if(['ArrowRight','PageDown',' '].includes(e.key))go(i+1); if(['ArrowLeft','PageUp'].includes(e.key))go(i-1);});
+go((parseInt(location.hash.slice(1))||1)-1);
+// Apresentação narrada (pitch de ~2min30): o navegador lê o roteiro e avança sozinho.
+const ROTEIRO=[
+ 'Oi! Eu sou a Lina. Este é o Lina Confere: antes de clicar, de pagar ou de assinar, pergunta pra Lina. Uma proteção contra golpes pensada para quem as quadrilhas mais atacam: pessoas idosas e investidores iniciantes.',
+ 'Imagine a dona Cida, setenta e um anos. Numa terça-feira chegam o falso filho pedindo Pix, o falso assessor pedindo para assinar na carteira, e um PDF com logo e um áudio feito por inteligência artificial. Ela não tem como saber o que é oficial. E a carteira mostra códigos, não diz que ela vai entregar todo o saldo.',
+ 'Nossa ideia é simples: o que é oficial é assinado digitalmente. O resto, a Lina explica. São quatro camadas: o verificador isto é oficial, o tradutor de transações, o sistema blindado e testado, e a Rede Lina, de proteção colaborativa.',
+ 'Cole um link, telefone, carteira ou código. A Lina confere numa lista oficial assinada, com versão, validade e revogação. Ela diz oficial, pare, ou não reconhecido. E se a lista estiver adulterada ou vencida, ela admite: não consigo confirmar. Nunca dá um selo verde por engano. Tudo com letra grande, leitura em voz alta e um botão para ligar para alguém de confiança.',
+ 'Antes de assinar, a Lina traduz a transação: se você confirmar, essa carteira poderá gastar todo o seu saldo, sem limite. Ela classifica o risco e simula seu saldo e suas permissões antes e depois. Os vinte e sete casos de teste batem com o esperado.',
+ 'O protocolo dá três jeitos de checar em dez segundos: o código de sessão falado pelo assessor real, o comunicado assinado e a página isto é oficial. E a empresa ganha um roteiro para os primeiros trinta minutos de um golpe, incluindo revogar o item no registro assinado e ligar para os clientes mais velhos.',
+ 'Do outro lado, quem escreve na blockchain é um servidor comum. Montamos a nossa própria cópia fictícia, invadimos com oito falhas clássicas, e fechamos cada porta, com testes automáticos que provam a correção, limite de requisições, honeypot e alertas.',
+ 'E cada pessoa protegida ajuda a proteger as outras. A Rede Lina troca só indicadores anônimos, gera alerta por quórum, distribui regras assinadas por vários mantenedores e treina a família com golpes simulados. A extensão Lina Sempre Ativa protege o computador, sempre com consentimento e nunca escondida.',
+ 'Medimos tudo e mostramos os erros. Os números desta tela são calculados ao vivo, no seu navegador, com as mesmas regras da demo.',
+ 'Confiança verificável é o produto. Protege quem mais perde, reduz o custo da empresa e funciona hoje, no navegador, sem instalar nada. Antes de clicar, pergunta pra Lina!'];
+let narrando=false;
+function falar(n){ if(!narrando) return; go(n); const u=new SpeechSynthesisUtterance(ROTEIRO[n]); u.lang='pt-BR'; u.rate=1.05; const v=speechSynthesis.getVoices().find(v=>v.lang?.toLowerCase().startsWith('pt')); if(v) u.voice=v; u.onend=()=>{ if(narrando && n<S.length-1) setTimeout(()=>falar(n+1),500); else { narrando=false; document.getElementById('narr').textContent='🔊 Apresentação narrada'; } }; speechSynthesis.speak(u); }
+const nb=document.createElement('button'); nb.id='narr'; nb.textContent='🔊 Apresentação narrada'; document.querySelector('.nav').prepend(nb);
+nb.onclick=()=>{ if(!('speechSynthesis' in window)) { nb.textContent='Sem voz neste navegador: leia o roteiro em cada slide'; return; } if(narrando){narrando=false; speechSynthesis.cancel(); nb.textContent='🔊 Apresentação narrada'; return;} narrando=true; nb.textContent='⏹ Parar'; speechSynthesis.cancel(); falar(i); };
+S.forEach((s,k)=>{ const n=document.createElement('details'); n.style.cssText='position:absolute;right:2%;top:2%;font-size:.5em;max-width:40%;color:#6b5f55'; n.innerHTML='<summary>roteiro</summary>'; n.append(ROTEIRO[k]); s.appendChild(n); });
+// números ao vivo (mesmos dados e módulos da demo)
+const set=(k,v)=>document.querySelectorAll(`[data-n="${k}"]`).forEach(e=>e.textContent=v);
+try{
+  const lab=await (await fetch('data/lab-results.json')).json(); const f=lab.findings||[];
+  set('labF',f.length); set('labV',f.filter(x=>x.exploitVuln?.passed).length); set('labB',f.filter(x=>x.exploitFixed?.blocked).length); set('labT',`${lab.tests.passed}/${lab.tests.total}`);
+  const { loadRegistry, verifyItem } = await import('./js/verifier.js'); const { analyzeMessage } = await import('./js/heuristics.js'); const { decodeTransaction } = await import('./js/decoder.js');
+  const L=await loadRegistry(await (await fetch('data/registry.json')).json(), (await (await fetch('data/registry.pub')).text()).trim());
+  const tx=await (await fetch('data/transactions.json')).json(); const T=Array.isArray(tx)?tx:tx.cases;
+  set('txN',T.length); set('txOk',T.filter(t=>{try{return decodeTransaction(t.tx||{typedData:t.typedData},{...(t.context||{}),registry:[t.context?.registry,L].filter(Boolean)}).risk===t.expected.risk}catch{return false}}).length);
+  const { combine } = await import('./js/core.js');
+  const mj=await (await fetch('data/messages.json')).json(); const M=Array.isArray(mj)?mj:mj.messages;
+  let tp=0,fp=0,ng=0,nl=0,ok=0; for(const x of M){const red=combine(x.text,L).level==='bad'; if(x.label==='golpe'){ng++; if(red){tp++;ok++}} else {nl++; if(red) fp++; else ok++}}
+  const pct=(a,b)=>(100*a/b).toFixed(1).replace('.',',')+'%';
+  set('det',pct(tp,ng)); set('fp',pct(fp,nl)); set('acc',pct(ok,M.length)); set('nMsg',M.length);
+}catch(e){console.warn(e)}
+</script>
+</body>
+</html>

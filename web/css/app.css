@@ -101,3 +101,7 @@ body.senior .details-tech{display:none}
   .sim{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:no-preference){.verdict{animation:pop .25s ease-out}@keyframes pop{from{transform:scale(.98);opacity:.4}to{transform:none;opacity:1}}}
+
+.card{overflow-x:auto}
+body{overflow-x:hidden}
+code{word-break:break-all}

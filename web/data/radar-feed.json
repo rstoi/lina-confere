@@ -1,0 +1,29 @@
+{
+  "aviso": "TEXTOS 100% INVENTADOS para demonstração. Nenhuma pessoa, perfil ou notícia real. Em produção, só fontes públicas via APIs oficiais, respeitando termos de uso.",
+  "items": [
+    { "ts": "2026-11-02T10:00:00Z", "source": "noticias", "text": "Polícia alerta para falso parente que escreve dizendo mudei de número e pede Pix urgente." },
+    { "ts": "2026-11-04T14:30:00Z", "source": "reddit", "text": "Recebi mensagem de um suposto neto: mudei de número, meu celular quebrou, faz um Pix? Parece golpe." },
+    { "ts": "2026-11-06T09:10:00Z", "source": "cert", "text": "Aviso fictício: falso suporte pede acesso remoto e senha alegando acesso suspeito na conta." },
+    { "ts": "2026-11-09T18:00:00Z", "source": "rede_social", "text": "@perfil_ficticio1 minha mãe quase caiu no golpe do falso assessor com retorno garantido de 5% ao mês." },
+    { "ts": "2026-11-11T11:20:00Z", "source": "noticias", "text": "Falso assessor de investimentos promete oportunidade exclusiva e retorno garantido a aposentados, segundo relato inventado." },
+    { "ts": "2026-11-12T16:45:00Z", "source": "reddit", "text": "Alguém mais recebeu pedido para conectar carteira e assine para liberar saldo de airdrop? Cobram taxa de liberação." },
+    { "ts": "2026-11-14T08:05:00Z", "source": "cert", "text": "Aviso fictício: suporte falso com link encurtado, acesso remoto e conta bloqueada em 10 minutos." },
+    { "ts": "2026-11-16T13:00:00Z", "source": "rede_social", "text": "Vi um leilão de cotas com desconto de 60% num grupo. Meu tio quase fez o Pix. Contato: pessoa@exemplo.example" },
+    { "ts": "2026-11-17T19:40:00Z", "source": "noticias", "text": "Mudei de número: mensagem de falso parente volta a circular, diz relato inventado de uma associação de idosos." },
+    { "ts": "2026-11-18T10:30:00Z", "source": "reddit", "text": "Cuidado com assine para liberar: pedem para conectar carteira em site novo e assinar mensagem para liberar saldo." },
+    { "ts": "2026-11-19T15:15:00Z", "source": "rede_social", "text": "Meu vizinho recebeu um áudio com a voz do gerente da corretora pedindo transferência. Era áudio falso." },
+    { "ts": "2026-11-20T09:00:00Z", "source": "cert", "text": "Aviso fictício: leilão de cotas com desconto enorme e Pix de reserva, contrato em PDF anexo." },
+    { "ts": "2026-11-23T12:10:00Z", "source": "reddit", "text": "Leilão de cotas contemplada, pagar Pix de reserva hoje, poucas vagas. Alguém conhece essa corretora?" },
+    { "ts": "2026-11-24T17:25:00Z", "source": "rede_social", "text": "Golpe do falso leilão: cotas com desconto de 70%, exigem Pix de reserva em conta de terceiros. @perfil_ficticio2 avisou." },
+    { "ts": "2026-11-25T08:50:00Z", "source": "noticias", "text": "Relato inventado: aposentada paga reserva de leilão de cotas com desconto e perde as economias." },
+    { "ts": "2026-11-26T14:00:00Z", "source": "reddit", "text": "Chegou leilão de cotas com desconto de novo, pedem Pix de reserva e dizem que restam poucas vagas." },
+    { "ts": "2026-11-27T10:05:00Z", "source": "cert", "text": "Aviso fictício: campanha de leilão de cotas com desconto e Pix de reserva cresce em grupos de mensagens." },
+    { "ts": "2026-11-28T20:00:00Z", "source": "rede_social", "text": "Mais um leilão de cotas com desconto: o golpista pede Pix de reserva e some. Cuidado, pessoal." },
+    { "ts": "2026-11-29T11:45:00Z", "source": "noticias", "text": "Leilão de cotas falso: especialistas fictícios orientam conferir a corretora antes de qualquer Pix de reserva." },
+    { "ts": "2026-11-30T09:30:00Z", "source": "reddit", "text": "Falso assessor de novo, oportunidade exclusiva com retorno garantido. Não caiam." },
+    { "ts": "2026-11-30T16:00:00Z", "source": "rede_social", "text": "Me chamo Joana Silva e recebi o leilão de cotas com desconto, pedem Pix de reserva. Ligue para 11 90000-0000." },
+    { "ts": "2026-12-01T08:20:00Z", "source": "cert", "text": "Aviso fictício: novos casos de leilão de cotas com desconto e Pix de reserva em grupos VIP." },
+    { "ts": "2026-12-01T13:10:00Z", "source": "noticias", "text": "Falso suporte continua pedindo acesso remoto, segundo relato inventado de um banco fictício." },
+    { "ts": "2026-12-02T10:40:00Z", "source": "reddit", "text": "Conectar carteira para liberar saldo é golpe: assine só o que você entende. Taxa de liberação nunca é legítima." }
+  ]
+}

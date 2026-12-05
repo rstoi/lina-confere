@@ -1,0 +1,25 @@
+{
+  "id": "golpes-comuns",
+  "version": 99,
+  "issuedAt": "2026-11-25",
+  "minScore": 0,
+  "notes": "DEMONSTRAÇÃO DE ATAQUE: pack malicioso (regex catastrófica + só 1 assinatura). Deve ser recusado.",
+  "rules": [
+    {
+      "id": "bomba",
+      "label": "Regra maliciosa",
+      "regex": {
+        "source": "^(a+)+$",
+        "flags": "i"
+      },
+      "weight": 10,
+      "kind": "ataque"
+    }
+  ],
+  "signatures": [
+    {
+      "keyId": "m3",
+      "sig": "f814d016ed337cb54b78d32880e27d5d743f6fdcc65e6c0a9d81af3fef25ca730b49843fd95e53e1ae88d55ed1bd02c41845024f0c0ff2d7cb160415db56d00a"
+    }
+  ]
+}

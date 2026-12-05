@@ -1,0 +1,72 @@
+{
+  "id": "golpes-comuns",
+  "version": 2,
+  "issuedAt": "2026-11-20",
+  "minScore": 15,
+  "notes": "v2: inclui o \"golpe do falso leilão de cotas\", aprendido pela Rede (n-gramas confirmados por vários aparelhos) e revisado por mantenedores.",
+  "rules": [
+    {
+      "id": "taxa_antecipada",
+      "label": "Pede taxa ou imposto antes de liberar valores",
+      "regex": {
+        "source": "taxa\\s+(?:de\\s+)?(?:libera[cç][aã]o|desbloqueio|imposto)",
+        "flags": "i"
+      },
+      "weight": 25,
+      "kind": "taxa"
+    },
+    {
+      "id": "cota_exclusiva",
+      "label": "Fala em cota ou vaga exclusiva com tempo curto",
+      "keywords": [
+        "vaga exclusiva",
+        "cota exclusiva",
+        "ultimas vagas",
+        "so hoje"
+      ],
+      "weight": 18,
+      "kind": "urgencia"
+    },
+    {
+      "id": "apos_pix_envie_comprovante",
+      "label": "Manda pagar e enviar comprovante para \"liberar\"",
+      "regex": {
+        "source": "envie\\s+o\\s+comprovante\\s+(?:para|pra)",
+        "flags": "i"
+      },
+      "weight": 20,
+      "kind": "pix"
+    },
+    {
+      "id": "falso_leilao_cotas",
+      "label": "Leilão de cotas com desconto grande e Pix de \"reserva\"",
+      "regex": {
+        "source": "leil[aã]o\\s+de\\s+cotas.{0,80}(?:desconto|pix|reserva)",
+        "flags": "is"
+      },
+      "weight": 35,
+      "kind": "leilao"
+    },
+    {
+      "id": "cota_contemplada_pix",
+      "label": "Diz que sua cota foi contemplada e pede pagamento",
+      "keywords": [
+        "cota contemplada",
+        "cota liberada para saque",
+        "pix de reserva"
+      ],
+      "weight": 30,
+      "kind": "leilao"
+    }
+  ],
+  "signatures": [
+    {
+      "keyId": "m1",
+      "sig": "182768ee242624b13836aac49db9e9a9479ad5bb50f93b2ac9764aa98de68e05019212acc7122b0cc3ba253e5ea893b84c338cbe32f673803debc62e6aa0f70a"
+    },
+    {
+      "keyId": "m3",
+      "sig": "87061af9af55069d3736b95f5d7fde26d84afe7f50db4031af0fe4e3b52707157799f2155c5b972c41d171632e59d0437d1a6e788b6aa71a73745ae604d2a107"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "id": "golpes-comuns",
+  "version": 1,
+  "issuedAt": "2026-11-01",
+  "minScore": 15,
+  "notes": "Pacote inicial: regras declarativas (texto), sem código.",
+  "rules": [
+    {
+      "id": "taxa_antecipada",
+      "label": "Pede taxa ou imposto antes de liberar valores",
+      "regex": {
+        "source": "taxa\\s+(?:de\\s+)?(?:libera[cç][aã]o|desbloqueio|imposto)",
+        "flags": "i"
+      },
+      "weight": 25,
+      "kind": "taxa"
+    },
+    {
+      "id": "cota_exclusiva",
+      "label": "Fala em cota ou vaga exclusiva com tempo curto",
+      "keywords": [
+        "vaga exclusiva",
+        "cota exclusiva",
+        "ultimas vagas",
+        "so hoje"
+      ],
+      "weight": 18,
+      "kind": "urgencia"
+    },
+    {
+      "id": "apos_pix_envie_comprovante",
+      "label": "Manda pagar e enviar comprovante para \"liberar\"",
+      "regex": {
+        "source": "envie\\s+o\\s+comprovante\\s+(?:para|pra)",
+        "flags": "i"
+      },
+      "weight": 20,
+      "kind": "pix"
+    }
+  ],
+  "signatures": [
+    {
+      "keyId": "m1",
+      "sig": "7744387b448ed6f01b38074d688aa3840f9b87eedf5e4344db057ccff7b5a9a8f8eee4d5511b5b4acbb2a7317fe255519cd2802a342f4470dcbeb8f814bd6c04"
+    },
+    {
+      "keyId": "m2",
+      "sig": "439f313d35468e0bc56f2be64850f6e839101cfaa977a68d95d76cc2b43138d8190d4b1d153ede13b0cc4227c78886e9cf5668f8f2d4a370fd3d3aaeb626a00f"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+// Núcleo da decisão da Lina (compartilhado pela demo, pelos slides e pelos testes).
+import { verifyItem } from './verifier.js';
+import { analyzeMessage } from './heuristics.js';
+
+export function looksLikeSingleItem(text) {
+  const t = text.trim();
+  return t.length < 120 && !/\s{1,}\S+\s+\S+\s+\S+/.test(t); // até ~3 palavras
+}
+
+export function combine(text, loaded) {
+
+  const single = looksLikeSingleItem(text);
+  const h = analyzeMessage(text, loaded);
+  const ex = h.extracted || {};
+  const tokens = [...(ex.urls || []), ...(ex.wallets || []), ...(ex.phones || []), ...(ex.codes || []), ...(ex.emails || []), ...(ex.handles || [])];
+  if (single && !tokens.length) tokens.push(text.trim());
+  const seen = new Set();
+  const items = tokens.filter((t) => (seen.has(t) ? false : seen.add(t))).map((t) => ({ input: t, r: verifyItem(t, loaded, new Date()) }));
+
+  const anyRevoked = items.some((i) => i.r.verdict === 'revogado');
+  const anyLook = items.some((i) => i.r.lookalikeOf);
+  const anyUnknown = items.some((i) => i.r.verdict === 'nao_reconhecido');
+  const anyUnconf = items.some((i) => i.r.verdict === 'nao_confirmavel') || loaded?.status !== 'valido';
+  const allOfficial = items.length > 0 && items.every((i) => i.r.verdict === 'oficial');
+
+  let level, title, lead, pose;
+  if (anyRevoked || anyLook || h.risk === 'perigo') {
+    level = 'bad'; pose = 'lina-alerta.png';
+    title = 'Pare! Isto tem cara de golpe.';
+    const expired = items.find((i) => i.r.expired);
+    lead = expired ? 'Este código de sessão já VENCEU. Um assessor de verdade gera um código novo na hora; se a pessoa insistir no código velho, desligue.' : anyLook ? 'Tem um endereço que IMITA um canal oficial da Glina, mas não é ele.' : anyRevoked ? 'Um item desta mensagem foi oficial um dia, mas foi REVOGADO.' : 'A mensagem usa truques que golpistas usam muito.';
+  } else if (anyUnconf && !allOfficial) {
+    level = 'neutral'; pose = 'lina-pensando.png';
+    title = 'Não consigo confirmar agora.';
+    lead = 'A lista oficial não pôde ser verificada (assinatura não confere ou lista vencida). Por segurança, a Lina não dá selo nenhum.';
+  } else if (allOfficial && h.risk === 'baixo') {
+    level = 'ok'; pose = 'lina-comemorando.png';
+    title = 'Reconhecido no registro oficial.';
+    lead = 'O que você colou corresponde a canais oficiais da Glina nesta lista assinada. Mesmo assim, nunca passe senha ou código por mensagem.';
+  } else if (anyUnknown || h.risk === 'atencao' || !items.length) {
+    level = 'warn'; pose = 'lina-pensando.png';
+    title = items.length ? 'Não reconhecido neste registro.' : 'Atenção antes de agir.';
+    lead = items.length ? '“Não reconhecido” não quer dizer “golpe comprovado”: quer dizer que não está na lista oficial. Confirme pelo canal oficial antes de qualquer coisa.' : 'Não achei link, telefone ou carteira para conferir, mas a mensagem tem sinais que pedem cuidado.';
+  } else {
+    level = 'ok'; pose = 'lina-explicando.png';
+    title = 'Sem sinais fortes de golpe.'; lead = 'Mesmo assim, confirme sempre pelos canais oficiais.';
+  }
+  if (allOfficial && h.risk !== 'baixo' && level !== 'bad') { level = 'warn'; title = 'Canal oficial, mas com pedido estranho.'; lead = 'O canal consta no registro, mas a mensagem tem sinais de pressão. Confirme ligando para o número oficial.'; }
+  return { level, title, lead, pose, h, items, loaded };
+}
