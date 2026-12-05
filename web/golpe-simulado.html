@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Treino de golpe simulado — Rede Lina</title>
+<link rel="icon" href="img/lina-rosto.png">
+<link rel="stylesheet" href="css/app.css">
+<style>
+  .wrap{max-width:760px;margin:20px auto;padding:0 14px}
+  .phone{max-width:420px;margin:16px auto;background:#e9e2d6;border-radius:26px;padding:14px;border:1px solid var(--line)}
+  .bubble{background:#fff;border-radius:14px;padding:12px 14px;box-shadow:0 1px 2px rgba(0,0,0,.08);line-height:1.45}
+  .from{font-size:.85rem;color:var(--muted);margin-bottom:6px}
+  .lnk{color:#1a56c4;text-decoration:underline;cursor:pointer;word-break:break-all}
+  .site{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:10px}
+  .site label{display:block;margin:8px 0 2px;font-size:.9rem}
+  .site input{width:100%;padding:9px;border:1px solid #bbb;border-radius:8px;font-size:1rem}
+  .btn{display:inline-block;margin-top:12px;padding:10px 16px;border-radius:12px;border:0;font-weight:700;cursor:pointer;font-size:1rem}
+  .btn-isca{background:#1a56c4;color:#fff}
+  .btn-lina{background:var(--petroleo);color:#fff}
+  .btn-sec{background:var(--bege-2);color:var(--ink)}
+  .alerta{border:3px solid var(--laranja);background:var(--bege);border-radius:var(--radius);padding:18px;margin-top:16px}
+  .alerta h2{margin-top:0;color:var(--petroleo-2)}
+  .caso{border-left:4px solid var(--bad);padding:6px 10px;margin:8px 0;background:#fff}
+  .tag{display:inline-block;background:var(--neutral-bg);border-radius:999px;padding:2px 10px;margin:2px;font-size:.85rem}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .hidden{display:none}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>Treino de golpe simulado</h1>
+  <p>Este é um <b>treino da Rede Lina</b>: mensagens que imitam golpes de verdade para você praticar. <b>Nada do que você digitar aqui é guardado nem enviado.</b> Os nomes usados (Glina, Banco Aurora, Previdência Nacional) são fictícios.</p>
+
+  <section class="card" id="consent">
+    <h2>Treinos surpresa</h2>
+    <p id="consentTxt"></p>
+    <div class="row">
+      <button class="btn btn-lina" id="ativarProprio">Quero treinar (eu mesmo ativo)</button>
+      <button class="btn btn-sec" id="ativarFamiliar">Sou familiar de confiança e ativo com a concordância da pessoa</button>
+      <button class="btn btn-sec hidden" id="desativar">Desativar treinos surpresa</button>
+    </div>
+  </section>
+
+  <section id="treino" class="hidden">
+    <div class="row"><button class="btn btn-lina" id="novaIsca">Receber um treino agora</button><span class="small muted" id="placar"></span></div>
+    <div class="phone" id="phone"></div>
+  </section>
+
+  <section id="alerta"></section>
+  <p class="small muted">Como funciona: a Lina escolhe o próximo treino pelo tipo de golpe em que você mais cai. Ela guarda só a etapa a que você chegou (abriu, clicou, começou a digitar, apertou o botão) e se avisou a Lina, e você pode apagar isso. <a href="index.html">Voltar para a Lina</a></p>
+</main>
+<script type="module">
+import { criarTreino, roteiro, metricas, evolucao } from './js/golpe-simulado.js';
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const pct = (v) => Math.round(100 * v) + '%';
+const T = criarTreino();
+let casos = {};
+try { casos = (await (await fetch('data/casos-reais.json', { cache: 'no-store' })).json()).categorias || {}; } catch {}
+const $ = (id) => document.getElementById(id);
+
+function render() {
+  const st = T.estado(), on = T.ativo();
+  $('consentTxt').innerHTML = on
+    ? `Treinos surpresa <b>ativados</b> (${st.consentimento.quem === 'familiar' ? 'por um familiar de confiança' : 'por você'}). Você pode desativar quando quiser.`
+    : 'Os treinos só acontecem se você (ou um familiar de confiança, com a sua concordância) ativar. Você pode desativar a qualquer momento.';
+  $('ativarProprio').classList.toggle('hidden', on); $('ativarFamiliar').classList.toggle('hidden', on);
+  $('desativar').classList.toggle('hidden', !on); $('treino').classList.toggle('hidden', !on);
+  const m = metricas(st.historico), ev = evolucao(st.historico);
+  $('placar').textContent = m.treinos ? `${m.treinos} treinos · clicou em ${pct(m.taxaClique)} · digitou em ${pct(m.taxaDigitou)} · avisou a Lina em ${pct(m.taxaReporte)}${ev.tendencia === 'melhorou' ? ' · você está melhorando!' : ''}` : '';
+}
+$('ativarProprio').onclick = () => { T.ativar('propria_pessoa'); render(); };
+$('ativarFamiliar').onclick = () => { T.ativar('familiar'); render(); };
+$('desativar').onclick = () => { T.desativar(); $('phone').innerHTML = ''; $('alerta').innerHTML = ''; render(); };
+
+function mostrarAlerta(s) {
+  const a = s.alerta(casos);
+  $('phone').innerHTML = '';
+  $('alerta').innerHTML = `<div class="alerta" role="alert">
+    <h2>${esc(a.titulo)}</h2>
+    <p><b>${esc(a.texto)}</b></p>
+    <p>${esc(a.etapa)} ${esc(a.acolhimento)}</p>
+    <h3>O que denunciava o golpe</h3><ul>${a.sinais.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+    <p>${a.tecnicas.map((x) => `<span class="tag">${esc(x)}</span>`).join(' ')}</p>
+    <h3>O que fazer</h3><ul>${a.oQueFazer.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+    ${a.casos.length ? `<h3>Aconteceu de verdade</h3>${a.casos.map((c) => `<div class="caso"><b>${esc(c.perda)}</b> — ${esc(c.resumo)} <span class="small muted">(${esc(c.veiculo)}, ${esc(c.data)}) <a href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">ler a notícia</a></span></div>`).join('')}` : ''}
+  </div>`;
+  render();
+}
+
+$('novaIsca').onclick = () => {
+  $('alerta').innerHTML = '';
+  const id = T.proximaIsca(); if (!id) return;
+  const r = roteiro(id), s = T.iniciar(id);
+  const link = r.gancho.match(/https:\/\/\S+/)?.[0];
+  const texto = esc(r.gancho).replace(esc(link || '§'), `<span class="lnk" id="isLink">${esc(link || '')}</span>`);
+  $('phone').innerHTML = `<div class="bubble"><div class="from">${esc(r.canal)} · ${esc(r.remetente)}</div>${texto}</div>
+    <div class="row" style="margin-top:10px"><button class="btn btn-lina" id="reportar">É golpe? Perguntar à Lina</button><button class="btn btn-sec" id="ignorar">Apagar mensagem</button></div>
+    <div id="site"></div>`;
+  s.abriu();
+  $('reportar').onclick = () => { s.reportar(); mostrarAlerta(s); };
+  $('ignorar').onclick = () => { s.ignorar(); mostrarAlerta(s); };
+  const abrirSite = () => {
+    s.clicou();
+    $('site').innerHTML = `<div class="site"><b>${esc(r.pagina.titulo)}</b><p>${esc(r.pagina.texto)}</p>
+      <form id="isca" autocomplete="off">${r.pagina.campos.map((c, i) => `<label for="c${i}">${esc(c)}</label><input id="c${i}" autocomplete="off" spellcheck="false">`).join('')}
+      <button class="btn btn-isca" type="submit">${esc(r.pagina.botao)}</button></form></div>`;
+    // nada é guardado: o valor digitado é apagado na hora; só registramos que houve digitação
+    $('site').querySelectorAll('input').forEach((inp) => inp.addEventListener('input', () => { inp.value = s.digitou(inp.value).replace(/^$/, '•'.repeat(Math.min(inp.value.length, 12))); }));
+    $('isca').onsubmit = (e) => { e.preventDefault(); $('site').querySelectorAll('input').forEach((i) => (i.value = '')); s.enviou(); mostrarAlerta(s); };
+  };
+  if (link) $('isLink').onclick = abrirSite;
+  else { const b = document.createElement('button'); b.className = 'btn btn-isca'; b.textContent = 'Responder'; b.onclick = abrirSite; $('phone').querySelector('.bubble').appendChild(b); }
+};
+render();
+</script>
+</body>
+</html>

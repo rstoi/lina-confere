@@ -136,3 +136,41 @@ Nos perfis semanais (200 pessoas por perfil, 30 ações por semana):
 - O coletivo e as pessoas são sintéticos.
 - Poucas ações por semana deixam a tendência como "estável" ou "poucos dados", e isso é de propósito.
 - O app só sabe o que a pessoa faz dentro dele. Ainda não detecta "seguiu em frente depois do alerta" fora do app; a demo registra conferências, pedidos de ajuda e treinos.
+
+## Treino de golpe simulado (`web/golpe-simulado.html`)
+Mensagens que imitam golpes reais para a pessoa praticar, nos moldes de uma simulação de phishing para conscientização. Cada treino termina num alerta acolhedor:
+- "Isto era um treino da Lina. Se fosse golpe de verdade, você poderia ter perdido…";
+- os sinais que denunciavam o golpe e as técnicas de engano usadas;
+- o que fazer;
+- 2 ou 3 casos reais graves noticiados do mesmo tipo (`web/data/casos-reais.json`, com veículo, data e link).
+
+**Salvaguardas**
+- **Consentimento:** só funciona com consentimento prévio. Quem ativa é a própria pessoa ou um familiar de confiança, com a concordância dela, e qualquer um dos dois desativa a qualquer momento.
+- **Nada digitado é guardado:** o que se digita é apagado na hora e só aparecem pontinhos. O botão final mostra o alerta e nada é enviado.
+- **O que fica no aparelho:** só o evento (roteiro, até que etapa a pessoa foi, se avisou a Lina e o tempo até perceber), e ele pode ser apagado.
+- **Nada real é imitado:** os remetentes são fictícios (Glina, Banco Aurora, Previdência Nacional, Clube Bem-Estar 60+), e os links usam `.example`.
+
+**Roteiros** (`web/js/golpe-simulado.js`): valores esquecidos, revisão da aposentadoria, 13º "retido", azeite grátis, teste de personalidade "raro", ginástica de cadeira com brinde, falso parente, falsa central do Banco Aurora, mão fantasma (Suporte Glina) e grupo de investimento.
+- **Técnicas rotuladas:** urgência, autoridade, escassez, reciprocidade, prova social, medo, afeto e curiosidade.
+- **Etapas do funil:** recebeu → abriu → clicou → começou a digitar → apertou o botão final.
+
+**Adaptação:** primeiro há um treino de cada tipo. Depois, 80% das vezes o treino é do tipo em que a pessoa mais cai (taxa de digitação suavizada) e 20% é exploração.
+
+**Métricas:**
+- taxa de abertura, de clique, de digitação e de "entrega";
+- taxa de quem avisou a Lina;
+- tempo médio até perceber;
+- resultado por tipo;
+- evolução (primeira metade × segunda metade do histórico: melhorou, estável ou piorou).
+
+Testes em `tests/golpe-simulado.test.mjs`. Eles usam usuários sintéticos desatentos, cautelosos e que aprendem com o alerta, e verificam:
+- o consentimento é respeitado;
+- nenhum texto digitado chega ao armazenamento;
+- todo roteiro termina no alerta com casos;
+- o funil é coerente;
+- o treino se concentra no ponto fraco;
+- quem aprende melhora.
+
+**Limites**
+- **Casos reais:** foram resumidos a partir do título e do trecho das reportagens encontradas em busca na web em 05/12/2026, e o link leva à matéria. Alguns resultados não traziam a data, e isso está indicado.
+- **Escopo:** o treino roda dentro da página da Lina, não chega como SMS ou WhatsApp de verdade. Mandar mensagens reais exigiria um canal autorizado e um consentimento mais detalhado.

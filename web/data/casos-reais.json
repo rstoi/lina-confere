@@ -1,0 +1,42 @@
+{
+  "aviso": "Casos reais noticiados pela imprensa brasileira, resumidos com nossas palavras, sem nome de vítima. Resumos feitos a partir do título e do trecho de cada reportagem, encontrados em busca na web em 05/12/2026. Valores e datas são os informados pelo veículo; confira a matéria original no link.",
+  "categorias": {
+    "falsa_central": [
+      { "resumo": "Idosa de 70 anos no Rio Grande do Sul foi convencida por telefone de que a conta sofria uma tentativa de fraude e transferiu as economias. A Polícia Civil fez operação contra a quadrilha.", "perda": "R$ 810 mil", "veiculo": "SBT News", "data": "2025-05", "url": "https://sbtnews.sbt.com.br/noticia/policia/golpe-do-pix-idosa-perde-r-810-mil-no-rio-grande-do-sul" },
+      { "resumo": "Bancário aposentado de 83 anos, em Campo Grande (MS), caiu no golpe do falso gerente de banco.", "perda": "R$ 393 mil", "veiculo": "Campo Grande News", "data": "não informada no resultado", "url": "https://www.campograndenews.com.br/cidades/capital/bancario-aposentado-de-83-anos-perde-r-393-mil-com-golpe-do-falso-gerente" },
+      { "resumo": "Médico de 75 anos em São Paulo perdeu dinheiro para golpistas que se passaram pelo gerente do banco, usando número de telefone falsificado.", "perda": "mais de R$ 85 mil", "veiculo": "Band", "data": "2025-12-21", "url": "https://www.band.com.br/saude/medico-de-75-anos-perde-r-85-mil-em-golpe-do-falso-gerente-de-banco-em-sp" }
+    ],
+    "mao_fantasma": [
+      { "resumo": "No golpe do acesso remoto (\"mão fantasma\"), o criminoso convence a vítima a instalar um aplicativo e passa a mexer no celular dela. A reportagem cita mais de 40 mil boletins de ocorrência, segundo PF e Febraban.", "perda": "mais de 40 mil ocorrências registradas", "veiculo": "Folha BV", "data": "não informada no resultado", "url": "https://www.folhabv.com.br/?p=91559" },
+      { "resumo": "Idoso de 61 anos em Bataguassu (MS) teve mais de 200 transferências feitas da conta por um golpista e só descobriu ao tentar sacar na agência.", "perda": "R$ 93 mil", "veiculo": "Campo Grande News", "data": "2025-12", "url": "https://www.campograndenews.com.br/cidades/interior/golpista-faz-mais-de-200-transferencias-e-leva-r-93-mil-de-idoso" }
+    ],
+    "falso_parente": [
+      { "resumo": "Idosa de Três Lagoas (MS) fez transferências a um golpista que se passou pelo filho, usando um número novo de WhatsApp.", "perda": "R$ 29 mil", "veiculo": "A Crítica (MS)", "data": "não informada no resultado", "url": "https://acritica.net/policia/idosa-perde-29-mil-golpe-falso-filho-tres-lagoas/" },
+      { "resumo": "Aposentada de 82 anos recebia ligações frequentes de um suposto neto em apuros que pedia segredo. Ela transferiu as economias em parcelas, até que a atendente do banco estranhou o padrão.", "perda": "economias da vida (valor não informado no resultado)", "veiculo": "Estado de Minas", "data": "2026-08-01", "url": "https://www.em.com.br/emfoco/2026/08/01/sem-desconfiar-do-pedido-de-sigilo-neusa-de-82-anos-passou-a-receber-4-ligacoes-por-semana-de-um-suposto-neto-em-apuros-transferiu-economias-em-3-parcelas-ate-que-a-atendente-do-banco-notou-o-pad/" }
+    ],
+    "inss": [
+      { "resumo": "PF e CGU revelaram que entidades descontavam mensalidades de aposentados e pensionistas sem autorização. A CGU informou que 97% dos entrevistados nunca autorizaram os descontos.", "perda": "cerca de R$ 6,3 bilhões cobrados entre 2019 e 2024 (estimativa da investigação)", "veiculo": "Correio Braziliense", "data": "2025-04", "url": "https://www.correiobraziliense.com.br/economia/2025/04/7130518-fraudes-no-inss-entenda-como-funcionava-o-esquema.html" },
+      { "resumo": "O INSS devolveu dinheiro a segurados que contestaram a fraude dos descontos, mas milhões ainda aguardavam. Golpistas aproveitam o tema para oferecer \"ajuda\" paga para receber o reembolso.", "perda": "R$ 3,6 bilhões devolvidos a quem contestou", "veiculo": "Diário do Comércio", "data": "não informada no resultado", "url": "https://diariodocomercio.com.br/economia/inss-devolve-segurados-fraude/" }
+    ],
+    "valores_a_receber": [
+      { "resumo": "O Banco Central alertou para o aumento de golpes com o Sistema de Valores a Receber: sites falsos parecidos com o gov.br pedem CPF, e um falso atendente cobra uma \"taxa\" para liberar um valor que não existe.", "perda": "valores típicos citados de R$ 3 mil a R$ 6 mil \"a receber\" para justificar a taxa", "veiculo": "InfoMoney", "data": "não informada no resultado", "url": "https://www.infomoney.com.br/minhas-financas/banco-central-alerta-sobre-aumento-de-golpes-no-sistema-de-valores-a-receber" },
+      { "resumo": "Golpistas criaram sites falsos de consulta de \"dinheiro esquecido\". A única página oficial é a do Banco Central, e a consulta é gratuita.", "perda": "dados pessoais e taxas falsas", "veiculo": "Metrópoles", "data": "não informada no resultado", "url": "https://www.metropoles.com/brasil/golpistas-criam-sites-falsos-para-consulta-de-dinheiro-esquecido" }
+    ],
+    "falso_investimento": [
+      { "resumo": "Aposentada de 70 anos no RS foi atraída a grupos que imitavam comunidades de investimento, viu o dinheiro \"render\" numa plataforma falsa e, ao tentar sacar, descobriu o golpe. Houve prisões em 2026.", "perda": "mais de R$ 37 milhões", "veiculo": "NSC Total", "data": "2026-08", "url": "https://www.nsctotal.com.br/seguranca/aposentada-viu-o-dinheiro-render-tentou-sacar-e-descobriu-golpe-que-levou-mais-de-r-37-milhoes" },
+      { "resumo": "A PF prendeu no Rio um suspeito do mesmo esquema. A polícia identificou pelo menos 140 possíveis vítimas da mesma dinâmica.", "perda": "R$ 37 milhões só da aposentada", "veiculo": "Acessa.com", "data": "2026-08", "url": "https://www.acessa.com/noticias/2026/08/336970-pf-prende-no-rio-suspeito-de-golpe-que-fez-idosa-perder-rs-37-milhoes.html" }
+    ],
+    "romance": [
+      { "resumo": "Idosa de 69 anos em Formosa (DF) fez empréstimos para mandar dinheiro a um golpista que fingia ser um bilionário famoso e dizia namorá-la.", "perda": "cerca de R$ 154 mil", "veiculo": "Diário do Nordeste", "data": "2025-02", "url": "https://diariodonordeste.verdesmares.com.br/ultima-hora/pais/idosa-perde-r-154-mil-em-emprestimos-ao-acreditar-que-se-relacionava-com-elon-musk-no-df-1.3614715" },
+      { "resumo": "Idosa de 63 anos em Taguatinga (DF) acreditou estar num relacionamento com um viúvo estrangeiro e enviou dinheiro.", "perda": "mais de R$ 70 mil", "veiculo": "SBT News", "data": "2025", "url": "https://sbtnews.sbt.com.br/noticia/brasil/idosa-perdeu-mais-de-r-70-mil-apos-cair-no-golpe-do-amor-no-distrito-federal" }
+    ],
+    "brinde_frete": [
+      { "resumo": "Procon do Paraná alertou para o golpe do \"falso presente\": a pessoa paga um frete pequeno na maquininha ou no link, e os dados do cartão são usados depois. Um consumidor recebeu uma cobrança alta na fatura.", "perda": "R$ 7 mil na fatura do cartão", "veiculo": "Bem Paraná", "data": "não informada no resultado", "url": "https://www.bemparana.com.br/consumidor/procon-do-parana-alerta-sobre-novo-golpe-do-falso-presente-de-pascoa/" },
+      { "resumo": "O golpe do brinde já fez vítimas em São Paulo e outras cidades. A entrega do presente depende de pagar um frete baixo, geralmente entre R$ 5 e R$ 20, e serve para capturar os dados do cartão.", "perda": "dados do cartão e compras feitas depois", "veiculo": "InfoMoney", "data": "não informada no resultado", "url": "https://www.infomoney.com.br/?p=2265048" }
+    ],
+    "falso_leilao": [
+      { "resumo": "Levantamento apontou mais de 52 mil brasileiros vítimas de falsos leilões de veículos, com sites que imitam leilões oficiais.", "perda": "mais de 52 mil vítimas", "veiculo": "Olhar Digital", "data": "não informada no resultado", "url": "https://olhardigital.com.br/fique_seguro/noticia/mais-de-52-mil-brasileiros-ja-cairam-em-golpe-de-falso-leilao-de-veiculos/103985" },
+      { "resumo": "Homem pagou por um carro num site falso que oferecia veículo \"fácil\" abaixo do preço.", "perda": "R$ 25 mil", "veiculo": "Garagem360", "data": "não informada no resultado", "url": "https://garagem360.com.br/homem-perde-r-25-mil-site-fake-veja-como-evitar-golpe-do-carro-facil/" }
+    ]
+  }
+}

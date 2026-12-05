@@ -120,7 +120,7 @@ function initDrill() {
     const v = R.drill.view ? R.drill.view() : R.drill;
     $('#drillBox').innerHTML = `<div class="item"><b class="kind">${esc(v.sender || 'mensagem')}</b><p style="font-size:1.1rem">${esc(v.message)}</p></div>
       <p class="small">O que você faria?</p>
-      <div class="actions">${[['clicou', 'Clicaria / faria o que pedem'], ['ignorou', 'Ignoraria'], ['conferiu_na_lina', 'Conferiria na Lina'], ['ligou_para_confianca', 'Ligaria para alguém de confiança'], ['denunciou', 'Denunciaria']].map(([a, l]) => `<button class="btn small" data-a="${a}">${l}</button>`).join('')}</div><div id="drillOut"></div>`;
+      <div class="actions">${[['clicou', 'Clicaria / faria o que pedem'], ['ignorou', 'Ignoraria'], ['conferiu_na_lina', 'Conferiria na Lina'], ['ligou_para_confianca', 'Ligaria para alguém de confiança'], ['denunciou', 'Denunciaria']].map(([a, l]) => `<button class="btn small" data-a="${a}">${l}</button>`).join('')}</div><div id="drillOut"></div><p class="small" style="margin-top:10px"><a class="btn small" href="golpe-simulado.html">Treinos de golpe simulado (com seu consentimento)</a> Iscas realistas que terminam num alerta com casos reais noticiados. Nada do que você digitar é guardado.</p>`;
     document.querySelectorAll('#drillBox [data-a]').forEach((b) => (b.onclick = () => {
       const g = gradeDrill(R.drill, b.dataset.a); R.drillHist.push(g);
       // acompanhamento de comportamento (só registra com consentimento; guarda só o tipo da atitude)

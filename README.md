@@ -5,7 +5,7 @@
 - 🔗 **Demo (abre no navegador, sem login e sem instalar nada):** https://rstoi.github.io/lina-confere/
 - 🎬 **Vídeo pitch (2min43):** https://rstoi.github.io/lina-confere/pitch.html
 - 🎞️ **Slides com narração em voz:** https://rstoi.github.io/lina-confere/slides.html
-- ✅ **Testes:** `node --test "tests/*.test.mjs" "lab/test/*.test.mjs"` → 195 testes, também rodando no GitHub Actions a cada envio.
+- ✅ **Testes:** `node --test "tests/*.test.mjs" "lab/test/*.test.mjs"` → 221 testes, também rodando no GitHub Actions a cada envio.
 
 Proteção contra golpes pensada para quem as quadrilhas mais atacam: **pessoas idosas e investidores iniciantes**. Do outro lado, um laboratório que prova que o sistema que grava na blockchain também está protegido.
 
@@ -18,8 +18,8 @@ Proteção contra golpes pensada para quem as quadrilhas mais atacam: **pessoas 
 | **3 · Protocolo e 30 minutos** | Protocolo de verificação para o investidor (código de sessão, comunicado assinado, página/selo "isto é oficial?", 3 regras de ouro) e roteiro de resposta da empresa nos primeiros 30 minutos de um golpe. |
 | **4 · Laboratório de segurança** | Sistema fictício criado pelo time (login, painel, envio de documentos, SQLite e a rotina que grava num registro encadeado). Tem 8 falhas plantadas de propósito, demonstradas, corrigidas e cobertas por testes; teste de sobrecarga; limite de requisições; honeypot; alertas de incidente. Detalhes em [`docs/RELATORIO_LAB.md`](docs/RELATORIO_LAB.md). |
 | **5 · Como medimos** | Acertos e falsos positivos medidos **ao vivo** em 51 mensagens fictícias (27 golpes e 24 legítimas, incluindo legítimas com tom urgente), com matriz de confusão e lista dos erros e suas consequências. |
-| **6 · Rede Lina** | Proteção colaborativa **com consentimento**: indicadores anônimos (hash) com alerta por quórum e reputação; pacotes de regras **assinados por 2 de 3 mantenedores** e distribuídos automaticamente (anti-rollback, anti-ReDoS); aprendizado local com humano no circuito; treinos de golpe simulados; honeypot que alimenta a rede; radar de tendências de notícias e fóruns sem perfilar pessoas. Detalhes em [`docs/REDE_LINA.md`](docs/REDE_LINA.md). |
-| **Aprimoramento até a saturação** (aba 5) | Quatro frentes simultâneas testadas com **atacantes sintéticos** (mais de 60 perfis, com técnicas de evasão) contra **usuários sintéticos** (mais de 40 perfis e comportamentos), em rodadas medidas em lotes reservados inéditos, até não haver mais ganho. Mensagens: ~91% de detecção com 0% de alarme falso, mantida com golpes inéditos (INSS, mão fantasma, QR Code); identificadores: 96–99% com 0%; transações: 100% com 0%; laboratório: 10/10 invasores bloqueados e alertados. Protocolo em [`docs/SATURACAO.md`](docs/SATURACAO.md); dados em `web/data/saturacao/`. |
+| **6 · Rede Lina** | Proteção colaborativa **com consentimento**: indicadores anônimos (hash) com alerta por quórum e reputação; pacotes de regras **assinados por 2 de 3 mantenedores** e distribuídos automaticamente (anti-rollback, anti-ReDoS); aprendizado local com humano no circuito; treinos de golpe simulados; honeypot que alimenta a rede; radar de tendências de notícias e fóruns sem perfilar pessoas; **relatório semanal de comportamento** (você × rede × assistente, melhora ou piora, com botões para continuar ou interromper) e assistente que se avalia e ajusta a estratégia todo dia, tudo no aparelho; **treinos de golpe simulado** com consentimento ([`golpe-simulado.html`](https://rstoi.github.io/lina-confere/golpe-simulado.html)): 10 iscas realistas sobre assuntos virais que terminam num alerta "se fosse golpe, você poderia ter perdido…" com casos reais noticiados e fonte; nada digitado é guardado. Detalhes em [`docs/REDE_LINA.md`](docs/REDE_LINA.md). |
+| **Aprimoramento até a saturação** (aba 5) | Cinco frentes simultâneas testadas com **atacantes sintéticos** (mais de 60 perfis, com técnicas de evasão) contra **usuários sintéticos** (mais de 40 perfis e comportamentos), em rodadas medidas em lotes reservados inéditos, até não haver mais ganho. Mensagens: proteção (golpes com pedido que recebem vermelho) de 96,1–96,9% em frases inéditas e 99,3% num banco de 141 paráfrases escritas à mão, com 0% de alarme falso, inclusive em mensagens legítimas virais (teste MBTI, ginástica de cadeira, Meu INSS, valores a receber, azeite); a meta de 99% em frases inéditas não foi atingida; identificadores: 96–99% com 0%; transações: 100% com 0%; laboratório: 10/10 invasores bloqueados e alertados; honeypot: captura de atacantes 1,4% → 92,3% com 0% de alarme falso e nenhum vazamento. Protocolo em [`docs/SATURACAO.md`](docs/SATURACAO.md); dados em `web/data/saturacao/`. |
 | **7 · Registro e sobre** | Simule um registro **adulterado** ou **vencido** e veja a Lina recusar o selo. |
 
 **Extra, fora da demo:** a extensão [`extension/`](extension/) "Lina Sempre Ativa" para PCs e notebooks. Só liga com consentimento, deixa o ícone sempre visível, confere sites e links no mesmo registro assinado e tem pausa e "desligar e apagar".
@@ -39,7 +39,7 @@ Proteção contra golpes pensada para quem as quadrilhas mais atacam: **pessoas 
 Requisito: Node.js 22+ (testado no 26). Não há dependências para instalar.
 ```
 node scripts/serve.mjs web                          # demo em http://127.0.0.1:8080
-node --test "tests/*.test.mjs" "lab/test/*.test.mjs" # 195 testes
+node --test "tests/*.test.mjs" "lab/test/*.test.mjs" # 221 testes
 LAB_MODE=vulneravel node lab/app.mjs                # laboratório vulnerável (só 127.0.0.1)
 node scripts/lab-report.mjs                         # regenera o relatório do laboratório
 node scripts/evaluate.mjs                           # avaliação das mensagens
