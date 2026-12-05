@@ -36,4 +36,17 @@
 /* Quem é iniciante vê só o essencial: cor, o que a Lina diz e o que fazer */
 body.fam-simples .comentar,body.fam-simples .reacoes .chip:not([data-reage="apaguei"]){display:none}
 body.fam-simples .msg-texto{font-size:1.1rem}
+/* Importar conversa do WhatsApp */
+#waArquivo{padding:14px;border:2px dashed var(--petroleo);background:#f4fafb;cursor:pointer}
+.wa-resumo{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-top:12px}
+.wa-resumo p{margin:4px 0}
+.wa-kpis{list-style:none;padding:0;margin:8px 0;display:grid;gap:6px}
+.wa-kpis li{background:var(--bege);border-radius:10px;padding:6px 10px}
+.wa-kpis .k-privado{background:#eef6f8}.wa-kpis .k-bad{background:var(--bad-bg)}.wa-kpis .k-warn{background:#fff1df}
+.wa-lista{display:grid;gap:8px;margin:10px 0}
+.wa-item{display:flex;gap:10px;align-items:flex-start;border:2px solid;border-left-width:8px;border-radius:12px;padding:10px 12px;cursor:pointer;word-break:break-word}
+.wa-item input{width:22px;height:22px;flex:none;margin-top:4px}
+/* Convite */
+.conv-chegada{border:3px solid var(--laranja);background:#fff7ef}
+#convLink{font-size:.85rem;color:var(--muted)}
 @media (max-width:700px){.comentar{flex-direction:column}.msg{padding-left:14px}}

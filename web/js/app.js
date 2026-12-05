@@ -7,6 +7,7 @@ import { initSaturacao } from './saturacao-ui.js';
 import { registrar } from './comportamento-ui.js';
 import { htmlPrimeirosMinutos } from './primeiros-minutos.js';
 import { initFamilia, postarNoMural } from './familia.js';
+import { initFamiliaExtra } from './familia-extra.js';
 const combine = (text) => combineCore(text, state.loaded, { reforcado: state.reforcado, modelo: state.modelo });
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -389,7 +390,7 @@ async function boot() {
   state.txs = Array.isArray(txs) ? txs : txs.cases || txs.transactions || [];
   await setRegistryMode('valido');
   renderExamples();
-  try { initFamilia({ combine, esc }); } catch (e) { console.error('Família', e); }
+  try { initFamilia({ combine, esc }); initFamiliaExtra({ combine, esc, showTab }); } catch (e) { console.error('Família', e); }
   initTx();
   await initStatic();
   initLab();

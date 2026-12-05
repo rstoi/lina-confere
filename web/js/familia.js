@@ -59,7 +59,7 @@ const desarma = (s) => ctx.esc(s).replace(/(https?):\/\//gi, '$1[:]//').replace(
 
 function analisa(texto) { try { return ctx.combine(texto); } catch { return { level: 'neutral', title: 'Não consegui analisar.', lead: '' }; } }
 
-export function postarNoMural(texto, porId) {
+export function postarNoMural(texto, porId, meta = null) {
   if (!st) load();
   const t = String(texto || '').trim(); if (!t) return null;
   const quem = porId || st.eu;
@@ -69,7 +69,7 @@ export function postarNoMural(texto, porId) {
     if (!igual.quem.includes(quem)) igual.quem.push(quem);
     save(); render(); return { repetida: true, post: igual };
   }
-  const post = { id: 'p' + Date.now(), texto: t, por: quem, em: Date.now(), vezes: 1, quem: [quem], comentarios: [], reacoes: {} };
+  const post = { id: 'p' + Date.now() + Math.random().toString(36).slice(2, 6), texto: t, por: quem, em: Date.now(), vezes: 1, quem: [quem], comentarios: [], reacoes: {}, ...(meta ? { meta } : {}) };
   st.mural.unshift(post); save(); render(); return { repetida: false, post };
 }
 
@@ -98,7 +98,7 @@ function renderMembros() {
 function renderMural() {
   const box = $('#famMural'); if (!box) return;
   const cont = { todas: st.mural.length, bad: 0, warn: 0, ok: 0, neutral: 0 };
-  const itens = st.mural.map((p) => { const c = analisa(p.texto); cont[c.level]++; return { p, c }; })
+  const itens = st.mural.map((p) => { const c = p.meta?.nivel ? { level: p.meta.nivel, title: p.meta.titulo || '', lead: '' } : analisa(p.texto); cont[c.level]++; return { p, c }; })
     .sort((a, b) => b.p.em - a.p.em);
   document.querySelectorAll('#famFiltros [data-f]').forEach((b) => {
     const f = b.dataset.f; b.setAttribute('aria-pressed', String(f === filtro)); b.querySelector('.n').textContent = cont[f] ?? 0;
@@ -113,7 +113,7 @@ function renderMural() {
     const conselhoVermelho = c.level === 'bad' || c.level === 'warn';
     return `<article class="msg ${cor.cls}" aria-label="${cor.nome}">
       <header class="msg-topo"><span class="msg-cor">${cor.curto}</span>
-        <span class="small">trazida por <b>${ctx.esc(membro(p.por).nome)}</b> · ${quando(p.em)}</span>
+        <span class="small">${p.meta?.grupo ? `importada do grupo <b>${ctx.esc(p.meta.grupo)}</b> · enviada por ${ctx.esc(p.meta.autor || "—")}${p.meta.data ? ` em ${ctx.esc(p.meta.data)}` : ""}` : `trazida por <b>${ctx.esc(membro(p.por).nome)}</b> · ${quando(p.em)}`}</span>
         ${p.vezes > 1 ? `<span class="circulando" title="A mesma mensagem foi trazida ${p.vezes} vezes">🔁 chegou ${p.vezes} vezes${p.quem.length > 1 ? ` · ${p.quem.length} pessoas` : ''}</span>` : ''}</header>
       <blockquote class="msg-texto">${desarma(p.texto)}</blockquote>
       <p class="msg-lina"><img src="img/lina-rosto.png" alt=""> <span><b>Lina:</b> ${ctx.esc(c.title)}${smp ? '' : ` ${ctx.esc(c.lead || '')}`}</span></p>
@@ -135,6 +135,20 @@ function renderMural() {
 }
 
 function render() { if (!ctx || !$('#famMural')) return; renderMembros(); renderMural(); document.body.classList.toggle('fam-simples', simples()); }
+
+// ---------- Convite: link para outra pessoa entrar na família (sem mensagens, só nomes e papéis) ----------
+export function dadosConvite() {
+  if (!st) load();
+  return { f: st.nomeFamilia || 'Família de ' + eu().nome.split(' ')[0], c: eu().nome, m: st.membros.map((m) => [m.nome, m.papel, m.nivel]) };
+}
+export function definirNomeFamilia(nome) { if (!st) load(); st.nomeFamilia = String(nome || '').trim().slice(0, 60); save(); }
+export function entrarNaFamilia(conv, nome, papel, nivel) {
+  st = { eu: null, nomeFamilia: String(conv.f || '').slice(0, 60), membros: [], mural: [] };
+  (conv.m || []).slice(0, 30).forEach(([n, p, v], i) => st.membros.push({ id: 'c' + i, nome: String(n).slice(0, 40), papel: PAPEL[p] ? p : 'familiar', nivel: NIVEL[v] ? v : 'intermediario' }));
+  let me = st.membros.find((m) => m.nome.toLowerCase() === String(nome).trim().toLowerCase());
+  if (!me) { me = { id: 'm' + Date.now(), nome: String(nome).trim().slice(0, 40), papel: PAPEL[papel] ? papel : 'familiar', nivel: NIVEL[nivel] ? nivel : 'intermediario' }; st.membros.push(me); }
+  st.eu = me.id; save(); render();
+}
 
 export function initFamilia(opts) {
   ctx = opts; load();

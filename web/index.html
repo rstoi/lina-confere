@@ -126,6 +126,17 @@
     </div>
   </div>
 
+
+  <div class="card conv-chegada" id="convChegada" hidden>
+    <h2 id="convTitulo" style="margin-top:0">Você foi convidado para uma família.</h2>
+    <p>Na família: <b id="convMembros"></b>. Ninguém vê suas conversas: aqui vocês só trazem as mensagens estranhas para conferir juntos.</p>
+    <div class="row wrap">
+      <input id="convMeuNome" placeholder="Seu nome (ex.: Pedro, sobrinho)" aria-label="Seu nome">
+      <select id="convMeuPapel" aria-label="Seu papel" style="flex:1 1 180px;width:auto"><option value="familiar">🙂 Familiar</option><option value="protegida">💛 Pessoa protegida</option><option value="conselheiro">⭐ Conselheiro de tecnologia</option></select>
+      <select id="convMeuNivel" aria-label="Sua familiaridade com tecnologia" style="flex:1 1 160px;width:auto"><option value="iniciante">●○○ Iniciante</option><option value="intermediario" selected>●●○ Intermediário</option><option value="avancado">●●● Avançado</option></select>
+    </div>
+    <div class="actions"><button type="button" class="btn primary" id="convEntrar">Entrar na família</button><button type="button" class="btn ghost" id="convDepois">Agora não</button></div>
+  </div>
   <div class="card fam-eu">
     <div class="label-row">
       <label for="famEu" class="big-label">Quem está usando agora?</label>
@@ -148,6 +159,19 @@
     <p class="small" id="famAviso" aria-live="polite" style="margin:8px 0 0"></p>
   </form>
 
+
+  <div class="card passo-card" id="waImport">
+    <div class="label-row">
+      <label for="waArquivo" class="big-label">📥 Conferir uma conversa de grupo do WhatsApp</label>
+      <button type="button" class="tip" aria-expanded="false" aria-controls="tip-wa">❔ Como exportar?</button>
+    </div>
+    <div class="tip-bubble" id="tip-wa" hidden><img src="img/lina-rosto.png" alt=""><div>
+      No WhatsApp, abra o grupo, toque nos <b>três pontinhos ⋮</b> (ou no nome do grupo, no iPhone) → <b>Mais</b> → <b>Exportar conversa</b>. Escolha <b>Sem mídia</b> (mais leve) ou <b>Anexar mídia</b> (para eu checar os arquivos) e salve o arquivo <b>.zip</b>. Depois escolha esse arquivo aqui.
+      <br>🔒 <b>Sua privacidade:</b> eu leio tudo <b>só no seu aparelho</b>. Conversa pessoal é <b>descartada</b>; guardo só o que importa para a segurança (golpes, links suspeitos e arquivos perigosos), com os nomes trocados por “Participante 1, 2…”.</div></div>
+    <input type="file" id="waArquivo" accept=".zip,.txt,application/zip,text/plain">
+    <p class="small muted" style="margin:6px 0 0">Sem um arquivo à mão? Use o <a href="data/exemplo-grupo-whatsapp.zip" download>exemplo fictício (.zip)</a>.</p>
+    <div id="waResultado" aria-live="polite"></div>
+  </div>
   <div class="card">
     <div class="label-row">
       <h2 style="margin:0">Mural da família</h2>
@@ -162,6 +186,21 @@
     <div id="famMural" aria-live="polite"></div>
   </div>
 
+
+  <div class="card" id="convCard">
+    <h2 style="margin-top:0">🔗 Convidar alguém da família</h2>
+    <p>Gere um link e mande para filhos, netos, sobrinhos… Quem abrir entra na família com um toque. O link leva <b>só os nomes e papéis</b>, nunca as mensagens.</p>
+    <div class="row wrap"><input id="convNomeFamilia" placeholder="Nome da família (ex.: Família Silva)" aria-label="Nome da família"><button type="button" class="btn" id="convGerar">Gerar link de convite</button></div>
+    <div id="convPronto" hidden>
+      <input id="convLink" readonly aria-label="Link de convite" style="margin-top:10px">
+      <div class="actions">
+        <a class="btn primary" id="convWhats" href="#" target="_blank" rel="noopener">💬 Mandar pelo WhatsApp</a>
+        <button type="button" class="btn" id="convCompartilhar">📤 Compartilhar</button>
+        <button type="button" class="btn ghost" id="convCopiar">📋 Copiar convite</button>
+      </div>
+      <p class="small" id="convMsg" aria-live="polite"></p>
+    </div>
+  </div>
   <details class="card trusted">
     <summary><span class="trusted-title">👨‍👩‍👧 Pessoas da família</span> <span class="small muted">Adicionar, remover e ver papéis</span></summary>
     <div id="famMembros" class="membros"></div>
