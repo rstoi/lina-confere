@@ -154,7 +154,13 @@ export function montarRelatorio(eventos, fim, coletivo = COLETIVO_SIMULADO, diar
   const sem = (k) => eventos.filter((e) => e.t >= fim - (k + 1) * SEMANA && e.t < fim - k * SEMANA);
   const atual = indice(sem(0)), anterior = indice([...sem(1), ...sem(2)]);
   const serie = [3, 2, 1, 0].map((k) => ({ semana: -k, ...indice(sem(k)) }));
-  const tend = tendencia(atual, anterior);
+  let tend = tendencia(atual, anterior);
+  // tendência longa: últimas 2 semanas × semanas 3 a 5 atrás. Pega a piora (ou melhora) GRADUAL, que a comparação
+  // semana a semana não vê, e avalia quem usa pouco (junta mais semanas até ter ações suficientes).
+  const recentes = indice([...sem(0), ...sem(1)]), base = indice([...sem(2), ...sem(3), ...sem(4)]);
+  const longa = tendencia(recentes, base);
+  if ((tend.tipo === 'estavel' || tend.tipo === 'poucos_dados') && (longa.tipo === 'piora' || longa.tipo === 'melhora') && Math.abs(longa.z) >= 2.24) tend = { ...longa, janela: 'longa' }; // exige mais certeza (97,5%) na janela longa
+  else if (tend.tipo === 'poucos_dados' && longa.tipo === 'estavel') tend = { ...longa, janela: 'longa' }; // quem usa pouco também recebe avaliação
   const pct = atual.n >= MIN_EVENTOS ? percentil(atual.valor, coletivo) : null;
   const medColetivo = mediana(coletivo);
   const contagem = {}; for (const e of sem(0)) contagem[e.tipo] = (contagem[e.tipo] || 0) + 1;

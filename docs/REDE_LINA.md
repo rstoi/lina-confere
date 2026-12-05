@@ -174,3 +174,26 @@ Testes em `tests/golpe-simulado.test.mjs`. Eles usam usuários sintéticos desat
 **Limites**
 - **Casos reais:** foram resumidos a partir do título e do trecho das reportagens encontradas em busca na web em 05/12/2026, e o link leva à matéria. Alguns resultados não traziam a data, e isso está indicado.
 - **Escopo:** o treino roda dentro da página da Lina, não chega como SMS ou WhatsApp de verdade. Mandar mensagens reais exigiria um canal autorizado e um consentimento mais detalhado.
+
+## Verificação independente: detecção de comportamento de risco (monitoramento consentido)
+`scripts/verificar-comportamento.mjs` usa um gerador de usuários próprio, diferente de `simularPerfil`: 300 usuários por perfil, 8 semanas cada, relatórios da semana 3 à 8. Os critérios estão em `tests/comportamento-verificacao.test.mjs`.
+
+| Perfil | Antes | Depois da melhoria |
+|---|---|---|
+| Piora brusca (ex.: começou um "romance" online): detectada | 93%, ~1,1 semana | **99,7%**, ~1,1 semana |
+| Piora gradual: detectada | 47%, ~2,7 semanas | **78%**, ~2,5 semanas |
+| Melhora depois de treinos: detectada | 80% | **97%** |
+| "Piorou" falso em quem não mudou (por relatório) | 2,8% | 3,4% |
+| Arriscado o tempo todo abaixo da mediana da rede | 99% | 99% |
+| Quem usa pouco (2 ações/semana) sem avaliação ("poucos dados") | 98% | **19%** |
+| Registro sem consentimento ou depois de interromper | nenhum | nenhum |
+
+**O que mudou:**
+- Além da comparação da semana atual com as duas anteriores, o relatório agora compara as últimas 2 semanas com as semanas 3 a 5 atrás.
+- Para essa comparação longa, a exigência estatística é maior (|z| ≥ 2,24, cerca de 97,5%).
+- O ajuste pega a piora gradual e avalia quem usa pouco. O custo é um pouco mais de "piorou" falso: 2,8% → 3,4% dos relatórios.
+
+**Limites:**
+- O app só vê o que acontece dentro dele.
+- Quem usa muito pouco ainda fica sem avaliação em cerca de 1 de cada 5 relatórios.
+- A rede usada na comparação é simulada na demo.
