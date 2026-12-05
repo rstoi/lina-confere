@@ -7,7 +7,7 @@ Lina Confere
 Antes de clicar, de pagar ou de assinar, pergunta pra Lina. Um verificador "isto é oficial?" para quem as quadrilhas mais atacam, pessoas idosas e investidores iniciantes. A pessoa cola um link, telefone, carteira, código de sessão ou mensagem, e a Lina confere em milissegundos num registro oficial assinado (Ed25519), com versão, validade e revogação. A resposta é "oficial", "pare!", "não reconhecido" ou, se a lista foi adulterada ou venceu, "não consigo confirmar", nunca um selo verde por engano. Antes de qualquer assinatura na carteira, a Lina traduz em português o que vai sair, para quem e por quê, e simula saldo e permissões. Do lado da empresa: protocolo de verificação e roteiro dos primeiros 30 minutos de um golpe, e um laboratório próprio onde 8 falhas do sistema que grava na blockchain foram demonstradas, corrigidas e provadas com testes. A Rede Lina soma proteção colaborativa com consentimento: alertas anônimos por quórum, melhorias assinadas, treinos e honeypot. Tudo roda no navegador, sem instalar nada.
 
 ## Vídeo pitch ou slides
-https://rstoi.github.io/lina-confere/pitch.html  (vídeo de 2min43 com legendas; slides narrados em /slides.html)
+https://rstoi.github.io/lina-confere/pitch.html  (vídeo de 2min53 com legendas; slides narrados em /slides.html)
 
 ## Código-fonte
 https://github.com/rstoi/lina-confere
