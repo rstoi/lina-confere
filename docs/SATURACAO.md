@@ -213,3 +213,17 @@ Pedimos a agentes separados, sem acesso ao repositório nem às regras, que escr
 - A meta de 99% foi atingida no gerador próprio (99,9%), mas **não** em mensagens novas de outros autores.
 - Cada ganho de proteção nessa faixa custa alarme falso, e a precisão em uso real já é baixa (~23–30% dos alertas a 1% de golpes).
 - O caminho para ir além é ter dados reais, não mais ajuste.
+
+### 99% como padrão (decisão do participante, 05/12 ~06h25)
+O participante escolheu buscar 99% de proteção como padrão, aceitando mais alarme falso se fosse preciso.
+
+| Passo | Medida |
+|---|---|
+| Limiar escolhido no conjunto **K** (já medido; virou validação): 0,3 com sinal das regras e 0,6 sem sinal | K: 98,0% → **100%** de proteção, alarme falso igual (3,3%) |
+| Regressões | Gerador 16010: 99,97% / 0,63%. 67 legítimas virais: nenhuma em vermelho. 234 testes passando |
+| **Lacrado P (outro autor, 100 golpes + 100 legítimas, medido uma única vez)** | **100/100 golpes em vermelho (IC 95%: 96,3–100%), 1/100 alarme falso (IC 0,2–5,4%)**; só regras: 83% |
+
+**Ressalvas:**
+- O P é pequeno: com 100 golpes, o intervalo de confiança vai de 96,3% a 100%. O resultado é compatível com 99%, mas não o prova sozinho.
+- Nos lacrados anteriores, medidos com limiares menos sensíveis, ficou em cerca de 98%.
+- O alarme falso esperado está entre 1% e 3%, conforme o autor das mensagens.

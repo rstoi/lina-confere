@@ -7,8 +7,9 @@ import { probGolpe } from './modelo.js';
 // escritos de jeitos novos, ao custo de um pouco de alarme falso. Limiar escolhido na validação (16002) e medido num lote
 // inédito: em seis lotes novos (16010–16015) a proteção ficou entre 99,41% e 99,69%, com 1,1–1,3% de alarme falso
 // (só regras: ~96% e 0%). Ver docs/SATURACAO.md.
-// O limiar depende do que as regras já viram: com algum sinal (atenção) basta 0,5; sem nenhum sinal, exige 0,8.
-export const LIMIAR_REFORCADO = { comSinal: 0.5, semSinal: 0.7 };
+// O limiar depende do que as regras já viram: com algum sinal (atenção) basta 0,3; sem nenhum sinal, exige 0,6.
+// Escolhido no conjunto K (validação) para buscar 99%; medido uma vez no lacrado P: 100/100 golpes, 1/100 alarme falso.
+export const LIMIAR_REFORCADO = { comSinal: 0.3, semSinal: 0.6 };
 
 export function looksLikeSingleItem(text) {
   const t = text.trim();
