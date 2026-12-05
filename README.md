@@ -3,7 +3,8 @@
 **Hacklab Glina 2026 · Desafio 10, "Não caia no golpe nem deixe invadir"**
 
 - 🔗 **Demo (abre no navegador, sem login e sem instalar nada):** https://rstoi.github.io/lina-confere/
-- 🎞️ **Apresentação (slides com narração em voz):** https://rstoi.github.io/lina-confere/slides.html
+- 🎬 **Vídeo pitch (2min43):** https://rstoi.github.io/lina-confere/pitch.html
+- 🎞️ **Slides com narração em voz:** https://rstoi.github.io/lina-confere/slides.html
 - ✅ **Testes:** `node --test "tests/*.test.mjs" "lab/test/*.test.mjs"` → 127 testes, também rodando no GitHub Actions a cada envio.
 
 Proteção contra golpes pensada para quem as quadrilhas mais atacam: **pessoas idosas e investidores iniciantes**. Do outro lado, um laboratório que prova que o sistema que grava na blockchain também está protegido.

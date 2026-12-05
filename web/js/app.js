@@ -180,6 +180,7 @@ function initTx() {
   const go = () => { const c = state.txs[+sel.value]; $('#txJson').value = JSON.stringify(c.tx || { typedData: c.typedData }, null, 2); renderTx(c); };
   sel.onchange = go;
   $('#txDecodeBtn').onclick = () => { try { const tx = JSON.parse($('#txJson').value); renderTx({ title: 'Transação colada', tx: tx.typedData ? undefined : tx, typedData: tx.typedData, context: state.txs[+sel.value]?.context }); } catch (e) { $('#txResult').innerHTML = `<p class="v-neutral card">JSON inválido: ${esc(e.message)}</p>`; } };
+  const qtx = new URLSearchParams(location.search).get('tx'); if (qtx && state.txs[+qtx]) sel.value = qtx;
   if (state.txs.length) go();
 }
 

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vídeo pitch — Lina Confere (Hacklab Glina 2026 · Desafio 10)</title>
+<link rel="icon" href="img/lina-rosto.png">
+<link rel="stylesheet" href="css/app.css">
+<style>video{width:100%;border-radius:14px;background:#000;display:block}main{max-width:1000px}</style>
+</head>
+<body>
+<header class="top"><div class="brand"><img src="img/lina-rosto.png" alt="" class="brand-face"><div><strong>Lina Confere · vídeo pitch</strong><span class="tag">Hacklab Glina 2026 · Desafio 10 · 2min43</span></div></div></header>
+<main>
+  <video id="v" controls playsinline preload="auto" src="video/pitch.webm" poster="img/capa-time.png"></video>
+  <p class="small muted">Vídeo com legendas, montado a partir de telas reais da demo. Prefere com voz? Abra os <a href="slides.html">slides com narração</a>. Para testar tudo: <a href="./">demo</a> · <a href="https://github.com/rstoi/lina-confere">código</a>.</p>
+  <details class="card"><summary>Transcrição</summary><ol id="tr" class="steps"></ol></details>
+</main>
+<script>
+const T=['Oi! Eu sou a Lina. Antes de clicar, de pagar ou de assinar… pergunta pra Lina.','Golpistas miram quem mais confia: pessoas idosas e investidores iniciantes. E ninguém consegue conferir o que é oficial.','Cole uma mensagem, link, telefone, carteira ou código. A Lina confere em milissegundos — no seu aparelho.','“Oi mãe, troquei de número… me faz um Pix? Não conta pro pai.” → Pare! A Lina mostra os sinais e o que fazer agora.','gIina-investimentos.example — um “I” maiúsculo no lugar do “l”. A Lina compara com o registro oficial assinado e pega a imitação.','O assessor de verdade fala um código que vale minutos. Código no registro assinado = oficial. Vencido ou inventado = desligue.','A carteira mostra códigos. A Lina traduz: “essa carteira poderá gastar TODO o seu saldo, sem limite”. E simula o antes e o depois.','Três jeitos de checar em 10 segundos — e um roteiro para a empresa nos primeiros 30 minutos de um golpe: revogar, avisar, derrubar.','Quem escreve na blockchain é um servidor comum. Invadimos a nossa cópia com 8 falhas, corrigimos e provamos com testes automáticos.','Medimos acertos e alarmes falsos ao vivo, com os erros à mostra.','Rede colaborativa com consentimento: alertas anônimos por quórum, melhorias assinadas por 2 de 3 mantenedores, treinos de golpe e honeypot.','O golpista pode copiar o selo — mas o selo leva à Lina, e a Lina confere tudo no registro assinado.','Confiança verificável é o produto. Funciona hoje, no navegador, sem instalar nada. Antes de clicar, pergunta pra Lina!'];
+document.getElementById('tr').innerHTML=T.map(t=>'<li>'+t.replace(/</g,'&lt;')+'</li>').join('');
+</script>
+</body>
+</html>

@@ -168,3 +168,18 @@ export async function initRede() {
   R.bridge = bridgeBroadcastChannel(R.net, 'rede-lina-demo');
   renderMe(); renderNet(); initNetButtons(); await initSkills(); initDrill(); await initHoneypot(); await initRadar();
 }
+
+// ?auto=1: roda as simulações sozinho (usado para gravar o vídeo e para a banca ver tudo de uma vez)
+if (new URLSearchParams(location.search).get('auto')) {
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  (async () => {
+    for (let i = 0; i < 50 && !R.net; i++) await wait(200);
+    await wait(500);
+    document.getElementById('netDemo1')?.click(); await wait(2500);
+    document.getElementById('skEvil')?.click(); await wait(800);
+    document.getElementById('skV2')?.click(); await wait(800);
+    document.getElementById('skTest')?.click(); await wait(300);
+    document.getElementById('hpRun')?.click(); await wait(2500);
+    document.getElementById('drillNew')?.click();
+  })();
+}
