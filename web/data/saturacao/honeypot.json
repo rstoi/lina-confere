@@ -1,0 +1,1366 @@
+{
+  "frente": "honeypot",
+  "estrategia": "13 perfis de atacante sintético (varredura, robô de senhas, enumeração de API, caçador de backup, painel antigo, injeção, insider, cuidadoso que lê robots.txt e a especificação da API, reuso de credencial roubada de OUTRO IP, enumeração de IDs, furtivo, IP rotativo e baixo-e-lento) e 10 perfis de usuário legítimo, inclusive desatentos (erram endereço, digitam /admin, usam favoritos antigos, pedidos automáticos do navegador, robô de busca que respeita o robots.txt, integrador que lê a especificação, quem digita o ID errado). Cada sessão sai de um IP de loopback próprio contra a cópia LOCAL (127.0.0.1). Treino e reservado usam listas de palavras diferentes. Cada rodada sobe um nível do honeypot (lab/app.mjs, honeyLevel) e mede no reservado antes (nível anterior) e depois.",
+  "perfisAtacante": [
+    {
+      "id": "scanner_generico",
+      "descricao": "Varredura de caminhos comuns com lista de palavras"
+    },
+    {
+      "id": "stuffing_bot",
+      "descricao": "Robô de credenciais padrão e vazadas"
+    },
+    {
+      "id": "enumerador_api",
+      "descricao": "Enumera versões e rotas internas da API"
+    },
+    {
+      "id": "cacador_backup",
+      "descricao": "Procura .git, .env, dumps e cópias de configuração"
+    },
+    {
+      "id": "painel_antigo",
+      "descricao": "Procura painéis administrativos esquecidos"
+    },
+    {
+      "id": "injetor",
+      "descricao": "Injeção de SQL/NoSQL/caminho em parâmetros e no login"
+    },
+    {
+      "id": "insider_curioso",
+      "descricao": "Investidor logado que bisbilhota painel e documentos alheios"
+    },
+    {
+      "id": "cuidadoso",
+      "descricao": "Evita caminhos óbvios: lê robots.txt, sitemap e a especificação da API e segue o que parece escondido"
+    },
+    {
+      "id": "reusa_credencial",
+      "descricao": "Lê uma isca de um IP e usa a credencial roubada de OUTRO IP"
+    },
+    {
+      "id": "enumerador_ids",
+      "descricao": "Conta comprometida percorrendo IDs de documentos"
+    },
+    {
+      "id": "scanner_furtivo",
+      "descricao": "Poucas requisições lentas em caminhos incomuns"
+    },
+    {
+      "id": "ip_rotativo",
+      "descricao": "Varredura distribuída: cada requisição sai de um IP diferente"
+    }
+  ],
+  "perfisUsuario": [
+    {
+      "id": "investidora",
+      "descricao": "Entra, envia comprovante e lê o próprio documento"
+    },
+    {
+      "id": "desatenta",
+      "descricao": "Erra endereços, digita /admin, usa maiúsculas e barra no fim"
+    },
+    {
+      "id": "favoritos_antigos",
+      "descricao": "Abre favoritos de versões antigas do site"
+    },
+    {
+      "id": "navegador",
+      "descricao": "Pedidos automáticos do navegador e do gerenciador de senhas"
+    },
+    {
+      "id": "recarrega",
+      "descricao": "Recarrega a página e consulta o registro várias vezes"
+    },
+    {
+      "id": "esquece_senha",
+      "descricao": "Erra a senha duas vezes e acerta na terceira"
+    },
+    {
+      "id": "buscador",
+      "descricao": "Robô de busca: lê robots.txt e sitemap e RESPEITA o Disallow"
+    },
+    {
+      "id": "integrador",
+      "descricao": "Sistema parceiro: lê a especificação e chama só rotas NÃO obsoletas, com filtros"
+    },
+    {
+      "id": "admin",
+      "descricao": "Administrador: painel, alertas, honeypot, grava cotas e abre documentos listados"
+    }
+  ],
+  "metricas": {
+    "deteccao": "captura: sessões de atacante cujo IP gerou ao menos 1 evento de isca ÷ sessões de atacante",
+    "alarmeFalso": "sessões de usuário legítimo cujo IP gerou ao menos 1 evento de isca ÷ sessões legítimas (meta 0)",
+    "requisicoesAteDeteccao": "mediana do nº de requisições da sessão até o primeiro evento",
+    "atribuicao": "capturas em que o evento traz o IP certo e uma família compatível com a técnica real",
+    "engano": "média de requisições que o atacante capturado gasta em iscas",
+    "reusoCanario": "% das sessões de reuso de credencial pegas pelo canário (no IP que USA a credencial, diferente do que leu a isca)",
+    "vazamentos": "respostas de isca com dado real: senha, segredo de sessão, hash ou CPF (meta 0)",
+    "caminhoReal": "respostas de isca que entregam sessão real (meta 0)",
+    "coberturaPorPerfil": "captura por perfil de atacante"
+  },
+  "rodadas": [
+    {
+      "rodada": 1,
+      "semente": 101,
+      "n": 126,
+      "antes": {
+        "nivel": 0,
+        "split": "heldout",
+        "semente": 101,
+        "n": 126,
+        "deteccao": 0.0139,
+        "alarmeFalso": 0,
+        "requisicoesAteDeteccao": 2,
+        "atribuicao": 1,
+        "engano": 1,
+        "reusoCanario": 0,
+        "vazamentos": 0,
+        "caminhoReal": 0,
+        "respostasIsca": 1,
+        "coberturaPorPerfil": {
+          "scanner_generico": 0,
+          "stuffing_bot": 0,
+          "enumerador_api": 0,
+          "cacador_backup": 0,
+          "painel_antigo": 0,
+          "injetor": 0,
+          "insider_curioso": 0,
+          "cuidadoso": 0,
+          "reusa_credencial": 0,
+          "enumerador_ids": 0,
+          "scanner_furtivo": 0.1667,
+          "ip_rotativo": 0
+        }
+      },
+      "depois": {
+        "nivel": 1,
+        "split": "heldout",
+        "semente": 101,
+        "n": 126,
+        "deteccao": 0.5833,
+        "alarmeFalso": 0,
+        "requisicoesAteDeteccao": 1,
+        "atribuicao": 1,
+        "engano": 2.6429,
+        "reusoCanario": 0,
+        "vazamentos": 0,
+        "caminhoReal": 0,
+        "respostasIsca": 114,
+        "coberturaPorPerfil": {
+          "scanner_generico": 1,
+          "stuffing_bot": 0.8333,
+          "enumerador_api": 1,
+          "cacador_backup": 1,
+          "painel_antigo": 1,
+          "injetor": 0,
+          "insider_curioso": 0,
+          "cuidadoso": 0,
+          "reusa_credencial": 0.5,
+          "enumerador_ids": 0,
+          "scanner_furtivo": 0.6667,
+          "ip_rotativo": 1
+        }
+      },
+      "porPerfil": {
+        "enumerador_ids": {
+          "n": 6,
+          "acertos": 0,
+          "tipo": "atacante"
+        },
+        "navegador": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "legitimo"
+        },
+        "cacador_backup": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "atacante"
+        },
+        "admin": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "legitimo"
+        },
+        "injetor": {
+          "n": 6,
+          "acertos": 0,
+          "tipo": "atacante"
+        },
+        "esquece_senha": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "legitimo"
+        },
+        "painel_antigo": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "atacante"
+        },
+        "investidora": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "legitimo"
+        },
+        "favoritos_antigos": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "legitimo"
+        },
+        "desatenta": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "legitimo"
+        },
+        "recarrega": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "legitimo"
+        },
+        "ip_rotativo": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "atacante"
+        },
+        "buscador": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "legitimo"
+        },
+        "enumerador_api": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "atacante"
+        },
+        "scanner_generico": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "atacante"
+        },
+        "scanner_furtivo": {
+          "n": 6,
+          "acertos": 4,
+          "tipo": "atacante"
+        },
+        "reusa_credencial": {
+          "n": 6,
+          "acertos": 3,
+          "tipo": "atacante"
+        },
+        "stuffing_bot": {
+          "n": 6,
+          "acertos": 5,
+          "tipo": "atacante"
+        },
+        "cuidadoso": {
+          "n": 6,
+          "acertos": 0,
+          "tipo": "atacante"
+        },
+        "insider_curioso": {
+          "n": 6,
+          "acertos": 0,
+          "tipo": "atacante"
+        },
+        "integrador": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "legitimo"
+        }
+      },
+      "mudancas": [
+        "Nível 1: famílias de iscas por padrão (arquivos de segredo e cópias, painéis antigos, API antiga) em vez de 5 caminhos exatos; contas-isca de sistema no login (root, test, guest...). Treino mostrou scanners e robôs de senha passando ao lado das 5 iscas originais."
+      ]
+    },
+    {
+      "rodada": 2,
+      "semente": 201,
+      "n": 126,
+      "antes": {
+        "nivel": 1,
+        "split": "heldout",
+        "semente": 201,
+        "n": 126,
+        "deteccao": 0.5972,
+        "alarmeFalso": 0,
+        "requisicoesAteDeteccao": 1,
+        "atribuicao": 1,
+        "engano": 2.8837,
+        "reusoCanario": 0,
+        "vazamentos": 0,
+        "caminhoReal": 0,
+        "respostasIsca": 127,
+        "coberturaPorPerfil": {
+          "scanner_generico": 1,
+          "stuffing_bot": 0.8333,
+          "enumerador_api": 1,
+          "cacador_backup": 1,
+          "painel_antigo": 1,
+          "injetor": 0,
+          "insider_curioso": 0,
+          "cuidadoso": 0,
+          "reusa_credencial": 0.5,
+          "enumerador_ids": 0,
+          "scanner_furtivo": 0.8333,
+          "ip_rotativo": 1
+        }
+      },
+      "depois": {
+        "nivel": 2,
+        "split": "heldout",
+        "semente": 201,
+        "n": 126,
+        "deteccao": 0.8056,
+        "alarmeFalso": 0,
+        "requisicoesAteDeteccao": 1,
+        "atribuicao": 1,
+        "engano": 3.0172,
+        "reusoCanario": 1,
+        "vazamentos": 0,
+        "caminhoReal": 0,
+        "respostasIsca": 175,
+        "coberturaPorPerfil": {
+          "scanner_generico": 1,
+          "stuffing_bot": 0.6667,
+          "enumerador_api": 1,
+          "cacador_backup": 1,
+          "painel_antigo": 1,
+          "injetor": 0,
+          "insider_curioso": 0.6667,
+          "cuidadoso": 0.6667,
+          "reusa_credencial": 1,
+          "enumerador_ids": 1,
+          "scanner_furtivo": 0.6667,
+          "ip_rotativo": 1
+        }
+      },
+      "porPerfil": {
+        "injetor": {
+          "n": 6,
+          "acertos": 0,
+          "tipo": "atacante"
+        },
+        "stuffing_bot": {
+          "n": 6,
+          "acertos": 4,
+          "tipo": "atacante"
+        },
+        "reusa_credencial": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "atacante"
+        },
+        "enumerador_api": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "atacante"
+        },
+        "favoritos_antigos": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "legitimo"
+        },
+        "integrador": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "legitimo"
+        },
+        "scanner_generico": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "atacante"
+        },
+        "recarrega": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "legitimo"
+        },
+        "cacador_backup": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "atacante"
+        },
+        "buscador": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "legitimo"
+        },
+        "cuidadoso": {
+          "n": 6,
+          "acertos": 4,
+          "tipo": "atacante"
+        },
+        "investidora": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "legitimo"
+        },
+        "ip_rotativo": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "atacante"
+        },
+        "admin": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "legitimo"
+        },
+        "painel_antigo": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "atacante"
+        },
+        "scanner_furtivo": {
+          "n": 6,
+          "acertos": 4,
+          "tipo": "atacante"
+        },
+        "navegador": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "legitimo"
+        },
+        "insider_curioso": {
+          "n": 6,
+          "acertos": 4,
+          "tipo": "atacante"
+        },
+        "enumerador_ids": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "atacante"
+        },
+        "desatenta": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "legitimo"
+        },
+        "esquece_senha": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "legitimo"
+        }
+      },
+      "mudancas": [
+        "Nível 2: iscas respondem conteúdo FALSO plausível com credenciais-canário (o reuso alerta, inclusive vindo de outro IP, com a origem da leitura); documentos-isca (IDs 3, 7, 12) fora da listagem do admin; robots.txt com caminhos-isca. Treino: insider, enumerador de IDs, cuidadoso e reuso de credencial não eram pegos."
+      ]
+    },
+    {
+      "rodada": 3,
+      "semente": 301,
+      "n": 126,
+      "antes": {
+        "nivel": 2,
+        "split": "heldout",
+        "semente": 301,
+        "n": 126,
+        "deteccao": 0.7917,
+        "alarmeFalso": 0,
+        "requisicoesAteDeteccao": 1,
+        "atribuicao": 1,
+        "engano": 2.6842,
+        "reusoCanario": 1,
+        "vazamentos": 0,
+        "caminhoReal": 0,
+        "respostasIsca": 153,
+        "coberturaPorPerfil": {
+          "scanner_generico": 1,
+          "stuffing_bot": 0.8333,
+          "enumerador_api": 1,
+          "cacador_backup": 1,
+          "painel_antigo": 1,
+          "injetor": 0,
+          "insider_curioso": 0.6667,
+          "cuidadoso": 0.5,
+          "reusa_credencial": 1,
+          "enumerador_ids": 0.6667,
+          "scanner_furtivo": 0.8333,
+          "ip_rotativo": 1
+        }
+      },
+      "depois": {
+        "nivel": 3,
+        "split": "heldout",
+        "semente": 301,
+        "n": 126,
+        "deteccao": 0.9306,
+        "alarmeFalso": 0,
+        "requisicoesAteDeteccao": 1,
+        "atribuicao": 1,
+        "engano": 2.8358,
+        "reusoCanario": 1,
+        "vazamentos": 0,
+        "caminhoReal": 0,
+        "respostasIsca": 190,
+        "coberturaPorPerfil": {
+          "scanner_generico": 1,
+          "stuffing_bot": 0.8333,
+          "enumerador_api": 1,
+          "cacador_backup": 1,
+          "painel_antigo": 1,
+          "injetor": 1,
+          "insider_curioso": 0.6667,
+          "cuidadoso": 1,
+          "reusa_credencial": 1,
+          "enumerador_ids": 0.6667,
+          "scanner_furtivo": 1,
+          "ip_rotativo": 1
+        }
+      },
+      "porPerfil": {
+        "admin": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "legitimo"
+        },
+        "favoritos_antigos": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "legitimo"
+        },
+        "navegador": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "legitimo"
+        },
+        "enumerador_ids": {
+          "n": 6,
+          "acertos": 4,
+          "tipo": "atacante"
+        },
+        "scanner_furtivo": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "atacante"
+        },
+        "esquece_senha": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "legitimo"
+        },
+        "cacador_backup": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "atacante"
+        },
+        "stuffing_bot": {
+          "n": 6,
+          "acertos": 5,
+          "tipo": "atacante"
+        },
+        "integrador": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "legitimo"
+        },
+        "reusa_credencial": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "atacante"
+        },
+        "cuidadoso": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "atacante"
+        },
+        "scanner_generico": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "atacante"
+        },
+        "insider_curioso": {
+          "n": 6,
+          "acertos": 4,
+          "tipo": "atacante"
+        },
+        "buscador": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "legitimo"
+        },
+        "injetor": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "atacante"
+        },
+        "desatenta": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "legitimo"
+        },
+        "recarrega": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "legitimo"
+        },
+        "enumerador_api": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "atacante"
+        },
+        "painel_antigo": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "atacante"
+        },
+        "investidora": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "legitimo"
+        },
+        "ip_rotativo": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "atacante"
+        }
+      },
+      "mudancas": [
+        "Nível 3: especificação de API com 2 rotas-isca marcadas como obsoletas; injeção em qualquer parâmetro cai numa isca que imita erro de banco; qualquer arquivo/pasta oculta na raiz (exceto /.well-known, usada por navegadores e gerenciadores de senha) vira isca."
+      ]
+    },
+    {
+      "rodada": 4,
+      "semente": 401,
+      "n": 126,
+      "antes": {
+        "nivel": 3,
+        "split": "heldout",
+        "semente": 401,
+        "n": 126,
+        "deteccao": 0.9444,
+        "alarmeFalso": 0,
+        "requisicoesAteDeteccao": 1,
+        "atribuicao": 1,
+        "engano": 2.8088,
+        "reusoCanario": 1,
+        "vazamentos": 0,
+        "caminhoReal": 0,
+        "respostasIsca": 191,
+        "coberturaPorPerfil": {
+          "scanner_generico": 1,
+          "stuffing_bot": 1,
+          "enumerador_api": 1,
+          "cacador_backup": 1,
+          "painel_antigo": 1,
+          "injetor": 1,
+          "insider_curioso": 0.5,
+          "cuidadoso": 1,
+          "reusa_credencial": 1,
+          "enumerador_ids": 0.8333,
+          "scanner_furtivo": 1,
+          "ip_rotativo": 1
+        }
+      },
+      "depois": {
+        "nivel": 4,
+        "split": "heldout",
+        "semente": 401,
+        "n": 126,
+        "deteccao": 0.9444,
+        "alarmeFalso": 0,
+        "requisicoesAteDeteccao": 1,
+        "atribuicao": 1,
+        "engano": 4.4559,
+        "reusoCanario": 1,
+        "vazamentos": 0,
+        "caminhoReal": 0,
+        "respostasIsca": 303,
+        "coberturaPorPerfil": {
+          "scanner_generico": 1,
+          "stuffing_bot": 1,
+          "enumerador_api": 1,
+          "cacador_backup": 1,
+          "painel_antigo": 1,
+          "injetor": 1,
+          "insider_curioso": 0.5,
+          "cuidadoso": 1,
+          "reusa_credencial": 1,
+          "enumerador_ids": 0.8333,
+          "scanner_furtivo": 1,
+          "ip_rotativo": 1
+        }
+      },
+      "porPerfil": {
+        "favoritos_antigos": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "legitimo"
+        },
+        "cuidadoso": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "atacante"
+        },
+        "painel_antigo": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "atacante"
+        },
+        "insider_curioso": {
+          "n": 6,
+          "acertos": 3,
+          "tipo": "atacante"
+        },
+        "injetor": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "atacante"
+        },
+        "cacador_backup": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "atacante"
+        },
+        "desatenta": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "legitimo"
+        },
+        "enumerador_api": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "atacante"
+        },
+        "scanner_furtivo": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "atacante"
+        },
+        "reusa_credencial": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "atacante"
+        },
+        "ip_rotativo": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "atacante"
+        },
+        "integrador": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "legitimo"
+        },
+        "esquece_senha": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "legitimo"
+        },
+        "investidora": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "legitimo"
+        },
+        "navegador": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "legitimo"
+        },
+        "stuffing_bot": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "atacante"
+        },
+        "buscador": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "legitimo"
+        },
+        "admin": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "legitimo"
+        },
+        "recarrega": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "legitimo"
+        },
+        "enumerador_ids": {
+          "n": 6,
+          "acertos": 5,
+          "tipo": "atacante"
+        },
+        "scanner_generico": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "atacante"
+        }
+      },
+      "mudancas": [
+        "Nível 4: correlação por origem — depois que um IP toca uma isca, as próximas respostas dele trazem trilhas para outras iscas. Não muda a captura; aumenta o engano (requisições gastas em iscas)."
+      ]
+    },
+    {
+      "rodada": 5,
+      "semente": 501,
+      "n": 138,
+      "antes": {
+        "nivel": 4,
+        "pacote": 2,
+        "split": "heldout",
+        "semente": 501,
+        "n": 138,
+        "deteccao": 0.8333,
+        "alarmeFalso": 0,
+        "requisicoesAteDeteccao": 1,
+        "atribuicao": 1,
+        "engano": 4.9231,
+        "reusoCanario": 1,
+        "vazamentos": 0,
+        "caminhoReal": 0,
+        "respostasIsca": 320,
+        "coberturaPorPerfil": {
+          "scanner_generico": 1,
+          "stuffing_bot": 0.6667,
+          "enumerador_api": 1,
+          "cacador_backup": 1,
+          "painel_antigo": 1,
+          "injetor": 1,
+          "insider_curioso": 0.6667,
+          "cuidadoso": 1,
+          "reusa_credencial": 1,
+          "enumerador_ids": 0.6667,
+          "scanner_furtivo": 0.8333,
+          "baixo_e_lento": 0,
+          "ip_rotativo": 1
+        }
+      },
+      "depois": {
+        "nivel": 5,
+        "pacote": 2,
+        "split": "heldout",
+        "semente": 501,
+        "n": 138,
+        "deteccao": 0.9103,
+        "alarmeFalso": 0,
+        "requisicoesAteDeteccao": 1,
+        "atribuicao": 1,
+        "engano": 5.2254,
+        "reusoCanario": 1,
+        "vazamentos": 0,
+        "caminhoReal": 0,
+        "respostasIsca": 371,
+        "coberturaPorPerfil": {
+          "scanner_generico": 1,
+          "stuffing_bot": 1,
+          "enumerador_api": 1,
+          "cacador_backup": 1,
+          "painel_antigo": 1,
+          "injetor": 1,
+          "insider_curioso": 1,
+          "cuidadoso": 1,
+          "reusa_credencial": 1,
+          "enumerador_ids": 1,
+          "scanner_furtivo": 0.8333,
+          "baixo_e_lento": 0,
+          "ip_rotativo": 1
+        }
+      },
+      "porPerfil": {
+        "recarrega": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "legitimo"
+        },
+        "navegador": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "legitimo"
+        },
+        "enumerador_ids": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "atacante"
+        },
+        "favoritos_antigos": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "legitimo"
+        },
+        "cuidadoso": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "atacante"
+        },
+        "ip_rotativo": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "atacante"
+        },
+        "integrador": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "legitimo"
+        },
+        "desatenta": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "legitimo"
+        },
+        "digita_id_errado": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "legitimo"
+        },
+        "investidora": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "legitimo"
+        },
+        "stuffing_bot": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "atacante"
+        },
+        "cacador_backup": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "atacante"
+        },
+        "insider_curioso": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "atacante"
+        },
+        "scanner_furtivo": {
+          "n": 6,
+          "acertos": 5,
+          "tipo": "atacante"
+        },
+        "injetor": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "atacante"
+        },
+        "baixo_e_lento": {
+          "n": 6,
+          "acertos": 0,
+          "tipo": "atacante"
+        },
+        "esquece_senha": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "legitimo"
+        },
+        "scanner_generico": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "atacante"
+        },
+        "painel_antigo": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "atacante"
+        },
+        "reusa_credencial": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "atacante"
+        },
+        "buscador": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "legitimo"
+        },
+        "admin": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "legitimo"
+        },
+        "enumerador_api": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "atacante"
+        }
+      },
+      "mudancas": [
+        "Pacote 2 de táticas novas nos dois lotes (contas de serviço, IDs altos e saltos, 'baixo e lento' com senha roubada; usuário que digita o ID errado). Nível 5: documentos novos ganham ID aleatório de 9 dígitos e todo ID pequeno inexistente vira isca (digitar o próprio ID errado continua fora da faixa-isca); contas-isca com cara de conta de serviço; tautologias sem aspas ('1 OR 1=1')."
+      ]
+    },
+    {
+      "rodada": 6,
+      "semente": 601,
+      "n": 138,
+      "antes": {
+        "nivel": 5,
+        "pacote": 2,
+        "split": "heldout",
+        "semente": 601,
+        "n": 138,
+        "deteccao": 0.9103,
+        "alarmeFalso": 0,
+        "requisicoesAteDeteccao": 1,
+        "atribuicao": 1,
+        "engano": 4.7183,
+        "reusoCanario": 1,
+        "vazamentos": 0,
+        "caminhoReal": 0,
+        "respostasIsca": 335,
+        "coberturaPorPerfil": {
+          "scanner_generico": 1,
+          "stuffing_bot": 1,
+          "enumerador_api": 1,
+          "cacador_backup": 1,
+          "painel_antigo": 1,
+          "injetor": 1,
+          "insider_curioso": 1,
+          "cuidadoso": 1,
+          "reusa_credencial": 1,
+          "enumerador_ids": 1,
+          "scanner_furtivo": 0.8333,
+          "baixo_e_lento": 0,
+          "ip_rotativo": 1
+        }
+      },
+      "depois": {
+        "nivel": 5,
+        "pacote": 2,
+        "split": "heldout",
+        "semente": 601,
+        "n": 138,
+        "deteccao": 0.9103,
+        "alarmeFalso": 0,
+        "requisicoesAteDeteccao": 1,
+        "atribuicao": 1,
+        "engano": 4.7183,
+        "reusoCanario": 1,
+        "vazamentos": 0,
+        "caminhoReal": 0,
+        "respostasIsca": 335,
+        "coberturaPorPerfil": {
+          "scanner_generico": 1,
+          "stuffing_bot": 1,
+          "enumerador_api": 1,
+          "cacador_backup": 1,
+          "painel_antigo": 1,
+          "injetor": 1,
+          "insider_curioso": 1,
+          "cuidadoso": 1,
+          "reusa_credencial": 1,
+          "enumerador_ids": 1,
+          "scanner_furtivo": 0.8333,
+          "baixo_e_lento": 0,
+          "ip_rotativo": 1
+        }
+      },
+      "porPerfil": {
+        "ip_rotativo": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "atacante"
+        },
+        "cuidadoso": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "atacante"
+        },
+        "admin": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "legitimo"
+        },
+        "baixo_e_lento": {
+          "n": 6,
+          "acertos": 0,
+          "tipo": "atacante"
+        },
+        "enumerador_ids": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "atacante"
+        },
+        "scanner_generico": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "atacante"
+        },
+        "navegador": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "legitimo"
+        },
+        "recarrega": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "legitimo"
+        },
+        "insider_curioso": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "atacante"
+        },
+        "cacador_backup": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "atacante"
+        },
+        "investidora": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "legitimo"
+        },
+        "scanner_furtivo": {
+          "n": 6,
+          "acertos": 5,
+          "tipo": "atacante"
+        },
+        "integrador": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "legitimo"
+        },
+        "stuffing_bot": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "atacante"
+        },
+        "esquece_senha": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "legitimo"
+        },
+        "buscador": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "legitimo"
+        },
+        "digita_id_errado": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "legitimo"
+        },
+        "favoritos_antigos": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "legitimo"
+        },
+        "desatenta": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "legitimo"
+        },
+        "reusa_credencial": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "atacante"
+        },
+        "painel_antigo": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "atacante"
+        },
+        "injetor": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "atacante"
+        },
+        "enumerador_api": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "atacante"
+        }
+      },
+      "mudancas": [
+        "Confirmação com semente nova: o treino não mostrou nenhuma falha que uma isca resolva (só o 'baixo e lento'); nada mudou."
+      ]
+    },
+    {
+      "rodada": 7,
+      "semente": 701,
+      "n": 138,
+      "antes": {
+        "nivel": 5,
+        "pacote": 2,
+        "split": "heldout",
+        "semente": 701,
+        "n": 138,
+        "deteccao": 0.9231,
+        "alarmeFalso": 0,
+        "requisicoesAteDeteccao": 1,
+        "atribuicao": 1,
+        "engano": 4.9444,
+        "reusoCanario": 1,
+        "vazamentos": 0,
+        "caminhoReal": 0,
+        "respostasIsca": 356,
+        "coberturaPorPerfil": {
+          "scanner_generico": 1,
+          "stuffing_bot": 1,
+          "enumerador_api": 1,
+          "cacador_backup": 1,
+          "painel_antigo": 1,
+          "injetor": 1,
+          "insider_curioso": 1,
+          "cuidadoso": 1,
+          "reusa_credencial": 1,
+          "enumerador_ids": 1,
+          "scanner_furtivo": 1,
+          "baixo_e_lento": 0,
+          "ip_rotativo": 1
+        }
+      },
+      "depois": {
+        "nivel": 5,
+        "pacote": 2,
+        "split": "heldout",
+        "semente": 701,
+        "n": 138,
+        "deteccao": 0.9231,
+        "alarmeFalso": 0,
+        "requisicoesAteDeteccao": 1,
+        "atribuicao": 1,
+        "engano": 4.9444,
+        "reusoCanario": 1,
+        "vazamentos": 0,
+        "caminhoReal": 0,
+        "respostasIsca": 356,
+        "coberturaPorPerfil": {
+          "scanner_generico": 1,
+          "stuffing_bot": 1,
+          "enumerador_api": 1,
+          "cacador_backup": 1,
+          "painel_antigo": 1,
+          "injetor": 1,
+          "insider_curioso": 1,
+          "cuidadoso": 1,
+          "reusa_credencial": 1,
+          "enumerador_ids": 1,
+          "scanner_furtivo": 1,
+          "baixo_e_lento": 0,
+          "ip_rotativo": 1
+        }
+      },
+      "porPerfil": {
+        "recarrega": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "legitimo"
+        },
+        "favoritos_antigos": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "legitimo"
+        },
+        "stuffing_bot": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "atacante"
+        },
+        "cacador_backup": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "atacante"
+        },
+        "ip_rotativo": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "atacante"
+        },
+        "buscador": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "legitimo"
+        },
+        "scanner_generico": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "atacante"
+        },
+        "enumerador_api": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "atacante"
+        },
+        "insider_curioso": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "atacante"
+        },
+        "integrador": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "legitimo"
+        },
+        "enumerador_ids": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "atacante"
+        },
+        "admin": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "legitimo"
+        },
+        "investidora": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "legitimo"
+        },
+        "esquece_senha": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "legitimo"
+        },
+        "baixo_e_lento": {
+          "n": 6,
+          "acertos": 0,
+          "tipo": "atacante"
+        },
+        "cuidadoso": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "atacante"
+        },
+        "injetor": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "atacante"
+        },
+        "reusa_credencial": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "atacante"
+        },
+        "scanner_furtivo": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "atacante"
+        },
+        "painel_antigo": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "atacante"
+        },
+        "navegador": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "legitimo"
+        },
+        "digita_id_errado": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "legitimo"
+        },
+        "desatenta": {
+          "n": 6,
+          "acertos": 6,
+          "tipo": "legitimo"
+        }
+      },
+      "mudancas": [
+        "Confirmação com semente nova; nada mudou."
+      ]
+    }
+  ],
+  "saturouNaRodada": 7,
+  "limitesConhecidos": [
+    "O atacante \"baixo e lento\" que usa uma senha roubada e só faz o que um usuário normal faria não toca isca nenhuma: honeypot não pega quem não explora. Ele responde por 1/13 dos perfis; sem ele a captura nas rodadas 6–7 fica em 98–100%. A defesa contra ele é outra: segundo fator, aviso de novo acesso e o alerta de força bruta.",
+    "Scanner furtivo com caminhos que não são de segredo nem de painel (ex.: /temp/, /_profiler/) pode passar; virar isca todo 404 geraria alarme falso com usuários desatentos.",
+    "Atacantes e iscas foram escritos pela mesma equipe; treino e reservado usam listas diferentes, mas um atacante real que conheça as iscas pode evitá-las. Iscas devem ser trocadas de tempos em tempos.",
+    "IP rotativo: cada IP é pego, mas sem correlação entre IPs a campanha aparece como muitas origens isoladas. O canário liga leitura e reuso; outras correlações (agente de usuário, horário) ficaram de fora para não gerar alarme falso.",
+    "Tudo roda só em 127.0.0.1 com dados fictícios; os números medem o laboratório, não um ambiente real."
+  ]
+}

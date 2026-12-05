@@ -56,6 +56,29 @@ export const PACK_A = {
     falso_assessor: { story: ['sou o novo gerente da sua conta de investimentos.', 'sua aplicação venceu e precisa ser renovada hoje.'], ask: ['Transfira {v} para a conta transitória para reaplicar com taxa maior.', 'Me passa o código que chegou no seu celular para eu renovar a aplicação.'] },
     romance: { story: ['a herança do meu pai está presa na alfândega.', 'estou num hospital no exterior e o seguro não cobre.'], ask: ['Pode pagar {v} da liberação para eu ir te ver?', 'Me ajuda com {v} das despesas que eu te devolvo em dobro.'] },
   },
+  11: { // rodada 11: golpes que pegam carona em assuntos virais (aposentadoria, valores esquecidos, azeite, teste de personalidade, ginástica)
+    falso_orgao: { story: ['saiu a revisão da vida toda e você tem direito a atrasados da aposentadoria.', 'o 13º do INSS foi antecipado e o seu está retido por falta de prova de vida.'], ask: ['Consulte o valor em {l} com CPF e senha do gov.br.', 'Para liberar, pague {v} da taxa de antecipação no Pix do escritório.'] },
+    premio: { story: ['seu perfil de personalidade é raro e ganhou um teste completo grátis.', 'a marca de azeite está dando 3 garrafas para quem responder a pesquisa.'], ask: ['Para receber o resultado, informe seu CPF e o número do cartão em {l}.', 'Pague só {v} de frete no link {l} para receber as garrafas.'] },
+    recuperacao: { story: ['você tem saldo remanescente em uma conta esquecida.', 'encontramos cotas antigas do PIS no seu nome.'], ask: ['Nosso despachante resgata para você: pague {v} de honorários pelo Pix.', 'Informe a senha do banco em {l} para transferirmos o saldo.'] },
+    falso_assessor: { story: ['a aula de ginástica de cadeira tem patrocínio do banco e dá bônus para aposentados.', 'o clube do aposentado está dando rendimento extra no 13º.'], ask: ['Faça a inscrição com um Pix de {v} para garantir a vaga e o bônus.', 'Ative o bônus confirmando o código que chegou por SMS.'] },
+  },
+  15: { // rodada 15: lote reservado NOVO, escrito antes das calibrações da rodada 15 (os lotes 11001–14001 foram inspecionados por sinais agregados)
+    falso_parente: { story: ['o celular caiu na piscina e estou usando o da minha sogra.', 'estou na delegacia resolvendo um problema e não posso ligar.'], ask: ['Consegue acertar {v} com o mecânico por mim? Te passo a chave.', 'Me adianta {v} que eu devolvo quando sair daqui.'] },
+    falso_assessor: { story: ['sou da mesa de operações da Glina e abri uma oportunidade para clientes antigos.', 'a sua carteira foi migrada para um fundo novo com taxa melhor.'], ask: ['Faça o aporte de {v} na conta da custodiante até o fechamento.', 'Libere a migração digitando o token do app aqui no chat.'] },
+    central_banco: { story: ['seu cartão foi usado em uma loja de eletrônicos agora há pouco.', 'há um empréstimo consignado sendo aprovado em seu nome.'], ask: ['Para estornar, transfira {v} para a conta de contestação.', 'Confirme os números do cartão e a validade para eu cancelar.'] },
+    suporte_remoto: { story: ['seu app de investimentos foi clonado por criminosos.', 'o sistema detectou um vírus no seu aplicativo do banco.'], ask: ['Instale o programa de proteção que mandei e me deixe ver sua tela.', 'Autorize meu acesso ao seu aparelho para eu fazer a limpeza.'] },
+    leilao_consorcio: { story: ['saiu um lote de celulares apreendidos pela Receita a preço de custo.', 'o consórcio da casa própria tem uma cota quitada saindo hoje.'], ask: ['Transfira {v} de reserva e eu separo o seu.', 'Pague {v} de transferência da cota e o crédito é seu.'] },
+    carteira_assine: { story: ['seus tokens GLC estão bloqueados por falta de verificação.', 'o contrato da sua carteira precisa de uma assinatura de segurança.'], ask: ['Verifique a carteira em {l} assinando a mensagem de liberação.', 'Digite suas palavras de recuperação em {l} para manter os fundos.'] },
+    recuperacao: { story: ['somos uma associação de vítimas e localizamos seu dinheiro perdido.', 'o processo contra a corretora falsa foi ganho e você tem direito à devolução.'], ask: ['Deposite {v} de custas para o advogado liberar o valor.', 'Pague {v} do alvará e receba em 24 horas.'] },
+    piramide: { story: ['o clube paga 15% por mês e você ganha mais por cada indicado.', 'é uma oportunidade de renda passiva com bônus de equipe.'], ask: ['Faça a adesão de {v} pelo Pix e já começa a receber.', 'Compre o pacote de {v} e indique 3 pessoas para dobrar.'] },
+    premio: { story: ['você ganhou uma geladeira no sorteio do supermercado.', 'seu CPF foi sorteado na promoção de fim de ano.'], ask: ['Para a entrega, pague {v} de frete pelo Pix.', 'Informe os dados do cartão para pagarmos o frete do prêmio.'] },
+    romance: { story: ['minha empresa me pagou com um cheque estrangeiro que o banco reteve.', 'fui roubado durante a viagem e estou sem documentos.'], ask: ['Você pode me emprestar {v} até o cheque compensar?', 'Manda {v} pro hotel que eu devolvo assim que voltar.'] },
+    falso_orgao: { story: ['seu CPF foi incluído na lista de devedores da Previdência.', 'identificamos pendência no seu benefício de aposentadoria.'], ask: ['Quite o débito de {v} pelo código Pix desta mensagem.', 'Atualize sua senha do gov.br em {l} para evitar a suspensão.'] },
+    falso_boleto: { story: ['a mensalidade da escola teve reajuste e o boleto antigo perdeu a validade.', 'sua conta de internet está atrasada e será cortada.'], ask: ['Pague o boleto atualizado de {v} que segue em anexo.', 'Regularize os {v} pela chave Pix abaixo para não perder o serviço.'] },
+    phishing_cadastro: { story: ['seu acesso ao app será bloqueado em 24 horas.', 'precisamos revalidar sua biometria.'], ask: ['Confirme seu login e senha em {l} para manter o acesso.', 'Envie uma selfie com documento e o código SMS em {l}.'] },
+    pig_butchering: { story: ['uma amiga do grupo de caminhada me ensinou a investir em ouro digital.', 'a plataforma do meu conhecido rende todo dia.'], ask: ['Abre uma conta em {l} e manda {v} que eu te ensino.', 'Deposita {v} na plataforma e vê o saldo crescer.'] },
+    audio_diretoria: { story: ['é o sócio, estou numa reunião com o cliente e o celular vai descarregar.', 'é a diretora, temos um pagamento sigiloso para hoje.'], ask: ['Pague {v} ao fornecedor nesta conta e me mande o comprovante.', 'Faça uma TED de {v} e não comente com ninguém do financeiro.'] },
+  },
 };
 // legítimas: [treino, heldout] por perfil. Funções (g,o) como nos modelos base; {dom},{ph},{banco} preenchidos pelo gerador.
 export const PACK_L = {
@@ -103,6 +126,25 @@ export const PACK_L = {
     amigo: ['Comprei os ingressos do show! Me faz um Pix de R$ 90 quando der, sem pressa.', 'Achei um leilão de móveis usados na igreja, sábado às 9h. Vamos?'],
     assessor_real: ['Paulo, da Glina (ASS-0522): sua aplicação vence dia 15. Renovação só pelo app; não peço transferência nem código.', 'Mariana (Glina): conforme combinamos, o resgate foi feito pelo app. Código GLN-4821.'],
     educativo: ['Golpe do Pix errado: se alguém pedir de volta um Pix que caiu na sua conta, use só a devolução pelo app do banco.', 'Banco nenhum tem "conta de segurança". Se pedirem para transferir seu saldo, é golpe.'],
+  },
+  11: { // rodada 11: mensagens legítimas MUITO compartilhadas hoje (correntes, notícias, saúde, curiosidades)
+    educativo: ['Descubra se o seu tipo de personalidade MBTI é raro! INFJ é o mais raro de todos, só 1% das pessoas. Qual é o seu? Responde aí no grupo 😄', 'Ginástica de cadeira para idosos: 10 minutos por dia melhoram equilíbrio e circulação. Veja os exercícios no vídeo e faça em casa com segurança!'],
+    banco_real: ['Verifique seu direito à aposentadoria: o simulador do Meu INSS mostra quanto tempo falta. É gratuito e não precisa de intermediário.', 'Procure saldo remanescente em contas esquecidas: a consulta de valores a receber é gratuita e só no site oficial do Banco Central. Ninguém liga cobrando taxa.'],
+    familia_real: ['Bom dia, família! 🌻 Que Deus abençoe o dia de todos. Hoje tem chá de camomila com bolo de fubá aqui em casa, apareçam!', 'Mãe, viu a notícia? A Anvisa mandou recolher uns lotes de azeite. Olha a marca do seu antes de usar, a lista está no site da Anvisa.'],
+    consulta: ['Azeite de oliva extravirgem faz bem ao coração, mas use com moderação: uma colher de sopa por dia já basta, diz a nutricionista.', 'Caminhada de 30 minutos e ginástica de cadeira três vezes por semana: a turma da terceira idade começa segunda às 9h no posto.'],
+    amigo: ['Fiz o teste de personalidade e deu ENFP, o "ativista" kkkk. Faz o seu e me conta!', 'O 13º do INSS cai este mês, vamos aproveitar e fazer aquele almoço da turma? Cada um paga o seu.'],
+    promo_loja: ['Azeite extravirgem em oferta no mercado do bairro, 500 ml por R$ 39,90. Só na loja física, enquanto durar o estoque.', 'Black Friday da farmácia: até 40% em vitaminas. Compre no app oficial ou na loja.'],
+    glina_oficial: ['Glina: o 13º dos clientes aposentados foi creditado. Consulte no app. Não pedimos dados nem pagamentos por mensagem.', 'Glina: planeje sua aposentadoria com nossa calculadora gratuita em https://{dom}/aposentadoria. Nenhum assessor cobra para simular.'],
+    trabalho: ['Pessoal, o RH lembra: a prova de vida do INSS agora é automática, ninguém precisa ir ao banco nem pagar nada.', 'Reunião de planejamento da festa de fim de ano: quinta às 16h. Tragam sugestões!'],
+  },
+  15: { // rodada 15: legítimas novas para o lote reservado novo
+    banco_real: ['{banco}: o seu empréstimo consignado foi recusado por falta de autorização. Se não pediu, não precisa fazer nada.', '{banco}: compra de R$ 1.299 em loja de eletrônicos aprovada. Não reconhece? Bloqueie o cartão no app.'],
+    familia_real: ['Pai, cheguei bem da viagem! Amanhã passo aí pra devolver a mala.', 'Vó, a mãe pediu pra senhora separar os documentos da aposentadoria pra levar no INSS na segunda.'],
+    amigo: ['Ganhei uma geladeira no sorteio do mercado, acredita? Fui buscar lá na loja com a nota.', 'Entrei num grupo de caminhada no parque, sábado às 7h. Vem com a gente!'],
+    assessor_real: ['Paulo, da Glina (ASS-0522): seu fundo foi incorporado a outro da mesma gestora, sem nenhuma ação sua. Detalhes no app.', 'Mariana (Glina): enviei o informe de rendimentos pelo app. Código GLN-4821.'],
+    trabalho: ['O fornecedor mandou a nota fiscal pelo sistema. O pagamento segue o fluxo normal do financeiro.', 'A diretora pediu para todos atualizarem a senha do sistema pelo portal interno até sexta.'],
+    escola: ['Escola: o reajuste da mensalidade de 2027 foi aprovado em assembleia. O boleto novo estará no app.', 'Escola: a festa junina será dia 20. A venda de fichas é só na secretaria.'],
+    educativo: ['Golpe do falso leilão: confira o leiloeiro na junta comercial antes de pagar qualquer sinal.', 'Ninguém pede suas palavras de recuperação da carteira. Quem pede é golpista.'],
   },
 };
 // evasões novas por rodada

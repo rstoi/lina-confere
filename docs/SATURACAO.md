@@ -49,3 +49,32 @@ Depois de a frente de mensagens saturar na rodada 7, testamos se as regras gener
 - Os ganhos das rodadas 9 e 10 ficaram abaixo de 1 ponto, sem alarme falso, e a frente saturou de novo na rodada 10.
 - Duas correções reduziram alarme falso escondido: justificativas do golpista como "isso evita fraude" não tornam mais a frase educativa, e uma quebra de linha depois de vírgula ou dois-pontos não separa mais a frase, o que mantém a negação de "o banco nunca liga pedindo…".
 - O erro que resta é estrutural: o primeiro contato de romance e de pig butchering não traz pedido nenhum.
+
+## Honeypot: métricas e rodadas até a saturação (05/12)
+O honeypot do laboratório (`lab/app.mjs`) tem níveis (`honeyLevel`). Cada rodada sobe um nível e mede no lote reservado o nível anterior (antes) e o novo (depois), com `lab/honeypot-rounds.mjs`. Os dados ficam em `web/data/saturacao/honeypot.json`. Tudo roda só em 127.0.0.1, com dados fictícios. Cada sessão sintética sai de um IP de loopback próprio, o que permite medir também a atribuição. Treino e reservado usam listas de palavras diferentes, como scanners reais.
+
+**Métricas**
+- **Captura (`deteccao`):** sessões de atacante cujo IP gerou ao menos um evento de isca, divididas pelo total de sessões de atacante. É a métrica principal.
+- **Alarme falso:** sessões de usuário legítimo que caíram em isca. A meta é 0. Os usuários incluem desatentos (erram endereço, digitam /admin, usam favoritos antigos, digitam o ID errado), pedidos automáticos do navegador (/.well-known, favicon), robô de busca que respeita o robots.txt e integrador que lê a especificação da API.
+- **Requisições até a detecção:** mediana do número de requisições da sessão até o primeiro evento.
+- **Atribuição:** o evento traz o IP certo e uma família compatível com a técnica real.
+- **Engano:** requisições que o atacante capturado gasta em iscas.
+- **Reuso do canário:** a credencial falsa lida numa isca e usada a partir de **outro** IP também é pega, e o evento registra a origem da leitura.
+- **Vazamentos e caminho real:** respostas de isca com dado real (senha, segredo de sessão, hash, CPF) ou com sessão real. A meta é 0.
+
+| Rodada | Nível | Mudança | Captura antes → depois | Alarme falso | Engano |
+|---|---|---|---|---|---|
+| 1 | 0 → 1 | Famílias de iscas por padrão e contas-isca de sistema | 1,4% → 58,3% | 0% | 2,6 |
+| 2 | 1 → 2 | Conteúdo falso com credenciais-canário, documentos-isca, robots.txt-isca | 59,7% → 80,6% | 0% | 3,0 |
+| 3 | 2 → 3 | Rotas-isca "obsoletas" na especificação da API, injeção que cai em isca, arquivos ocultos | 79,2% → 93,1% | 0% | 2,8 |
+| 4 | 3 → 4 | Trilhas para outras iscas depois do primeiro toque | 94,4% → 94,4% | 0% | 4,5 |
+| 5 | 4 → 5 | Pacote 2 de táticas novas (contas de serviço, IDs altos, baixo e lento). Nível 5: IDs aleatórios de 9 dígitos e todo ID pequeno vira isca, contas-isca de serviço, "1 OR 1=1" | 83,3% → 91,0% | 0% | 5,2 |
+| 6 | 5 | Confirmação: o treino não mostrou falha que uma isca resolva | 91,0% → 91,0% | 0% | 4,7 |
+| 7 | 5 | Confirmação | 92,3% → 92,3% | 0% | 4,9 |
+
+- A frente saturou na rodada 7.
+- Em todas as rodadas: atribuição de 100%, reuso de canário pego em 100% (a partir do nível 2), zero vazamentos e zero caminho real.
+
+**Limites**
+- O atacante "baixo e lento", que usa uma senha roubada e só faz o que um usuário normal faria, nunca toca isca nenhuma. Ele é 1 dos 13 perfis. Sem ele, a captura fica em 98–100%. Contra ele valem segundo fator e aviso de novo acesso.
+- Iscas e atacantes foram escritos pela mesma equipe. Um invasor que conheça as iscas pode evitá-las, então convém trocá-las de tempos em tempos.

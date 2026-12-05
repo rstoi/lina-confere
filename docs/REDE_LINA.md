@@ -70,3 +70,69 @@ Só aparelhos com `receiveAlerts` recebem e só os que têm `protectionActive` i
 - Detecção por regras declarativas não pega golpe inédito; o radar e as skills encurtam o atraso, não o eliminam.
 - Aprendizado local é só reponderação de sinais; não treina modelos nem envia texto.
 - Nada disto substitui conferir por um canal que a pessoa já conhecia (ligar para o familiar, falar com a empresa no número oficial).
+
+## Relatório de segurança e assistente que se ajusta todo dia
+
+A Lina pode acompanhar as atitudes da própria pessoa e mandar um relatório semanal que compara três coisas: o comportamento dela, o da rede e o desempenho do próprio assistente. Código: `web/js/comportamento.js` (lógica pura), `web/js/comportamento-ui.js` (cartão na aba Rede Lina). Testes: `tests/comportamento.test.mjs`.
+
+**Consentimento e privacidade**
+- Nada é registrado antes de a pessoa tocar em "Sim, quero acompanhar".
+- Fica tudo no `localStorage` do aparelho. Cada evento guarda só o tipo da atitude e a hora. Os eventos do assistente podem ter também uma categoria fechada: tema do treino, formato da dica e horário. Nunca se guarda a mensagem, o link ou o número.
+- Há três controles independentes:
+  - **Interromper relatórios** para de gerar relatórios. Dá para voltar quando quiser.
+  - **Pausar aprendizado diário** congela a estratégia do assistente.
+  - **Apagar meu histórico** limpa os dados deste aparelho.
+- Com relatórios e aprendizado desligados, nada é registrado. A proteção da Lina, que confere links e mensagens, continua sempre.
+- O relatório só sai do aparelho se a pessoa tocar em "Baixar" ou "Mandar para um familiar de confiança".
+
+**Índice do usuário**
+- Atitudes seguras somam pontos: conferir antes de agir, parar depois de um alerta, pedir ajuda, denunciar, acertar treino.
+- Atitudes de risco descontam: seguir em frente depois de um alerta, clicar ou pagar sem conferir, cair no treino.
+- O índice vai de 0 a 100, em janela móvel de 7 dias.
+
+**Quando o relatório diz "melhorou" ou "piorou"**
+- Compara a semana atual com as duas anteriores.
+- Só diz "melhorou" ou "piorou" com diferença de pelo menos 5 pontos e passando num teste de duas proporções (|z| ≥ 1,96). Assim uma semana com poucas ações não vira piora por acaso.
+- Com menos de 3 ações na semana, o relatório diz "poucos dados" e não compara.
+
+**Comparação com o coletivo (simulado nesta demo)**
+- A rede é uma distribuição determinística de 300 pessoas sintéticas:
+
+  | Perfil | Parcela | Índice médio |
+  |---|---|---|
+  | Cauteloso | 30% | 85 |
+  | Médio | 35% | 65 |
+  | Distraído | 20% | 48 |
+  | Impulsivo | 15% | 30 |
+
+- O relatório mostra o percentil da pessoa e a mediana da rede.
+- Numa rede real seriam só agregados anônimos publicados pela rede.
+
+**Ciclo diário do assistente**
+- Roda ao abrir o app, para cada dia que passou.
+- Avalia a si mesmo pela taxa de alertas obedecidos, de lembretes abertos e de treinos sugeridos que foram feitos. O acerto nos treinos aparece no relatório, mas fica fora dessa nota, porque focar no golpe mais difícil derruba o acerto de propósito.
+- Ajusta a estratégia de forma explicável:
+  - **Foco do treino:** o golpe em que a pessoa mais erra nos últimos 14 dias.
+  - **Formato da dica** (texto, áudio ou exemplo) e **horário do lembrete** (manhã, tarde ou noite): primeiro testa cada opção até ter 3 tentativas, depois fica com a que dá mais resultado. Só troca com 10 pontos de vantagem.
+  - Cada mudança vem com o motivo em frase simples.
+- Guarda duas séries diárias: assistente e usuário. A tendência compara o valor de hoje com o de 7 dias antes; "melhorou" ou "piorou" exige 10 pontos de diferença.
+
+**Resultado com usuários sintéticos em 30 dias** (`simularAssistido`, relógio injetável, 50 pessoas por modelo)
+
+| O que se mediu | Resultado |
+|---|---|
+| Aprendeu o horário preferido | ≥ 90% das pessoas |
+| Aprendeu o formato de dica preferido | 76–88% |
+| Pôs o golpe fraco em foco | ≥ 80% |
+| O índice subiu | ≥ 76% |
+| Piora falsa | ≤ 8% |
+| Quem passa a se descuidar no dia 20: piora detectada | ≥ 84%, nas duas séries |
+
+Nos perfis semanais (200 pessoas por perfil, 30 ações por semana):
+- quem melhora nunca recebe "piorou", e quem piora nunca recebe "melhorou";
+- a pessoa cautelosa recebe tendência falsa em ≤ 8% das vezes.
+
+**Limites**
+- O coletivo e as pessoas são sintéticos.
+- Poucas ações por semana deixam a tendência como "estável" ou "poucos dados", e isso é de propósito.
+- O app só sabe o que a pessoa faz dentro dele. Ainda não detecta "seguiu em frente depois do alerta" fora do app; a demo registra conferências, pedidos de ajuda e treinos.

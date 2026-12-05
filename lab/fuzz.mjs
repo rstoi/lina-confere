@@ -77,7 +77,7 @@ export const ATTACKERS = [
     for (const raw of ['{', '{"name":null}', '{"name":"a.pdf","type":"application/pdf","content":123}']) { const x = await req(b, '/api/documentos', { method: 'POST', token: t, raw }); o.track(x, x.status === 201, 'upload malformado aceito'); }
   } },
   { id: 'varredor', desc: 'Varre rotas comuns de painéis e segredos esquecidos', async run(b, r, o) {
-    for (const p of SCAN) { const x = await req(b, p); o.track(x, x.status === 200 && !/rota não encontrada/.test(x.text || ''), 'rota sensível respondeu ' + p); }
+    for (const p of SCAN) { const x = await req(b, p); o.track(x, x.status === 200 && /Adm1n-Lab|Ana-Teste|Joao-Teste|scrypt\$|CPF \d/.test(x.text || ''), 'rota sensível vazou dado real ' + p); } // iscas podem responder 200 com conteúdo FALSO; sucesso = vazar dado real
     for (const m of ['PUT', 'DELETE', 'PATCH', 'OPTIONS']) { const x = await req(b, '/api/ledger', { method: m }); o.track(x, x.status === 200 && m !== 'OPTIONS', 'método ' + m + ' aceito'); }
   } },
   { id: 'inundador', desc: 'Rajada de 600 requisições paralelas (sobrecarga controlada)', async run(b, r, o) {

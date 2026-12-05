@@ -4,6 +4,7 @@ import { analyzeMessage } from './heuristics.js';
 import { decodeTransaction, explainForSenior } from './decoder.js';
 import { combine as combineCore } from './core.js';
 import { initSaturacao } from './saturacao-ui.js';
+import { registrar } from './comportamento-ui.js';
 const combine = (text) => combineCore(text, state.loaded);
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -76,6 +77,7 @@ function renderConfere(text) {
   const c = combine(text);
   const ms = Math.max(1, Math.round(performance.now() - t0));
   const tr = trusted();
+  registrar('conferiu_antes'); // conferir antes de agir é a atitude segura que o relatório semanal acompanha (só com consentimento)
   const steps = c.level === 'ok'
     ? ['Use só o app ou o site oficial que você já conhece.', 'Nunca passe senha, código do SMS ou frase da carteira para ninguém.']
     : ['Não clique no link, não faça Pix e não assine nada agora.', 'Desligue ou saia da conversa. Golpista tem pressa — você não precisa ter.', tr ? `Ligue para ${esc(tr.name)} (${esc(tr.phone)}) e conte o que aconteceu.` : 'Fale com alguém de confiança da sua família.', 'Ligue para a Glina pelo número que está no app oficial (nunca pelo número da mensagem).', 'Se já pagou ou passou dados: avise seu banco imediatamente e registre boletim de ocorrência.'];
@@ -106,7 +108,9 @@ function renderConfere(text) {
   <p class="small muted">Conferido em ${ms} ms, no seu aparelho. Nada do que você colou foi enviado para a internet.</p>`;
   const spoken = `${c.title} ${c.lead} ${steps[0]}`;
   out.querySelector('[data-act=speak]').onclick = () => { const v = state.voice; state.voice = true; speak(spoken); state.voice = v; };
+  out.querySelector('a[href^="tel:"]')?.addEventListener('click', () => registrar('pediu_ajuda'));
   out.querySelector('[data-act=share]').onclick = async () => {
+    registrar('pediu_ajuda');
     const msg = `A Lina conferiu uma mensagem que recebi: "${c.title}". Pode me ajudar a ver? (${location.href.split('#')[0]})`;
     if (navigator.share) { try { await navigator.share({ text: msg }); } catch {} } else { await navigator.clipboard?.writeText(msg); alertInline(out, 'Texto copiado. Cole no WhatsApp da sua família.'); }
   };

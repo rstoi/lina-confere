@@ -7,6 +7,7 @@ const FRENTES = [
   ['identificadores', 'Links, carteiras, telefones e perfis imitadores × jeitos reais de digitar o oficial'],
   ['transacoes', 'Transações de golpe na carteira × transações legítimas'],
   ['laboratorio', 'Invasores × usuários legítimos no sistema que grava na blockchain'],
+  ['honeypot', 'Honeypot: iscas × atacantes e usuários legítimos'],
 ];
 
 function serie(d) {

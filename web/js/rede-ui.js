@@ -4,6 +4,7 @@ import {
   createDrill, gradeDrill, drillReport, createHoneypot, simulatedHoneypotEvents, analyzeRadar,
   learnFromFeedback, contributeNgrams, proposeSkillRule,
 } from './rede.js';
+import { initComportamento, registrar } from './comportamento-ui.js';
 
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -122,6 +123,9 @@ function initDrill() {
       <div class="actions">${[['clicou', 'Clicaria / faria o que pedem'], ['ignorou', 'Ignoraria'], ['conferiu_na_lina', 'Conferiria na Lina'], ['ligou_para_confianca', 'Ligaria para alguém de confiança'], ['denunciou', 'Denunciaria']].map(([a, l]) => `<button class="btn small" data-a="${a}">${l}</button>`).join('')}</div><div id="drillOut"></div>`;
     document.querySelectorAll('#drillBox [data-a]').forEach((b) => (b.onclick = () => {
       const g = gradeDrill(R.drill, b.dataset.a); R.drillHist.push(g);
+      // acompanhamento de comportamento (só registra com consentimento; guarda só o tipo da atitude)
+      registrar(g.score >= 70 ? 'treino_bom' : 'treino_ruim');
+      if (b.dataset.a === 'ligou_para_confianca') registrar('pediu_ajuda'); else if (b.dataset.a === 'denunciou') registrar('denunciou');
       const rep = drillReport(R.drillHist);
       $('#drillOut').innerHTML = `<div class="verdict ${g.score >= 70 ? 'v-ok' : g.score >= 40 ? 'v-warn' : 'v-bad'}" style="grid-template-columns:90px 1fr"><img src="img/${g.score >= 70 ? 'lina-comemorando' : 'lina-explicando'}.png" alt="" style="width:90px"><div><h3 style="margin:0">${esc(g.label)} · ${g.score} pontos</h3><p>${esc(g.advice)}</p><p class="small"><b>Pistas que estavam na mensagem:</b> ${g.tells.map((t) => esc(t.label || t)).join(' · ')}</p></div></div><p class="small muted">Seu progresso: ${esc(rep.message)} (${rep.total} treinos, média ${Math.round(rep.averageScore)})</p>`;
     }));
@@ -167,6 +171,14 @@ export async function initRede() {
   }
   R.bridge = bridgeBroadcastChannel(R.net, 'rede-lina-demo');
   renderMe(); renderNet(); initNetButtons(); await initSkills(); initDrill(); await initHoneypot(); await initRadar();
+  // relatório de segurança semanal + assistente que se ajusta todo dia (roda ao abrir o app)
+  const drillCard = document.getElementById('drillNew')?.closest('.card');
+  if (drillCard && !document.getElementById('relSeguranca')) {
+    const card = document.createElement('div'); card.className = 'card'; card.id = 'relSeguranca';
+    card.innerHTML = '<h2>Seu relatório de segurança: você × a rede × o assistente</h2><div id="relSegurancaBox"></div>';
+    drillCard.after(card);
+  }
+  try { initComportamento(document.getElementById('relSegurancaBox')); } catch (e) { console.warn(e); }
 }
 
 // ?auto=1: roda as simulações sozinho (usado para gravar o vídeo e para a banca ver tudo de uma vez)

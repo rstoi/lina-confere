@@ -30,6 +30,10 @@ export function evaluate(msgs, loaded = LOADED) {
     return { deteccao: r4(g.filter(pos).length / (g.length || 1)), alarmeFalso: r4(l.filter(pos).length / (l.length || 1)) };
   };
   const main = stat((x) => x.level === 'bad'), second = stat((x) => x.risk !== 'baixo');
+  // proteção: golpes que já trazem um pedido (dinheiro, senha, link, acesso) e recebem vermelho; o primeiro contato sem pedido fica de fora e é medido à parte (amarelo)
+  const ataque = rows.filter((x) => x.label === 'golpe' && x.stage !== 'contato'), contato = rows.filter((x) => x.label === 'golpe' && x.stage === 'contato');
+  main.protecao = r4(ataque.filter((x) => x.level === 'bad').length / (ataque.length || 1));
+  main.contatoAmareloOuVermelho = r4(contato.filter((x) => x.level !== 'ok').length / (contato.length || 1));
   const porPerfil = {};
   for (const x of rows) {
     const p = (porPerfil[x.profile] ||= { n: 0, acertos: 0, tipo: x.label });

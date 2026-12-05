@@ -84,7 +84,7 @@ test('corrigido: tentativas suspeitas geram alertas para o administrador', async
 test('corrigido: honeypot registra quem toca nas iscas e alerta o administrador', async () => {
   const app = await start('corrigido');
   try {
-    for (const p of ['/.env', '/backup.sql', '/admin-antigo/login']) assert.equal((await http.j(app.base, p)).status, 404);
+    for (const p of ['/.env', '/backup.sql', '/admin-antigo/login']) { const r = await http.j(app.base, p); assert.ok([200, 404].includes(r.status)); assert.doesNotMatch(r.text || JSON.stringify(r.json), /Adm1n-Lab|Ana-Teste|Joao-Teste|scrypt\$|CPF \d/); } // iscas respondem conteúdo FALSO, nunca dado real
     const t = await http.login(app.base, 'admin', 'Adm1n-Lab-Glina-2026');
     const hp = (await http.j(app.base, '/admin/honeypot', { token: t })).json;
     assert.equal(hp.eventos.length, 3);
