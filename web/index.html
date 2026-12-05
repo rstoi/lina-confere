@@ -43,6 +43,7 @@
     <div class="hero-text">
       <h1>Recebeu uma mensagem, link, telefone ou carteira e ficou na dúvida?</h1>
       <p>Cole aqui. Em até 10 segundos a Lina confere no <b>registro oficial assinado</b> da Glina e explica, em português simples, o que fazer.</p>
+      <p style="margin-top:10px"><button type="button" class="btn primary" id="tourBtn">▶ Tour guiado (40 s)</button> <a href="pitch.html" class="btn ghost" style="text-decoration:none">🎬 Vídeo pitch</a></p>
     </div>
   </div>
 
@@ -170,6 +171,7 @@
 </footer>
 
 <script type="module" src="js/app.js"></script>
+<script type="module">import { runTour } from './js/tour.js'; document.getElementById('tourBtn').onclick = () => runTour(); if (new URLSearchParams(location.search).get('tour')) setTimeout(runTour, 1500);</script>
 <script type="module">import { initRede } from './js/rede-ui.js'; initRede().catch((e) => { console.error(e); document.getElementById('redeNet').textContent = 'Erro ao iniciar a Rede Lina: ' + e.message; });</script>
 </body>
 </html>

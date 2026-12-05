@@ -24,7 +24,7 @@ Proteção contra golpes pensada para quem as quadrilhas mais atacam: **pessoas 
 **Extra, fora da demo:** a extensão [`extension/`](extension/) "Lina Sempre Ativa" para PCs e notebooks. Só liga com consentimento, deixa o ícone sempre visível, confere sites e links no mesmo registro assinado e tem pausa e "desligar e apagar".
 
 ## Como testar (para a banca)
-1. Abra a demo. Na aba 1, clique em **"Experimente um exemplo"**, ou cole:
+1. Abra a demo e clique em **▶ Tour guiado (40 s)** para ver tudo sozinho. Ou, na aba 1, clique em **"Experimente um exemplo"**, ou cole:
    - `https://glina-investimentos.example` → oficial
    - `https://gIina-investimentos.example/login` → **Pare!** (o "I" maiúsculo imita o "l")
    - `GLN-4821` → código de sessão válido; `GLN-1100` → vencido
