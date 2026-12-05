@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exemplo: comunicado com selo “Isto é oficial?” — Lina Confere</title>
+<link rel="icon" href="img/lina-rosto.png">
+<link rel="stylesheet" href="css/app.css">
+<style>.mail{max-width:720px;margin:24px auto;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}.mail header{background:var(--petroleo);color:#fff;padding:14px 20px}.mail .body{padding:20px}.mail .meta{font-size:.85rem;color:var(--muted)}.seal-btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;border:2px solid var(--petroleo);border-radius:14px;padding:8px 14px;color:var(--petroleo);font-weight:700;background:var(--bege)}.seal-btn img{width:40px}.fake{border-color:var(--bad)}.fake header{background:#6b2a20}</style>
+</head>
+<body>
+<main>
+  <p class="small muted">Demonstração fictícia. Dois e-mails: um oficial, com selo e comunicado assinado, e um falso que copia o visual. O selo é só um atalho: o que vale é a conferência na Lina.</p>
+
+  <article class="mail">
+    <header><b>Glina Investimentos (fictícia)</b><div class="meta" style="color:#d9e6e9">de: comunicados@glina-investimentos.example</div></header>
+    <div class="body" id="oficial"></div>
+  </article>
+
+  <article class="mail fake">
+    <header><b>Glina Investimentos</b><div class="meta" style="color:#f3d2cc">de: comunicados@glina-investimentos-seguranca.example</div></header>
+    <div class="body">
+      <h2>Atualização obrigatória de segurança</h2>
+      <p>Prezado investidor, detectamos acesso incomum. Para não ter sua conta bloqueada em 24h, confirme seus dados e a frase de recuperação da sua carteira no link abaixo.</p>
+      <p><code>https://glina-investimentos-seguranca.example/confirmar</code></p>
+      <p>Comunicado COM-2026-777</p>
+      <a class="seal-btn" id="fakeSeal" href="#"><img src="img/lina-rosto.png" alt="">Isto é oficial? Confira com a Lina</a>
+      <p class="small muted">O golpista copiou o selo — mas o selo leva à Lina, e a Lina confere o remetente, o link e o código do comunicado no registro assinado.</p>
+    </div>
+  </article>
+</main>
+<script type="module">
+const r = await fetch('data/notices.json'); const n = await r.json(); const a = Array.isArray(n) ? n : n.notices; const c = a[0];
+const q = (t) => 'index.html?q=' + encodeURIComponent(t) + '#confere';
+const el = document.getElementById('oficial');
+el.innerHTML = `<h2></h2><p></p><p class="small muted">Comunicado <b>${c.id}</b> · assinatura digital Ed25519</p><a class="seal-btn" href="${q(c.id)}"><img src="img/lina-rosto.png" alt="">Isto é oficial? Confira com a Lina</a>`;
+el.querySelector('h2').textContent = c.title; el.querySelector('p').textContent = c.text;
+document.getElementById('fakeSeal').href = q('De: comunicados@glina-investimentos-seguranca.example — Atualização obrigatória: para não ter sua conta bloqueada em 24h, confirme a frase de recuperação da sua carteira em https://glina-investimentos-seguranca.example/confirmar — Comunicado COM-2026-777');
+</script>
+</body>
+</html>
