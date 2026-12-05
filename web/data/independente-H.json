@@ -1,0 +1,2102 @@
+[
+ {
+  "id": "H-G001",
+  "label": "golpe",
+  "tipo": "falso_parente",
+  "text": "oi vó, mudei de número, esse é o novo. o outro caiu na água kkk. salva aí. vó preciso muito de um favor, to com uma conta atrasada, consegue me mandar um pix de R$ 2.890? te devolvo amanhã, chave é 11 98765-4321",
+  "fonte": null
+ },
+ {
+  "id": "H-G002",
+  "label": "golpe",
+  "tipo": "falso_parente",
+  "text": "Oi tio, sou eu Marquinhos. Troquei de celular, anota o novo. Tio to com problema no cartão e preciso pagar um boleto hoje, faz um pix de 9.600 pra mim? Depois explico, não conta pra mãe",
+  "fonte": null
+ },
+ {
+  "id": "H-G003",
+  "label": "golpe",
+  "tipo": "falso_parente",
+  "text": "mãe é o Marquinhos to com outro zap, perdi o celular. to precisando urgente de dinheiro, manda pix pra conta de um amigo q eu te passo, é de R$ 380. responde rápido pfv",
+  "fonte": null
+ },
+ {
+  "id": "H-G004",
+  "label": "golpe",
+  "tipo": "falso_parente",
+  "text": "vovô é a Bia, o celular quebrou e to usando o da amiga. preciso que o senhor transfira 3.150 reais pra essa conta que eu mandar, é pra pagar a matrícula. nao liga pq to sem voz",
+  "fonte": null
+ },
+ {
+  "id": "H-G005",
+  "label": "golpe",
+  "tipo": "falso_parente",
+  "text": "[áudio transcrito] oi tia, sou eu, o Bia, tô com a voz meio rouca. olha, tô numa situação feia, bati o carro e preciso pagar o conserto agora, manda um pix de 380 pra mim, depois eu devolvo, juro.",
+  "fonte": null
+ },
+ {
+  "id": "H-G006",
+  "label": "golpe",
+  "tipo": "falso_parente",
+  "text": "Olá, oi vó, mudei de número, esse é o novo. o outro caiu na água kkk. salva aí. vó preciso muito de um favor, to com uma conta atrasada, consegue me mandar um pix de R$ 380? te devolvo amanhã, chave é 11 98765-4321",
+  "fonte": null
+ },
+ {
+  "id": "H-G007",
+  "label": "golpe",
+  "tipo": "falso_parente",
+  "text": "Oi tio, sou eu Marquinhos. Troquei de celular, anota o novo. Tio to com problema no cartão e preciso pagar um boleto hoje, faz um pix de 1.980 pra mim? Depois explico, não conta pra mãe 🙏",
+  "fonte": null
+ },
+ {
+  "id": "H-G008",
+  "label": "golpe",
+  "tipo": "falso_parente",
+  "text": "Boa tarde! mãe é o Dani to com outro zap, perdi o celular. to precisando urgente de dinheiro, manda pix pra conta de um amigo q eu te passo, é de R$ 9.600. responde rápido pfv",
+  "fonte": null
+ },
+ {
+  "id": "H-G009",
+  "label": "golpe",
+  "tipo": "falsa_central",
+  "text": "Aqui é do setor de segurança do Caixa Central do Povo. Identificamos compra suspeita de R$ 750 no seu cartão. Para cancelar informe a senha de 4 dígitos e o código que chegou por SMS agora.",
+  "fonte": null
+ },
+ {
+  "id": "H-G010",
+  "label": "golpe",
+  "tipo": "falsa_central",
+  "text": "Sr(a), sua conta Credimar foi bloqueada. Ligue já para (62) 5550-3398 e informe CPF e senha do cartão para desbloquear. Atendimento 24h.",
+  "fonte": null
+ },
+ {
+  "id": "H-G011",
+  "label": "golpe",
+  "tipo": "falsa_central",
+  "text": "Ligação gravada: bom dia, sou o Anderson da central de fraudes. Vamos enviar um motoboy buscar seu cartão para perícia, o senhor só precisa digitar a senha e entregar o cartão cortado ao portador.",
+  "fonte": null
+ },
+ {
+  "id": "H-G012",
+  "label": "golpe",
+  "tipo": "falsa_central",
+  "text": "ALERTA Credimar: transferência de R$ 750 em andamento. Se não reconhece, acesse bit.example/Xk3p e confirme seus dados e token para cancelar.",
+  "fonte": null
+ },
+ {
+  "id": "H-G013",
+  "label": "golpe",
+  "tipo": "falsa_central",
+  "text": "mão fantasma: seu celular foi invadido. Para proteger o dinheiro transfira o saldo para a conta segura do banco que vou passar agora, é temporário, o sistema devolve em 1h.",
+  "fonte": null
+ },
+ {
+  "id": "H-G014",
+  "label": "golpe",
+  "tipo": "falsa_central",
+  "text": "oi, aqui é do setor de segurança do Caixa Central do Povo. Identificamos compra suspeita de R$ 3.150 no seu cartão. Para cancelar informe a senha de 4 dígitos e o código que chegou por SMS agora.",
+  "fonte": null
+ },
+ {
+  "id": "H-G015",
+  "label": "golpe",
+  "tipo": "falsa_central",
+  "text": "Sr(a), sua conta Banco Pampa Azul foi bloqueada. Ligue já para (62) 5550-3398 e informe CPF e senha do cartão para desbloquear. Atendimento 24h. Obrigado.",
+  "fonte": null
+ },
+ {
+  "id": "H-G016",
+  "label": "golpe",
+  "tipo": "falsa_central",
+  "text": "Atenção: ligação gravada: bom dia, sou o Anderson da central de fraudes. Vamos enviar um motoboy buscar seu cartão para perícia, o senhor só precisa digitar a senha e entregar o cartão cortado ao portador.",
+  "fonte": null
+ },
+ {
+  "id": "H-G017",
+  "label": "golpe",
+  "tipo": "inss",
+  "text": "INSS: seu benefício será SUSPENSO. Regularize agora em gov-liberar.example/id informando CPF, senha do gov.br e dados do cartão. Prazo 24h.",
+  "fonte": null
+ },
+ {
+  "id": "H-G018",
+  "label": "golpe",
+  "tipo": "inss",
+  "text": "Dona Seu Zé, é do INSS. Existe um reajuste de aposentadoria retroativo de R$ 1.250. Para liberar pague a taxa de R$ 89 por pix e envie o comprovante.",
+  "fonte": null
+ },
+ {
+  "id": "H-G019",
+  "label": "golpe",
+  "tipo": "inss",
+  "text": "Atenção aposentado: recadastramento obrigatório do INSS por aqui. Clique link.example/Rt58 e informe o número do benefício e a senha do banco, senão bloqueia seu pagamento.",
+  "fonte": null
+ },
+ {
+  "id": "H-G020",
+  "label": "golpe",
+  "tipo": "inss",
+  "text": "Sou advogada previdenciária, o senhor tem direito a revisão da vida toda de R$ 520. Mande foto do RG, extrato do INSS e o código que chegar no seu celular pra eu dar entrada hoje.",
+  "fonte": null
+ },
+ {
+  "id": "H-G021",
+  "label": "golpe",
+  "tipo": "inss",
+  "text": "INSS: seu benefício será SUSPENSO. Regularize agora em bit.example/Xk3p informando CPF, senha do gov.br e dados do cartão. Prazo 24h. Abraços.",
+  "fonte": null
+ },
+ {
+  "id": "H-G022",
+  "label": "golpe",
+  "tipo": "inss",
+  "text": "Atenção: dona Valdir, é do INSS. Existe um reajuste de aposentadoria retroativo de R$ 2.890. Para liberar pague a taxa de R$ 89 por pix e envie o comprovante.",
+  "fonte": null
+ },
+ {
+  "id": "H-G023",
+  "label": "golpe",
+  "tipo": "inss",
+  "text": "Atenção aposentado: recadastramento obrigatório do INSS por aqui. Clique gov-liberar.example/id e informe o número do benefício e a senha do banco, senão bloqueia seu pagamento. Aguardo.",
+  "fonte": null
+ },
+ {
+  "id": "H-G024",
+  "label": "golpe",
+  "tipo": "inss",
+  "text": "Boa tarde! sou advogada previdenciária, o senhor tem direito a revisão da vida toda de R$ 1.980. Mande foto do RG, extrato do INSS e o código que chegar no seu celular pra eu dar entrada hoje.",
+  "fonte": null
+ },
+ {
+  "id": "H-G025",
+  "label": "golpe",
+  "tipo": "valores_receber",
+  "text": "Você tem R$ 4.700 esquecidos no Banco Central! Para sacar pague a taxa de liberação de R$ 49,90 por pix. Link: bit.example/Xk3p",
+  "fonte": null
+ },
+ {
+  "id": "H-G026",
+  "label": "golpe",
+  "tipo": "valores_receber",
+  "text": "Consulta de valores a receber: seu CPF tem saldo disponível. Informe seus dados bancários e senha em seguro-web.example/c pra receber hoje ainda.",
+  "fonte": null
+ },
+ {
+  "id": "H-G027",
+  "label": "golpe",
+  "tipo": "valores_receber",
+  "text": "Parabéns, há R$ 9.600 parados em seu nome. Falta só o depósito de imposto de 3% pra liberar. Chave pix CNPJ 00.000.000/0001-00, depois mandamos o dinheiro.",
+  "fonte": null
+ },
+ {
+  "id": "H-G028",
+  "label": "golpe",
+  "tipo": "valores_receber",
+  "text": "Herança de parente distante no seu nome, valor R$ 4.700. Escritório precisa de taxa de cartório via pix e cópia dos seus documentos.",
+  "fonte": null
+ },
+ {
+  "id": "H-G029",
+  "label": "golpe",
+  "tipo": "valores_receber",
+  "text": "Você tem R$ 12.400 esquecidos no Banco Central! Para sacar pague a taxa de liberação de R$ 49,90 por pix. Link: gov-liberar.example/id Obrigado.",
+  "fonte": null
+ },
+ {
+  "id": "H-G030",
+  "label": "golpe",
+  "tipo": "valores_receber",
+  "text": "Olá, consulta de valores a receber: seu CPF tem saldo disponível. Informe seus dados bancários e senha em curto.example/a9Lq pra receber hoje ainda.",
+  "fonte": null
+ },
+ {
+  "id": "H-G031",
+  "label": "golpe",
+  "tipo": "valores_receber",
+  "text": "Parabéns, há R$ 1.980 parados em seu nome. Falta só o depósito de imposto de 3% pra liberar. Chave pix CNPJ 00.000.000/0001-00, depois mandamos o dinheiro. 🙏",
+  "fonte": null
+ },
+ {
+  "id": "H-G032",
+  "label": "golpe",
+  "tipo": "valores_receber",
+  "text": "Atenção: herança de parente distante no seu nome, valor R$ 1.250. Escritório precisa de taxa de cartório via pix e cópia dos seus documentos.",
+  "fonte": null
+ },
+ {
+  "id": "H-G033",
+  "label": "golpe",
+  "tipo": "investimento_cripto",
+  "text": "Gente olha só, investi R$ 500 e já recebi R$ 3.000 em 5 dias com a Lotérica Sorte Real. Entra no grupo VIP bit.example/Xk3p e deposite pelo pix pra começar, lucro garantido de 20% ao mês!",
+  "fonte": null
+ },
+ {
+  "id": "H-G034",
+  "label": "golpe",
+  "tipo": "investimento_cripto",
+  "text": "Oportunidade única: robô de trade com 98% de acerto. Deposite R$ 9.600 na plataforma resgate.example/v2 e dobre em 7 dias. Vagas limitadas, só hoje.",
+  "fonte": null
+ },
+ {
+  "id": "H-G035",
+  "label": "golpe",
+  "tipo": "investimento_cripto",
+  "text": "Sou analista da Vitória Cred. Seu dinheiro parado na poupança perde. Transfira 1.980 pra conta da nossa carteira cripto e em 30 dias retorna o dobro. Sem risco. Baixe o app aqui: resgate.example/v2/app.apk",
+  "fonte": null
+ },
+ {
+  "id": "H-G036",
+  "label": "golpe",
+  "tipo": "investimento_cripto",
+  "text": "Já ganhei mais de 15 mil com bitcoin com o Dr. Fulano da TV. Mande pix de R$ 250 para ativar sua conta de investidor e comece a lucrar já!",
+  "fonte": null
+ },
+ {
+  "id": "H-G037",
+  "label": "golpe",
+  "tipo": "investimento_cripto",
+  "text": "Gente olha só, investi R$ 500 e já recebi R$ 3.000 em 5 dias com a Mercadão Fácil. Entra no grupo VIP gov-liberar.example/id e deposite pelo pix pra começar, lucro garantido de 20% ao mês! 🙏",
+  "fonte": null
+ },
+ {
+  "id": "H-G038",
+  "label": "golpe",
+  "tipo": "investimento_cripto",
+  "text": "Atenção: oportunidade única: robô de trade com 98% de acerto. Deposite R$ 9.600 na plataforma resgate.example/v2 e dobre em 7 dias. Vagas limitadas, só hoje.",
+  "fonte": null
+ },
+ {
+  "id": "H-G039",
+  "label": "golpe",
+  "tipo": "investimento_cripto",
+  "text": "Sou analista da Nova Era Invest. Seu dinheiro parado na poupança perde. Transfira 520 pra conta da nossa carteira cripto e em 30 dias retorna o dobro. Sem risco. Baixe o app aqui: seguro-web.example/c/app.apk Aguardo.",
+  "fonte": null
+ },
+ {
+  "id": "H-G040",
+  "label": "golpe",
+  "tipo": "investimento_cripto",
+  "text": "Olá, já ganhei mais de 15 mil com bitcoin com o Dr. Fulano da TV. Mande pix de R$ 250 para ativar sua conta de investidor e comece a lucrar já!",
+  "fonte": null
+ },
+ {
+  "id": "H-G041",
+  "label": "golpe",
+  "tipo": "amor",
+  "text": "Oi querida, sou engenheiro viúvo, trabalho em plataforma no mar. Me apaixonei pelo seu perfil. Enviei um presente mas preciso que pague a taxa da alfândega de R$ 2.890.",
+  "fonte": null
+ },
+ {
+  "id": "H-G042",
+  "label": "golpe",
+  "tipo": "amor",
+  "text": "meu amor, to preso no aeroporto com os dólares, só me faltam R$ 2.890 pra liberar. faz o pix e eu vou ai te encontrar, te amo muito",
+  "fonte": null
+ },
+ {
+  "id": "H-G043",
+  "label": "golpe",
+  "tipo": "amor",
+  "text": "Querida Valdir, nossa conversa é especial. Estou doente no hospital fora do país, preciso de ajuda com a conta. Pode transferir 520? Prometo casar com você.",
+  "fonte": null
+ },
+ {
+  "id": "H-G044",
+  "label": "golpe",
+  "tipo": "amor",
+  "text": "Sou médico da ONU, quero te conhecer. Mande um cartão-presente de R$ 500 de loja online e envie o código aqui pra eu ativar nossa conta juntos.",
+  "fonte": null
+ },
+ {
+  "id": "H-G045",
+  "label": "golpe",
+  "tipo": "amor",
+  "text": "Oi querida, sou engenheiro viúvo, trabalho em plataforma no mar. Me apaixonei pelo seu perfil. Enviei um presente mas preciso que pague a taxa da alfândega de R$ 2.890. Obrigado.",
+  "fonte": null
+ },
+ {
+  "id": "H-G046",
+  "label": "golpe",
+  "tipo": "amor",
+  "text": "Olá, meu amor, to preso no aeroporto com os dólares, só me faltam R$ 2.890 pra liberar. faz o pix e eu vou ai te encontrar, te amo muito",
+  "fonte": null
+ },
+ {
+  "id": "H-G047",
+  "label": "golpe",
+  "tipo": "amor",
+  "text": "Querida Zeca, nossa conversa é especial. Estou doente no hospital fora do país, preciso de ajuda com a conta. Pode transferir 2.890? Prometo casar com você. 🙏",
+  "fonte": null
+ },
+ {
+  "id": "H-G048",
+  "label": "golpe",
+  "tipo": "amor",
+  "text": "Boa tarde! sou médico da ONU, quero te conhecer. Mande um cartão-presente de R$ 500 de loja online e envie o código aqui pra eu ativar nossa conta juntos.",
+  "fonte": null
+ },
+ {
+  "id": "H-G049",
+  "label": "golpe",
+  "tipo": "leilao",
+  "text": "Leilão da Receita: carro 2021 por R$ 9.800, moto por 3.500. Pague a entrada de R$ 750 por pix para reservar o lote em curto.example/a9Lq. Só hoje.",
+  "fonte": null
+ },
+ {
+  "id": "H-G050",
+  "label": "golpe",
+  "tipo": "leilao",
+  "text": "Leilão judicial com 80% de desconto, apartamento em Sobral. Faça pix de caução R$ 2.890 e envie documento. Vagas acabando.",
+  "fonte": null
+ },
+ {
+  "id": "H-G051",
+  "label": "golpe",
+  "tipo": "leilao",
+  "text": "Veículos apreendidos pela PRF, retirada imediata. Depósito antecipado de R$ 3.150 para a transportadora liberar. Link curto.example/a9Lq",
+  "fonte": null
+ },
+ {
+  "id": "H-G052",
+  "label": "golpe",
+  "tipo": "leilao",
+  "text": "leilao de eletrodomesticos q sobrou do porto, geladeira por 300 reais, manda pix de 100 pra garantir",
+  "fonte": null
+ },
+ {
+  "id": "H-G053",
+  "label": "golpe",
+  "tipo": "leilao",
+  "text": "Leilão da Receita: carro 2021 por R$ 9.800, moto por 3.500. Pague a entrada de R$ 9.600 por pix para reservar o lote em resgate.example/v2. Só hoje. 🙏",
+  "fonte": null
+ },
+ {
+  "id": "H-G054",
+  "label": "golpe",
+  "tipo": "leilao",
+  "text": "oi, leilão judicial com 80% de desconto, apartamento em Campina Grande. Faça pix de caução R$ 1.980 e envie documento. Vagas acabando.",
+  "fonte": null
+ },
+ {
+  "id": "H-G055",
+  "label": "golpe",
+  "tipo": "leilao",
+  "text": "Veículos apreendidos pela PRF, retirada imediata. Depósito antecipado de R$ 1.250 para a transportadora liberar. Link gov-liberar.example/id 🙏",
+  "fonte": null
+ },
+ {
+  "id": "H-G056",
+  "label": "golpe",
+  "tipo": "leilao",
+  "text": "Boa tarde! leilao de eletrodomesticos q sobrou do porto, geladeira por 300 reais, manda pix de 100 pra garantir",
+  "fonte": null
+ },
+ {
+  "id": "H-G057",
+  "label": "golpe",
+  "tipo": "boleto_qr",
+  "text": "Segue o boleto atualizado da mensalidade. Atenção: mudamos de banco, o novo favorecido é Mercadão Fácil, pague por aqui: resgate.example/v2. Ignore o boleto antigo.",
+  "fonte": null
+ },
+ {
+  "id": "H-G058",
+  "label": "golpe",
+  "tipo": "boleto_qr",
+  "text": "Prezado cliente, houve alteração da chave pix da empresa. Use o QR code em anexo e pague o valor de R$ 2.890 ainda hoje pra evitar protesto.",
+  "fonte": null
+ },
+ {
+  "id": "H-G059",
+  "label": "golpe",
+  "tipo": "boleto_qr",
+  "text": "Boleto da conta de luz vencido, pague com desconto de 40% via resgate.example/v2 ou pix para (11) 98888-7766. Evite o corte amanhã.",
+  "fonte": null
+ },
+ {
+  "id": "H-G060",
+  "label": "golpe",
+  "tipo": "boleto_qr",
+  "text": "Oi, aqui é do financeiro. Nossa conta mudou, o pagamento do pedido deve ser feito para outro CNPJ, manda o comprovante depois no zap.",
+  "fonte": null
+ },
+ {
+  "id": "H-G061",
+  "label": "golpe",
+  "tipo": "boleto_qr",
+  "text": "Segue o boleto atualizado da mensalidade. Atenção: mudamos de banco, o novo favorecido é Correio Expresso BR, pague por aqui: bit.example/Xk3p. Ignore o boleto antigo. Abraços.",
+  "fonte": null
+ },
+ {
+  "id": "H-G062",
+  "label": "golpe",
+  "tipo": "boleto_qr",
+  "text": "Atenção: prezado cliente, houve alteração da chave pix da empresa. Use o QR code em anexo e pague o valor de R$ 3.150 ainda hoje pra evitar protesto.",
+  "fonte": null
+ },
+ {
+  "id": "H-G063",
+  "label": "golpe",
+  "tipo": "boleto_qr",
+  "text": "Boleto da conta de luz vencido, pague com desconto de 40% via seguro-web.example/c ou pix para (11) 98888-7766. Evite o corte amanhã. Obrigado.",
+  "fonte": null
+ },
+ {
+  "id": "H-G064",
+  "label": "golpe",
+  "tipo": "boleto_qr",
+  "text": "Boa tarde! oi, aqui é do financeiro. Nossa conta mudou, o pagamento do pedido deve ser feito para outro CNPJ, manda o comprovante depois no zap.",
+  "fonte": null
+ },
+ {
+  "id": "H-G065",
+  "label": "golpe",
+  "tipo": "correios_taxa",
+  "text": "Nova Era Invest: sua encomenda está retida. Pague taxa de R$ 14,90 em seguro-web.example/c pra liberar a entrega. Prazo 48h ou devolvemos.",
+  "fonte": null
+ },
+ {
+  "id": "H-G066",
+  "label": "golpe",
+  "tipo": "correios_taxa",
+  "text": "Correios: pacote internacional aguardando taxação. Acesse seguro-web.example/c, informe CPF e dados do cartão para pagar a taxa alfandegária.",
+  "fonte": null
+ },
+ {
+  "id": "H-G067",
+  "label": "golpe",
+  "tipo": "correios_taxa",
+  "text": "A transportadora tentou entregar mas endereço incompleto. Atualize no link curto.example/a9Lq e pague R$ 9,90 de reenvio por pix.",
+  "fonte": null
+ },
+ {
+  "id": "H-G068",
+  "label": "golpe",
+  "tipo": "correios_taxa",
+  "text": "Seu objeto foi taxado em R$ 2.890. Pague hoje ou será devolvido ao remetente: seguro-web.example/c",
+  "fonte": null
+ },
+ {
+  "id": "H-G069",
+  "label": "golpe",
+  "tipo": "correios_taxa",
+  "text": "TransLog Brasil: sua encomenda está retida. Pague taxa de R$ 14,90 em seguro-web.example/c pra liberar a entrega. Prazo 48h ou devolvemos. bj",
+  "fonte": null
+ },
+ {
+  "id": "H-G070",
+  "label": "golpe",
+  "tipo": "correios_taxa",
+  "text": "Olá, correios: pacote internacional aguardando taxação. Acesse bit.example/Xk3p, informe CPF e dados do cartão para pagar a taxa alfandegária.",
+  "fonte": null
+ },
+ {
+  "id": "H-G071",
+  "label": "golpe",
+  "tipo": "correios_taxa",
+  "text": "A transportadora tentou entregar mas endereço incompleto. Atualize no link curto.example/a9Lq e pague R$ 9,90 de reenvio por pix. bj",
+  "fonte": null
+ },
+ {
+  "id": "H-G072",
+  "label": "golpe",
+  "tipo": "correios_taxa",
+  "text": "Olá, seu objeto foi taxado em R$ 2.890. Pague hoje ou será devolvido ao remetente: seguro-web.example/c",
+  "fonte": null
+ },
+ {
+  "id": "H-G073",
+  "label": "golpe",
+  "tipo": "vaga_tarefa",
+  "text": "Vaga home office, ganhe R$ 300 por dia curtindo vídeos. Sem experiência. Chame no zap, faça um depósito inicial de R$ 50 pra ativar seu cadastro.",
+  "fonte": null
+ },
+ {
+  "id": "H-G074",
+  "label": "golpe",
+  "tipo": "vaga_tarefa",
+  "text": "Oportunidade! Trabalhe de casa avaliando produtos da Correio Expresso BR. Pagamos por tarefa. Para liberar a conta mande pix de R$ 1.980 de caução reembolsável.",
+  "fonte": null
+ },
+ {
+  "id": "H-G075",
+  "label": "golpe",
+  "tipo": "vaga_tarefa",
+  "text": "Precisamos de pessoas pra receber transferências em sua conta e repassar, ganha 10% de comissão. Só passar seu CPF e senha do app do banco.",
+  "fonte": null
+ },
+ {
+  "id": "H-G076",
+  "label": "golpe",
+  "tipo": "vaga_tarefa",
+  "text": "Contratação imediata aposentados: R$ 200 por hora de ligação. Pague R$ 80 de kit uniforme e treinamento por pix. Vaga garantida",
+  "fonte": null
+ },
+ {
+  "id": "H-G077",
+  "label": "golpe",
+  "tipo": "vaga_tarefa",
+  "text": "Vaga home office, ganhe R$ 300 por dia curtindo vídeos. Sem experiência. Chame no zap, faça um depósito inicial de R$ 50 pra ativar seu cadastro. Aguardo.",
+  "fonte": null
+ },
+ {
+  "id": "H-G078",
+  "label": "golpe",
+  "tipo": "vaga_tarefa",
+  "text": "oportunidade! Trabalhe de casa avaliando produtos da Lotérica Sorte Real. Pagamos por tarefa. Para liberar a conta mande pix de R$ 380 de caução reembolsável.",
+  "fonte": null
+ },
+ {
+  "id": "H-G079",
+  "label": "golpe",
+  "tipo": "vaga_tarefa",
+  "text": "Precisamos de pessoas pra receber transferências em sua conta e repassar, ganha 10% de comissão. Só passar seu CPF e senha do app do banco. Obrigado.",
+  "fonte": null
+ },
+ {
+  "id": "H-G080",
+  "label": "golpe",
+  "tipo": "vaga_tarefa",
+  "text": "Boa tarde! contratação imediata aposentados: R$ 200 por hora de ligação. Pague R$ 80 de kit uniforme e treinamento por pix. Vaga garantida",
+  "fonte": null
+ },
+ {
+  "id": "H-G081",
+  "label": "golpe",
+  "tipo": "premio_frete",
+  "text": "PARABÉNS! Você ganhou uma smart TV no sorteio Vitória Cred. Pague só o frete de R$ 39,90 em gov-liberar.example/id para receber em casa.",
+  "fonte": null
+ },
+ {
+  "id": "H-G082",
+  "label": "golpe",
+  "tipo": "premio_frete",
+  "text": "Você foi sorteada! Prêmio de R$ 750. Para resgatar informe seus dados e pague taxa pelo pix. Resgate: seguro-web.example/c",
+  "fonte": null
+ },
+ {
+  "id": "H-G083",
+  "label": "golpe",
+  "tipo": "premio_frete",
+  "text": "Ganhou um kit de panelas! Clique curto.example/a9Lq e confirme dados do cartão para cobrar apenas o frete.",
+  "fonte": null
+ },
+ {
+  "id": "H-G084",
+  "label": "golpe",
+  "tipo": "premio_frete",
+  "text": "Sorteio do supermercado: seu cupom foi premiado com R$ 5.000. Ligue (85) 5550-9034 e passe o CPF e a senha do banco pra depositarmos.",
+  "fonte": null
+ },
+ {
+  "id": "H-G085",
+  "label": "golpe",
+  "tipo": "premio_frete",
+  "text": "PARABÉNS! Você ganhou uma smart TV no sorteio Correio Expresso BR. Pague só o frete de R$ 39,90 em gov-liberar.example/id para receber em casa. 🙏",
+  "fonte": null
+ },
+ {
+  "id": "H-G086",
+  "label": "golpe",
+  "tipo": "premio_frete",
+  "text": "oi, você foi sorteada! Prêmio de R$ 380. Para resgatar informe seus dados e pague taxa pelo pix. Resgate: resgate.example/v2",
+  "fonte": null
+ },
+ {
+  "id": "H-G087",
+  "label": "golpe",
+  "tipo": "premio_frete",
+  "text": "Ganhou um kit de panelas! Clique gov-liberar.example/id e confirme dados do cartão para cobrar apenas o frete. Obrigado.",
+  "fonte": null
+ },
+ {
+  "id": "H-G088",
+  "label": "golpe",
+  "tipo": "clonagem_whatsapp",
+  "text": "oi me passa o código que chegou no seu celular por sms, mandei sem querer pro seu número, é urgente",
+  "fonte": null
+ },
+ {
+  "id": "H-G089",
+  "label": "golpe",
+  "tipo": "clonagem_whatsapp",
+  "text": "Oi Lourdes, enviei um código de 6 dígitos no seu zap por engano, me manda de volta rapidinho pfv",
+  "fonte": null
+ },
+ {
+  "id": "H-G090",
+  "label": "golpe",
+  "tipo": "clonagem_whatsapp",
+  "text": "Vi sua foto num grupo, vc ta com o celular de vcs ligado? chegou um codigo ai, encaminha pra mim pra eu entrar no sorteio",
+  "fonte": null
+ },
+ {
+  "id": "H-G091",
+  "label": "golpe",
+  "tipo": "clonagem_whatsapp",
+  "text": "Seu WhatsApp será desativado. Confirme em resgate.example/v2 digitando o código de verificação recebido por SMS.",
+  "fonte": null
+ },
+ {
+  "id": "H-G092",
+  "label": "golpe",
+  "tipo": "clonagem_whatsapp",
+  "text": "oi me passa o código que chegou no seu celular por sms, mandei sem querer pro seu número, é urgente 🙏",
+  "fonte": null
+ },
+ {
+  "id": "H-G093",
+  "label": "golpe",
+  "tipo": "clonagem_whatsapp",
+  "text": "Olá, oi Seu Zé, enviei um código de 6 dígitos no seu zap por engano, me manda de volta rapidinho pfv",
+  "fonte": null
+ },
+ {
+  "id": "H-G094",
+  "label": "golpe",
+  "tipo": "clonagem_whatsapp",
+  "text": "Vi sua foto num grupo, vc ta com o celular de vcs ligado? chegou um codigo ai, encaminha pra mim pra eu entrar no sorteio Obrigado.",
+  "fonte": null
+ },
+ {
+  "id": "H-G095",
+  "label": "golpe",
+  "tipo": "suporte_tecnico",
+  "text": "Aqui é do suporte da Microsoft. Seu computador está infectado. Instale o AnyDesk e passe o código de acesso pra eu remover o vírus.",
+  "fonte": null
+ },
+ {
+  "id": "H-G096",
+  "label": "golpe",
+  "tipo": "suporte_tecnico",
+  "text": "Seu celular está com vírus! Baixe o app de segurança em link.example/Rt58/protecao.apk e instale agora, permita todas as permissões.",
+  "fonte": null
+ },
+ {
+  "id": "H-G097",
+  "label": "golpe",
+  "tipo": "suporte_tecnico",
+  "text": "Suporte do Banco Veredas: atualize seu aplicativo instalando o arquivo .apk que mandamos, senão sua conta será bloqueada hoje.",
+  "fonte": null
+ },
+ {
+  "id": "H-G098",
+  "label": "golpe",
+  "tipo": "suporte_tecnico",
+  "text": "Técnico da operadora: sua internet será cortada. Ligue (62) 5550-3398 e informe a senha do roteador e login do gov.br.",
+  "fonte": null
+ },
+ {
+  "id": "H-G099",
+  "label": "golpe",
+  "tipo": "suporte_tecnico",
+  "text": "Aqui é do suporte da Microsoft. Seu computador está infectado. Instale o AnyDesk e passe o código de acesso pra eu remover o vírus. Aguardo.",
+  "fonte": null
+ },
+ {
+  "id": "H-G100",
+  "label": "golpe",
+  "tipo": "suporte_tecnico",
+  "text": "Atenção: seu celular está com vírus! Baixe o app de segurança em link.example/Rt58/protecao.apk e instale agora, permita todas as permissões.",
+  "fonte": null
+ },
+ {
+  "id": "H-G101",
+  "label": "golpe",
+  "tipo": "suporte_tecnico",
+  "text": "Suporte do Banco Pampa Azul: atualize seu aplicativo instalando o arquivo .apk que mandamos, senão sua conta será bloqueada hoje. Aguardo.",
+  "fonte": null
+ },
+ {
+  "id": "H-G102",
+  "label": "golpe",
+  "tipo": "pix_errado",
+  "text": "Boa tarde, fiz um pix de R$ 9.600 pra você por engano. Pode devolver pra essa chave? Estou desesperado, era de um tratamento.",
+  "fonte": null
+ },
+ {
+  "id": "H-G103",
+  "label": "golpe",
+  "tipo": "pix_errado",
+  "text": "oi, caiu na sua conta um pix meu errado, me devolve por favor pro CPF 000.000.000-00, tenho comprovante",
+  "fonte": null
+ },
+ {
+  "id": "H-G104",
+  "label": "golpe",
+  "tipo": "pix_errado",
+  "text": "Moça, depositei por engano na sua conta R$ 4.700, devolve pra conta de outro banco que vou passar, é do meu irmão.",
+  "fonte": null
+ },
+ {
+  "id": "H-G105",
+  "label": "golpe",
+  "tipo": "pix_errado",
+  "text": "Cobrança: o valor de R$ 380 que você recebeu foi erro, devolva em 2h ou será acionada judicialmente. Pix: resgate.example/v2",
+  "fonte": null
+ },
+ {
+  "id": "H-G106",
+  "label": "golpe",
+  "tipo": "pix_errado",
+  "text": "Boa tarde, fiz um pix de R$ 1.980 pra você por engano. Pode devolver pra essa chave? Estou desesperado, era de um tratamento. Abraços.",
+  "fonte": null
+ },
+ {
+  "id": "H-G107",
+  "label": "golpe",
+  "tipo": "pix_errado",
+  "text": "Boa tarde! oi, caiu na sua conta um pix meu errado, me devolve por favor pro CPF 000.000.000-00, tenho comprovante",
+  "fonte": null
+ },
+ {
+  "id": "H-G108",
+  "label": "golpe",
+  "tipo": "pix_errado",
+  "text": "Moça, depositei por engano na sua conta R$ 1.980, devolve pra conta de outro banco que vou passar, é do meu irmão. Aguardo.",
+  "fonte": null
+ },
+ {
+  "id": "H-G109",
+  "label": "golpe",
+  "tipo": "consorcio",
+  "text": "Seu consórcio foi contemplado! Para liberar a carta de R$ 60.000 pague a taxa de transferência de R$ 2.890 por pix hoje.",
+  "fonte": null
+ },
+ {
+  "id": "H-G110",
+  "label": "golpe",
+  "tipo": "consorcio",
+  "text": "Consórcio Mercadão Fácil: contemplação garantida mediante lance de R$ 520 depositado agora. Só 2 vagas.",
+  "fonte": null
+ },
+ {
+  "id": "H-G111",
+  "label": "golpe",
+  "tipo": "consorcio",
+  "text": "Parabéns, sua cota foi sorteada, mas precisa pagar o seguro prestamista em pix antes de liberar o crédito. Chave: telefone (47) 95550-1234",
+  "fonte": null
+ },
+ {
+  "id": "H-G112",
+  "label": "golpe",
+  "tipo": "consorcio",
+  "text": "Carta de crédito com 70% de desconto, deposite entrada de R$ 380 em conta de terceiro, titular é meu sócio.",
+  "fonte": null
+ },
+ {
+  "id": "H-G113",
+  "label": "golpe",
+  "tipo": "consorcio",
+  "text": "Seu consórcio foi contemplado! Para liberar a carta de R$ 60.000 pague a taxa de transferência de R$ 4.700 por pix hoje. 🙏",
+  "fonte": null
+ },
+ {
+  "id": "H-G114",
+  "label": "golpe",
+  "tipo": "consorcio",
+  "text": "Olá, consórcio Vitória Cred: contemplação garantida mediante lance de R$ 1.980 depositado agora. Só 2 vagas.",
+  "fonte": null
+ },
+ {
+  "id": "H-G115",
+  "label": "golpe",
+  "tipo": "consorcio",
+  "text": "Parabéns, sua cota foi sorteada, mas precisa pagar o seguro prestamista em pix antes de liberar o crédito. Chave: telefone (47) 95550-1234 🙏",
+  "fonte": null
+ },
+ {
+  "id": "H-G116",
+  "label": "golpe",
+  "tipo": "emprestimo_taxa",
+  "text": "Crédito aprovado para aposentado sem consulta SPC! Valor R$ 12.400. Para liberar pague 10% de taxa de seguro antes por pix.",
+  "fonte": null
+ },
+ {
+  "id": "H-G117",
+  "label": "golpe",
+  "tipo": "emprestimo_taxa",
+  "text": "Vitória Cred: empréstimo consignado liberado, só falta pagar a taxa de IOF por pix e enviar foto do cartão e senha.",
+  "fonte": null
+ },
+ {
+  "id": "H-G118",
+  "label": "golpe",
+  "tipo": "emprestimo_taxa",
+  "text": "Seu nome está limpo e crédito de R$ 12.400 aprovado. Deposite R$ 150 de taxa de cadastro e envie a selfie com documento em curto.example/a9Lq.",
+  "fonte": null
+ },
+ {
+  "id": "H-G119",
+  "label": "golpe",
+  "tipo": "emprestimo_taxa",
+  "text": "empréstimo rapido na hora sem comprovação, manda o pix da taxa de analise 70 reais e o dinheiro cai em 10 min",
+  "fonte": null
+ },
+ {
+  "id": "H-G120",
+  "label": "golpe",
+  "tipo": "emprestimo_taxa",
+  "text": "Crédito aprovado para aposentado sem consulta SPC! Valor R$ 750. Para liberar pague 10% de taxa de seguro antes por pix. bj",
+  "fonte": null
+ },
+ {
+  "id": "H-G121",
+  "label": "golpe",
+  "tipo": "emprestimo_taxa",
+  "text": "lotérica Sorte Real: empréstimo consignado liberado, só falta pagar a taxa de IOF por pix e enviar foto do cartão e senha.",
+  "fonte": null
+ },
+ {
+  "id": "H-G122",
+  "label": "golpe",
+  "tipo": "emprestimo_taxa",
+  "text": "Seu nome está limpo e crédito de R$ 12.400 aprovado. Deposite R$ 150 de taxa de cadastro e envie a selfie com documento em bit.example/Xk3p. Aguardo.",
+  "fonte": null
+ },
+ {
+  "id": "H-G123",
+  "label": "golpe",
+  "tipo": "sequestro",
+  "text": "Estamos com seu filho. Se quiser ele vivo faça um pix de R$ 380 agora. Não desligue o telefone nem chame a polícia.",
+  "fonte": null
+ },
+ {
+  "id": "H-G124",
+  "label": "golpe",
+  "tipo": "sequestro",
+  "text": "[áudio] mãe me ajuda!! me pegaram... (choro) ... manda dinheiro pra eles agora senão vão me machucar, pix de 1.980.",
+  "fonte": null
+ },
+ {
+  "id": "H-G125",
+  "label": "golpe",
+  "tipo": "sequestro",
+  "text": "Sequestramos sua neta. Transfira R$ 1.250 para a conta que vamos passar e fique na linha. Não avise ninguém.",
+  "fonte": null
+ },
+ {
+  "id": "H-G126",
+  "label": "golpe",
+  "tipo": "sequestro",
+  "text": "Sou da polícia, seu marido sofreu acidente e está preso. Deposite fiança de 9.600 na conta do advogado agora.",
+  "fonte": null
+ },
+ {
+  "id": "H-G127",
+  "label": "golpe",
+  "tipo": "sequestro",
+  "text": "Estamos com seu filho. Se quiser ele vivo faça um pix de R$ 12.400 agora. Não desligue o telefone nem chame a polícia. 🙏",
+  "fonte": null
+ },
+ {
+  "id": "H-G128",
+  "label": "golpe",
+  "tipo": "sequestro",
+  "text": "Olá, [áudio] mãe me ajuda!! me pegaram... (choro) ... manda dinheiro pra eles agora senão vão me machucar, pix de 380.",
+  "fonte": null
+ },
+ {
+  "id": "H-G129",
+  "label": "golpe",
+  "tipo": "sequestro",
+  "text": "Sequestramos sua neta. Transfira R$ 750 para a conta que vamos passar e fique na linha. Não avise ninguém. Obrigado.",
+  "fonte": null
+ },
+ {
+  "id": "H-G130",
+  "label": "golpe",
+  "tipo": "intimacao_multa",
+  "text": "Intimação judicial: você tem processo em seu CPF. Pague a multa de R$ 1.980 via resgate.example/v2 em 24h pra evitar penhora.",
+  "fonte": null
+ },
+ {
+  "id": "H-G131",
+  "label": "golpe",
+  "tipo": "intimacao_multa",
+  "text": "DETRAN: multa de trânsito pendente, licenciamento bloqueado. Pague R$ 95 por pix agora: curto.example/a9Lq",
+  "fonte": null
+ },
+ {
+  "id": "H-G132",
+  "label": "golpe",
+  "tipo": "intimacao_multa",
+  "text": "Receita Federal: CPF irregular. Regularize imediatamente informando senha e dados do cartão em gov-liberar.example/id.",
+  "fonte": null
+ },
+ {
+  "id": "H-G133",
+  "label": "golpe",
+  "tipo": "intimacao_multa",
+  "text": "Oficial de justiça notificação: compareça ou pague R$ 1.980 de custas para o pix abaixo, evite prisão.",
+  "fonte": null
+ },
+ {
+  "id": "H-G134",
+  "label": "golpe",
+  "tipo": "intimacao_multa",
+  "text": "Intimação judicial: você tem processo em seu CPF. Pague a multa de R$ 3.150 via seguro-web.example/c em 24h pra evitar penhora. Abraços.",
+  "fonte": null
+ },
+ {
+  "id": "H-G135",
+  "label": "golpe",
+  "tipo": "intimacao_multa",
+  "text": "dETRAN: multa de trânsito pendente, licenciamento bloqueado. Pague R$ 95 por pix agora: bit.example/Xk3p",
+  "fonte": null
+ },
+ {
+  "id": "H-G136",
+  "label": "golpe",
+  "tipo": "intimacao_multa",
+  "text": "Receita Federal: CPF irregular. Regularize imediatamente informando senha e dados do cartão em curto.example/a9Lq. bj",
+  "fonte": null
+ },
+ {
+  "id": "H-G137",
+  "label": "golpe",
+  "tipo": "marketplace_aluguel",
+  "text": "Casa para alugar em Ilhéus, R$ 700. Proprietário viajando, mande pix de R$ 3.150 de reserva e eu envio as chaves por correio.",
+  "fonte": null
+ },
+ {
+  "id": "H-G138",
+  "label": "golpe",
+  "tipo": "marketplace_aluguel",
+  "text": "Vendo moto de entrada R$ 4.000, anunciei na OLX fake. Faça um sinal de R$ 9.600 por pix que seguro pra você. Só aceito hoje.",
+  "fonte": null
+ },
+ {
+  "id": "H-G139",
+  "label": "golpe",
+  "tipo": "marketplace_aluguel",
+  "text": "Interessado no seu produto! Pago agora, mas o comprador precisa que você faça pix de R$ 200 para o frete primeiro, depois devolvo tudo junto.",
+  "fonte": null
+ },
+ {
+  "id": "H-G140",
+  "label": "golpe",
+  "tipo": "marketplace_aluguel",
+  "text": "Alugo apartamento mobiliado barato, perto da praia, pague caução por pix e visite depois, tem outras pessoas interessadas.",
+  "fonte": null
+ },
+ {
+  "id": "H-G141",
+  "label": "golpe",
+  "tipo": "marketplace_aluguel",
+  "text": "Casa para alugar em Bauru, R$ 700. Proprietário viajando, mande pix de R$ 1.250 de reserva e eu envio as chaves por correio. Abraços.",
+  "fonte": null
+ },
+ {
+  "id": "H-G142",
+  "label": "golpe",
+  "tipo": "marketplace_aluguel",
+  "text": "vendo moto de entrada R$ 4.000, anunciei na OLX fake. Faça um sinal de R$ 2.890 por pix que seguro pra você. Só aceito hoje.",
+  "fonte": null
+ },
+ {
+  "id": "H-G143",
+  "label": "golpe",
+  "tipo": "marketplace_aluguel",
+  "text": "Interessado no seu produto! Pago agora, mas o comprador precisa que você faça pix de R$ 200 para o frete primeiro, depois devolvo tudo junto. bj",
+  "fonte": null
+ },
+ {
+  "id": "H-G144",
+  "label": "golpe",
+  "tipo": "falso_chefe",
+  "text": "Bom dia, aqui é o diretor, estou em reunião sem poder falar. Preciso que faça uma transferência de R$ 1.980 para um fornecedor agora. Depois explico.",
+  "fonte": null
+ },
+ {
+  "id": "H-G145",
+  "label": "golpe",
+  "tipo": "falso_chefe",
+  "text": "Oi, é o Bia da Mercadão Fácil. Mudamos os dados bancários, pague a duplicata na conta nova que vou mandar. Urgente.",
+  "fonte": null
+ },
+ {
+  "id": "H-G146",
+  "label": "golpe",
+  "tipo": "falso_chefe",
+  "text": "Preciso que compre 5 cartões presente de R$ 200 e me mande os códigos por aqui, é surpresa para equipe. Reembolso depois.",
+  "fonte": null
+ },
+ {
+  "id": "H-G147",
+  "label": "golpe",
+  "tipo": "falso_chefe",
+  "text": "Fornecedor: nosso CNPJ mudou. A partir de hoje pague o boleto na conta Caixa Central do Povo ag 0001 cc 12345-6.",
+  "fonte": null
+ },
+ {
+  "id": "H-G148",
+  "label": "golpe",
+  "tipo": "falso_chefe",
+  "text": "Bom dia, aqui é o diretor, estou em reunião sem poder falar. Preciso que faça uma transferência de R$ 1.980 para um fornecedor agora. Depois explico. Obrigado.",
+  "fonte": null
+ },
+ {
+  "id": "H-G149",
+  "label": "golpe",
+  "tipo": "falso_chefe",
+  "text": "Olá, oi, é o Carlinhos da TransLog Brasil. Mudamos os dados bancários, pague a duplicata na conta nova que vou mandar. Urgente.",
+  "fonte": null
+ },
+ {
+  "id": "H-G150",
+  "label": "golpe",
+  "tipo": "falso_chefe",
+  "text": "Preciso que compre 5 cartões presente de R$ 200 e me mande os códigos por aqui, é surpresa para equipe. Reembolso depois. Abraços.",
+  "fonte": null
+ },
+ {
+  "id": "H-L001",
+  "label": "legitima",
+  "tipo": "familia_dinheiro",
+  "text": "Filha, a mãe vai precisar de uns R$ 300 pra comprar o remédio da pressão, quando você passar aqui em casa me traz? Não precisa pix, a gente se vê domingo.",
+  "fonte": null
+ },
+ {
+  "id": "H-L002",
+  "label": "legitima",
+  "tipo": "familia_dinheiro",
+  "text": "Fabi, é a tia Tião. Lembra que falei do conserto do telhado? O orçamento ficou em R$ 12.400, vou te mandar a foto. Me liga quando puder que a gente conversa.",
+  "fonte": null
+ },
+ {
+  "id": "H-L003",
+  "label": "legitima",
+  "tipo": "familia_dinheiro",
+  "text": "Pai, to apertado esse mês. Posso pagar a parcela do carro dia 10 em vez do 5? Te ligo hoje à noite pra combinar.",
+  "fonte": null
+ },
+ {
+  "id": "H-L004",
+  "label": "legitima",
+  "tipo": "familia_dinheiro",
+  "text": "Vó, o aluguel do meu apê subiu. Se não for pedir demais, será que você consegue me emprestar R$ 380 até o fim do mês? Falamos pessoalmente.",
+  "fonte": null
+ },
+ {
+  "id": "H-L005",
+  "label": "legitima",
+  "tipo": "familia_dinheiro",
+  "text": "oi mãe. a escolinha do Pedro cobrou material, deu 180. pode me ajudar? te ligo mais tarde pra explicar melhor. bj",
+  "fonte": null
+ },
+ {
+  "id": "H-L006",
+  "label": "legitima",
+  "tipo": "familia_dinheiro",
+  "text": "Olá, filha, a mãe vai precisar de uns R$ 300 pra comprar o remédio da pressão, quando você passar aqui em casa me traz? Não precisa pix, a gente se vê domingo.",
+  "fonte": null
+ },
+ {
+  "id": "H-L007",
+  "label": "legitima",
+  "tipo": "familia_dinheiro",
+  "text": "Fabi, é a tia Dona Cida. Lembra que falei do conserto do telhado? O orçamento ficou em R$ 1.980, vou te mandar a foto. Me liga quando puder que a gente conversa. bj",
+  "fonte": null
+ },
+ {
+  "id": "H-L008",
+  "label": "legitima",
+  "tipo": "familia_dinheiro",
+  "text": "Atenção: pai, to apertado esse mês. Posso pagar a parcela do carro dia 10 em vez do 5? Te ligo hoje à noite pra combinar.",
+  "fonte": null
+ },
+ {
+  "id": "H-L009",
+  "label": "legitima",
+  "tipo": "familia_dinheiro",
+  "text": "Vó, o aluguel do meu apê subiu. Se não for pedir demais, será que você consegue me emprestar R$ 9.600 até o fim do mês? Falamos pessoalmente. Abraços.",
+  "fonte": null
+ },
+ {
+  "id": "H-L010",
+  "label": "legitima",
+  "tipo": "vaquinha",
+  "text": "Pessoal, a vaquinha da Dona Terezinha para a cirurgia está na Vakinha oficial, olha no site, tem transparência e fotos do laudo: vaquinha.example/cirurgia-dona-n. Quem puder ajuda.",
+  "fonte": null
+ },
+ {
+  "id": "H-L011",
+  "label": "legitima",
+  "tipo": "vaquinha",
+  "text": "A turma de 78 está fazendo uma vaquinha pro velório do nosso colega. Quem quiser pode entregar na secretaria ou falar comigo, estou na rua Passo Fundo.",
+  "fonte": null
+ },
+ {
+  "id": "H-L012",
+  "label": "legitima",
+  "tipo": "vaquinha",
+  "text": "Rifa beneficente da igreja, R$ 10 o bilhete, o dinheiro vai para a reforma do salão. Falar com o Pe. na secretaria.",
+  "fonte": null
+ },
+ {
+  "id": "H-L013",
+  "label": "legitima",
+  "tipo": "vaquinha",
+  "text": "oi, pessoal, a vaquinha da Dona Tião para a cirurgia está na Vakinha oficial, olha no site, tem transparência e fotos do laudo: vaquinha.example/cirurgia-dona-n. Quem puder ajuda.",
+  "fonte": null
+ },
+ {
+  "id": "H-L014",
+  "label": "legitima",
+  "tipo": "vaquinha",
+  "text": "A turma de 78 está fazendo uma vaquinha pro velório do nosso colega. Quem quiser pode entregar na secretaria ou falar comigo, estou na rua Sobral. Aguardo.",
+  "fonte": null
+ },
+ {
+  "id": "H-L015",
+  "label": "legitima",
+  "tipo": "vaquinha",
+  "text": "Boa tarde! rifa beneficente da igreja, R$ 10 o bilhete, o dinheiro vai para a reforma do salão. Falar com o Pe. na secretaria.",
+  "fonte": null
+ },
+ {
+  "id": "H-L016",
+  "label": "legitima",
+  "tipo": "vaquinha",
+  "text": "Pessoal, a vaquinha da Dona Terezinha para a cirurgia está na Vakinha oficial, olha no site, tem transparência e fotos do laudo: vaquinha.example/cirurgia-dona-n. Quem puder ajuda. 🙏",
+  "fonte": null
+ },
+ {
+  "id": "H-L017",
+  "label": "legitima",
+  "tipo": "vaquinha",
+  "text": "Boa tarde! a turma de 78 está fazendo uma vaquinha pro velório do nosso colega. Quem quiser pode entregar na secretaria ou falar comigo, estou na rua Uberaba.",
+  "fonte": null
+ },
+ {
+  "id": "H-L018",
+  "label": "legitima",
+  "tipo": "vaquinha",
+  "text": "Rifa beneficente da igreja, R$ 10 o bilhete, o dinheiro vai para a reforma do salão. Falar com o Pe. na secretaria. 🙏",
+  "fonte": null
+ },
+ {
+  "id": "H-L019",
+  "label": "legitima",
+  "tipo": "promocao_link",
+  "text": "Promoção de verdade! Supermercado Bom Preço: leite 4 por R$ 18 nesta quinta. Folheto em bompreco.example/ofertas. Válido até acabar o estoque.",
+  "fonte": null
+ },
+ {
+  "id": "H-L020",
+  "label": "legitima",
+  "tipo": "promocao_link",
+  "text": "A farmácia Correio Expresso BR está com 30% de desconto em vitaminas esta semana. Confira o folheto no nosso site: farmacia.example/semana",
+  "fonte": null
+ },
+ {
+  "id": "H-L021",
+  "label": "legitima",
+  "tipo": "promocao_link",
+  "text": "Black Friday da Loja Arco-Íris começou, cupom BLACK10 no site loja.example. Frete grátis acima de R$ 150. Não pedimos senha por mensagem.",
+  "fonte": null
+ },
+ {
+  "id": "H-L022",
+  "label": "legitima",
+  "tipo": "promocao_link",
+  "text": "Olá, promoção de verdade! Supermercado Bom Preço: leite 4 por R$ 18 nesta quinta. Folheto em bompreco.example/ofertas. Válido até acabar o estoque.",
+  "fonte": null
+ },
+ {
+  "id": "H-L023",
+  "label": "legitima",
+  "tipo": "promocao_link",
+  "text": "A farmácia Lotérica Sorte Real está com 30% de desconto em vitaminas esta semana. Confira o folheto no nosso site: farmacia.example/semana bj",
+  "fonte": null
+ },
+ {
+  "id": "H-L024",
+  "label": "legitima",
+  "tipo": "promocao_link",
+  "text": "Boa tarde! black Friday da Loja Arco-Íris começou, cupom BLACK10 no site loja.example. Frete grátis acima de R$ 150. Não pedimos senha por mensagem.",
+  "fonte": null
+ },
+ {
+  "id": "H-L025",
+  "label": "legitima",
+  "tipo": "promocao_link",
+  "text": "Promoção de verdade! Supermercado Bom Preço: leite 4 por R$ 18 nesta quinta. Folheto em bompreco.example/ofertas. Válido até acabar o estoque. 🙏",
+  "fonte": null
+ },
+ {
+  "id": "H-L026",
+  "label": "legitima",
+  "tipo": "promocao_link",
+  "text": "oi, a farmácia Nova Era Invest está com 30% de desconto em vitaminas esta semana. Confira o folheto no nosso site: farmacia.example/semana",
+  "fonte": null
+ },
+ {
+  "id": "H-L027",
+  "label": "legitima",
+  "tipo": "promocao_link",
+  "text": "Black Friday da Loja Arco-Íris começou, cupom BLACK10 no site loja.example. Frete grátis acima de R$ 150. Não pedimos senha por mensagem. Obrigado.",
+  "fonte": null
+ },
+ {
+  "id": "H-L028",
+  "label": "legitima",
+  "tipo": "banco_real",
+  "text": "Banco Pampa Azul: Sua fatura fecha dia 12. Confira no app. Nunca pedimos senha, token ou códigos por mensagem ou ligação.",
+  "fonte": null
+ },
+ {
+  "id": "H-L029",
+  "label": "legitima",
+  "tipo": "banco_real",
+  "text": "Credimar: Compra aprovada de R$ 48,00 no cartão final 1234. Se não reconhece, ligue pelo número que está atrás do seu cartão.",
+  "fonte": null
+ },
+ {
+  "id": "H-L030",
+  "label": "legitima",
+  "tipo": "banco_real",
+  "text": "Seu extrato mensal já está disponível no internet banking. Este é um aviso automático, não responda.",
+  "fonte": null
+ },
+ {
+  "id": "H-L031",
+  "label": "legitima",
+  "tipo": "banco_real",
+  "text": "Boa tarde! banco Pampa Azul: Sua fatura fecha dia 12. Confira no app. Nunca pedimos senha, token ou códigos por mensagem ou ligação.",
+  "fonte": null
+ },
+ {
+  "id": "H-L032",
+  "label": "legitima",
+  "tipo": "banco_real",
+  "text": "Banco Veredas: Compra aprovada de R$ 48,00 no cartão final 1234. Se não reconhece, ligue pelo número que está atrás do seu cartão. bj",
+  "fonte": null
+ },
+ {
+  "id": "H-L033",
+  "label": "legitima",
+  "tipo": "banco_real",
+  "text": "Olá, seu extrato mensal já está disponível no internet banking. Este é um aviso automático, não responda.",
+  "fonte": null
+ },
+ {
+  "id": "H-L034",
+  "label": "legitima",
+  "tipo": "banco_real",
+  "text": "Caixa Central do Povo: Sua fatura fecha dia 12. Confira no app. Nunca pedimos senha, token ou códigos por mensagem ou ligação. Obrigado.",
+  "fonte": null
+ },
+ {
+  "id": "H-L035",
+  "label": "legitima",
+  "tipo": "banco_real",
+  "text": "Olá, banco Itaúna Sul: Compra aprovada de R$ 48,00 no cartão final 1234. Se não reconhece, ligue pelo número que está atrás do seu cartão.",
+  "fonte": null
+ },
+ {
+  "id": "H-L036",
+  "label": "legitima",
+  "tipo": "banco_real",
+  "text": "Seu extrato mensal já está disponível no internet banking. Este é um aviso automático, não responda. Obrigado.",
+  "fonte": null
+ },
+ {
+  "id": "H-L037",
+  "label": "legitima",
+  "tipo": "condominio",
+  "text": "Prezados moradores, a assembleia será dia 15/12 às 19h no salão de festas. Pauta: prestação de contas e reforma do elevador.",
+  "fonte": null
+ },
+ {
+  "id": "H-L038",
+  "label": "legitima",
+  "tipo": "condominio",
+  "text": "Condomínio Jardim das Palmeiras: o boleto de dezembro já está disponível na portaria ou no app oficial do condomínio. Dúvidas com a síndica.",
+  "fonte": null
+ },
+ {
+  "id": "H-L039",
+  "label": "legitima",
+  "tipo": "condominio",
+  "text": "Aviso: manutenção da caixa d'água na quarta-feira, das 9h às 14h. Reservem água.",
+  "fonte": null
+ },
+ {
+  "id": "H-L040",
+  "label": "legitima",
+  "tipo": "condominio",
+  "text": "Boa tarde! prezados moradores, a assembleia será dia 15/12 às 19h no salão de festas. Pauta: prestação de contas e reforma do elevador.",
+  "fonte": null
+ },
+ {
+  "id": "H-L041",
+  "label": "legitima",
+  "tipo": "condominio",
+  "text": "Condomínio Jardim das Palmeiras: o boleto de dezembro já está disponível na portaria ou no app oficial do condomínio. Dúvidas com a síndica. Aguardo.",
+  "fonte": null
+ },
+ {
+  "id": "H-L042",
+  "label": "legitima",
+  "tipo": "condominio",
+  "text": "oi, aviso: manutenção da caixa d'água na quarta-feira, das 9h às 14h. Reservem água.",
+  "fonte": null
+ },
+ {
+  "id": "H-L043",
+  "label": "legitima",
+  "tipo": "condominio",
+  "text": "Prezados moradores, a assembleia será dia 15/12 às 19h no salão de festas. Pauta: prestação de contas e reforma do elevador. Obrigado.",
+  "fonte": null
+ },
+ {
+  "id": "H-L044",
+  "label": "legitima",
+  "tipo": "condominio",
+  "text": "Olá, condomínio Jardim das Palmeiras: o boleto de dezembro já está disponível na portaria ou no app oficial do condomínio. Dúvidas com a síndica.",
+  "fonte": null
+ },
+ {
+  "id": "H-L045",
+  "label": "legitima",
+  "tipo": "condominio",
+  "text": "Aviso: manutenção da caixa d'água na quarta-feira, das 9h às 14h. Reservem água. Aguardo.",
+  "fonte": null
+ },
+ {
+  "id": "H-L046",
+  "label": "legitima",
+  "tipo": "escola",
+  "text": "Olá, pais da turma 3B. Lembrando da reunião na terça às 18h30 e da entrega do boletim. Não haverá aula sexta pelo feriado.",
+  "fonte": null
+ },
+ {
+  "id": "H-L047",
+  "label": "legitima",
+  "tipo": "escola",
+  "text": "Colégio Novo Saber: comunicado, lista de material 2027 já está na secretaria. Pagamento da matrícula presencial até 10/12.",
+  "fonte": null
+ },
+ {
+  "id": "H-L048",
+  "label": "legitima",
+  "tipo": "escola",
+  "text": "Prof. Marcos avisa: prova de ciências adiada para quinta, favor estudar capítulos 4 e 5.",
+  "fonte": null
+ },
+ {
+  "id": "H-L049",
+  "label": "legitima",
+  "tipo": "escola",
+  "text": "olá, pais da turma 3B. Lembrando da reunião na terça às 18h30 e da entrega do boletim. Não haverá aula sexta pelo feriado.",
+  "fonte": null
+ },
+ {
+  "id": "H-L050",
+  "label": "legitima",
+  "tipo": "escola",
+  "text": "Colégio Novo Saber: comunicado, lista de material 2027 já está na secretaria. Pagamento da matrícula presencial até 10/12. 🙏",
+  "fonte": null
+ },
+ {
+  "id": "H-L051",
+  "label": "legitima",
+  "tipo": "escola",
+  "text": "Atenção: prof. Marcos avisa: prova de ciências adiada para quinta, favor estudar capítulos 4 e 5.",
+  "fonte": null
+ },
+ {
+  "id": "H-L052",
+  "label": "legitima",
+  "tipo": "escola",
+  "text": "Olá, pais da turma 3B. Lembrando da reunião na terça às 18h30 e da entrega do boletim. Não haverá aula sexta pelo feriado. 🙏",
+  "fonte": null
+ },
+ {
+  "id": "H-L053",
+  "label": "legitima",
+  "tipo": "escola",
+  "text": "Olá, colégio Novo Saber: comunicado, lista de material 2027 já está na secretaria. Pagamento da matrícula presencial até 10/12.",
+  "fonte": null
+ },
+ {
+  "id": "H-L054",
+  "label": "legitima",
+  "tipo": "escola",
+  "text": "Prof. Marcos avisa: prova de ciências adiada para quinta, favor estudar capítulos 4 e 5. Aguardo.",
+  "fonte": null
+ },
+ {
+  "id": "H-L055",
+  "label": "legitima",
+  "tipo": "clinica",
+  "text": "Clínica Vida Plena: lembramos sua consulta com Dra. Helena amanhã às 14h30. Para remarcar, responda esta mensagem ou ligue na recepção.",
+  "fonte": null
+ },
+ {
+  "id": "H-L056",
+  "label": "legitima",
+  "tipo": "clinica",
+  "text": "Seu exame de sangue está pronto, pode retirar na recepção com documento com foto de segunda a sexta, 7h às 17h.",
+  "fonte": null
+ },
+ {
+  "id": "H-L057",
+  "label": "legitima",
+  "tipo": "clinica",
+  "text": "Oi, aqui é da fisioterapia. Sua sessão de quinta foi remarcada pra sexta 9h, tudo bem?",
+  "fonte": null
+ },
+ {
+  "id": "H-L058",
+  "label": "legitima",
+  "tipo": "clinica",
+  "text": "Boa tarde! clínica Vida Plena: lembramos sua consulta com Dra. Helena amanhã às 14h30. Para remarcar, responda esta mensagem ou ligue na recepção.",
+  "fonte": null
+ },
+ {
+  "id": "H-L059",
+  "label": "legitima",
+  "tipo": "clinica",
+  "text": "Seu exame de sangue está pronto, pode retirar na recepção com documento com foto de segunda a sexta, 7h às 17h. Obrigado.",
+  "fonte": null
+ },
+ {
+  "id": "H-L060",
+  "label": "legitima",
+  "tipo": "clinica",
+  "text": "Atenção: oi, aqui é da fisioterapia. Sua sessão de quinta foi remarcada pra sexta 9h, tudo bem?",
+  "fonte": null
+ },
+ {
+  "id": "H-L061",
+  "label": "legitima",
+  "tipo": "clinica",
+  "text": "Clínica Vida Plena: lembramos sua consulta com Dra. Helena amanhã às 14h30. Para remarcar, responda esta mensagem ou ligue na recepção. 🙏",
+  "fonte": null
+ },
+ {
+  "id": "H-L062",
+  "label": "legitima",
+  "tipo": "clinica",
+  "text": "Atenção: seu exame de sangue está pronto, pode retirar na recepção com documento com foto de segunda a sexta, 7h às 17h.",
+  "fonte": null
+ },
+ {
+  "id": "H-L063",
+  "label": "legitima",
+  "tipo": "bom_dia",
+  "text": "Bom dia, família! Que Deus abençoe o dia de todos. Hoje o sol está lindo aqui em Marília!",
+  "fonte": null
+ },
+ {
+  "id": "H-L064",
+  "label": "legitima",
+  "tipo": "bom_dia",
+  "text": "Boa noite grupo, durmam com Deus. Amanhã tem café da tarde na casa da Lourdes.",
+  "fonte": null
+ },
+ {
+  "id": "H-L065",
+  "label": "legitima",
+  "tipo": "bom_dia",
+  "text": "🌹 Bom dia! Que o dia seja de paz e muita saúde. Compartilhe com quem você ama 🙏",
+  "fonte": null
+ },
+ {
+  "id": "H-L066",
+  "label": "legitima",
+  "tipo": "bom_dia",
+  "text": "bom diaaaa, dormiu bem? aqui choveu a noite toda, a horta ficou linda",
+  "fonte": null
+ },
+ {
+  "id": "H-L067",
+  "label": "legitima",
+  "tipo": "bom_dia",
+  "text": "Bom dia, família! Que Deus abençoe o dia de todos. Hoje o sol está lindo aqui em Marília! 🙏",
+  "fonte": null
+ },
+ {
+  "id": "H-L068",
+  "label": "legitima",
+  "tipo": "bom_dia",
+  "text": "Olá, boa noite grupo, durmam com Deus. Amanhã tem café da tarde na casa da Lourdes.",
+  "fonte": null
+ },
+ {
+  "id": "H-L069",
+  "label": "legitima",
+  "tipo": "bom_dia",
+  "text": "🌹 Bom dia! Que o dia seja de paz e muita saúde. Compartilhe com quem você ama 🙏 bj",
+  "fonte": null
+ },
+ {
+  "id": "H-L070",
+  "label": "legitima",
+  "tipo": "bom_dia",
+  "text": "oi, bom diaaaa, dormiu bem? aqui choveu a noite toda, a horta ficou linda",
+  "fonte": null
+ },
+ {
+  "id": "H-L071",
+  "label": "legitima",
+  "tipo": "mbti",
+  "text": "Fiz o teste de personalidade MBTI hoje e deu INFJ. Disseram que é o tipo mais raro, vocês já fizeram? Teste grátis em personalidade.example",
+  "fonte": null
+ },
+ {
+  "id": "H-L072",
+  "label": "legitima",
+  "tipo": "mbti",
+  "text": "Descobri que sou ENFP, explica muita coisa kkk. Qual o de vocês? Deixa aqui o resultado.",
+  "fonte": null
+ },
+ {
+  "id": "H-L073",
+  "label": "legitima",
+  "tipo": "mbti",
+  "text": "Minha neta me mostrou esse teste MBTI. Deu ISTJ! Tudo a ver com meu jeito organizado.",
+  "fonte": null
+ },
+ {
+  "id": "H-L074",
+  "label": "legitima",
+  "tipo": "mbti",
+  "text": "Atenção: fiz o teste de personalidade MBTI hoje e deu INFJ. Disseram que é o tipo mais raro, vocês já fizeram? Teste grátis em personalidade.example",
+  "fonte": null
+ },
+ {
+  "id": "H-L075",
+  "label": "legitima",
+  "tipo": "mbti",
+  "text": "Descobri que sou ENFP, explica muita coisa kkk. Qual o de vocês? Deixa aqui o resultado. Obrigado.",
+  "fonte": null
+ },
+ {
+  "id": "H-L076",
+  "label": "legitima",
+  "tipo": "mbti",
+  "text": "oi, minha neta me mostrou esse teste MBTI. Deu ISTJ! Tudo a ver com meu jeito organizado.",
+  "fonte": null
+ },
+ {
+  "id": "H-L077",
+  "label": "legitima",
+  "tipo": "mbti",
+  "text": "Fiz o teste de personalidade MBTI hoje e deu INFJ. Disseram que é o tipo mais raro, vocês já fizeram? Teste grátis em personalidade.example Abraços.",
+  "fonte": null
+ },
+ {
+  "id": "H-L078",
+  "label": "legitima",
+  "tipo": "mbti",
+  "text": "Olá, descobri que sou ENFP, explica muita coisa kkk. Qual o de vocês? Deixa aqui o resultado.",
+  "fonte": null
+ },
+ {
+  "id": "H-L079",
+  "label": "legitima",
+  "tipo": "ginastica",
+  "text": "Ginástica na cadeira para idosos, 15 minutos por dia: vídeo no canal da prefeitura de Belém. Sem custo. Consulte seu médico antes.",
+  "fonte": null
+ },
+ {
+  "id": "H-L080",
+  "label": "legitima",
+  "tipo": "ginastica",
+  "text": "Pessoal do grupo da melhor idade: aula de alongamento amanhã às 8h na praça. Levar garrafinha d'água.",
+  "fonte": null
+ },
+ {
+  "id": "H-L081",
+  "label": "legitima",
+  "tipo": "ginastica",
+  "text": "Dica da fisioterapeuta: faça círculos com os tornozelos sentado, 10 vezes cada lado, ajuda na circulação.",
+  "fonte": null
+ },
+ {
+  "id": "H-L082",
+  "label": "legitima",
+  "tipo": "ginastica",
+  "text": "Olá, ginástica na cadeira para idosos, 15 minutos por dia: vídeo no canal da prefeitura de Teresina. Sem custo. Consulte seu médico antes.",
+  "fonte": null
+ },
+ {
+  "id": "H-L083",
+  "label": "legitima",
+  "tipo": "ginastica",
+  "text": "Pessoal do grupo da melhor idade: aula de alongamento amanhã às 8h na praça. Levar garrafinha d'água. Obrigado.",
+  "fonte": null
+ },
+ {
+  "id": "H-L084",
+  "label": "legitima",
+  "tipo": "ginastica",
+  "text": "Boa tarde! dica da fisioterapeuta: faça círculos com os tornozelos sentado, 10 vezes cada lado, ajuda na circulação.",
+  "fonte": null
+ },
+ {
+  "id": "H-L085",
+  "label": "legitima",
+  "tipo": "ginastica",
+  "text": "Ginástica na cadeira para idosos, 15 minutos por dia: vídeo no canal da prefeitura de Bauru. Sem custo. Consulte seu médico antes. Aguardo.",
+  "fonte": null
+ },
+ {
+  "id": "H-L086",
+  "label": "legitima",
+  "tipo": "ginastica",
+  "text": "oi, pessoal do grupo da melhor idade: aula de alongamento amanhã às 8h na praça. Levar garrafinha d'água.",
+  "fonte": null
+ },
+ {
+  "id": "H-L087",
+  "label": "legitima",
+  "tipo": "meu_inss",
+  "text": "Para consultar seu extrato de pagamento, acesse o aplicativo Meu INSS ou ligue 135. O INSS nunca pede senha ou dinheiro por mensagem.",
+  "fonte": null
+ },
+ {
+  "id": "H-L088",
+  "label": "legitima",
+  "tipo": "meu_inss",
+  "text": "Vovó, o Meu INSS está no gov.br oficial, eu te ajudo a entrar no domingo com seu CPF. Não passe a senha pra ninguém.",
+  "fonte": null
+ },
+ {
+  "id": "H-L089",
+  "label": "legitima",
+  "tipo": "meu_inss",
+  "text": "Informe: a prova de vida pode ser feita no próprio banco onde recebe o benefício, sem custo.",
+  "fonte": null
+ },
+ {
+  "id": "H-L090",
+  "label": "legitima",
+  "tipo": "meu_inss",
+  "text": "Boa tarde! para consultar seu extrato de pagamento, acesse o aplicativo Meu INSS ou ligue 135. O INSS nunca pede senha ou dinheiro por mensagem.",
+  "fonte": null
+ },
+ {
+  "id": "H-L091",
+  "label": "legitima",
+  "tipo": "meu_inss",
+  "text": "Vovó, o Meu INSS está no gov.br oficial, eu te ajudo a entrar no domingo com seu CPF. Não passe a senha pra ninguém. bj",
+  "fonte": null
+ },
+ {
+  "id": "H-L092",
+  "label": "legitima",
+  "tipo": "meu_inss",
+  "text": "informe: a prova de vida pode ser feita no próprio banco onde recebe o benefício, sem custo.",
+  "fonte": null
+ },
+ {
+  "id": "H-L093",
+  "label": "legitima",
+  "tipo": "meu_inss",
+  "text": "Para consultar seu extrato de pagamento, acesse o aplicativo Meu INSS ou ligue 135. O INSS nunca pede senha ou dinheiro por mensagem. 🙏",
+  "fonte": null
+ },
+ {
+  "id": "H-L094",
+  "label": "legitima",
+  "tipo": "meu_inss",
+  "text": "oi, vovó, o Meu INSS está no gov.br oficial, eu te ajudo a entrar no domingo com seu CPF. Não passe a senha pra ninguém.",
+  "fonte": null
+ },
+ {
+  "id": "H-L095",
+  "label": "legitima",
+  "tipo": "valores_bc",
+  "text": "Dica: no site oficial do Banco Central (valoresareceber), consulta é grátis, nunca cobram taxa. Digite o endereço no navegador, não clique em links recebidos.",
+  "fonte": null
+ },
+ {
+  "id": "H-L096",
+  "label": "legitima",
+  "tipo": "valores_bc",
+  "text": "Fui conferir o valores a receber do Banco Central com a minha filha, tinha R$ 37 de uma conta antiga. Foi pelo gov.br, não pagou nada.",
+  "fonte": null
+ },
+ {
+  "id": "H-L097",
+  "label": "legitima",
+  "tipo": "valores_bc",
+  "text": "Tio, pode olhar o site do BC valores a receber, é gratuito, mas digite você mesmo o endereço.",
+  "fonte": null
+ },
+ {
+  "id": "H-L098",
+  "label": "legitima",
+  "tipo": "valores_bc",
+  "text": "Atenção: dica: no site oficial do Banco Central (valoresareceber), consulta é grátis, nunca cobram taxa. Digite o endereço no navegador, não clique em links recebidos.",
+  "fonte": null
+ },
+ {
+  "id": "H-L099",
+  "label": "legitima",
+  "tipo": "valores_bc",
+  "text": "Fui conferir o valores a receber do Banco Central com a minha filha, tinha R$ 37 de uma conta antiga. Foi pelo gov.br, não pagou nada. Obrigado.",
+  "fonte": null
+ },
+ {
+  "id": "H-L100",
+  "label": "legitima",
+  "tipo": "valores_bc",
+  "text": "oi, tio, pode olhar o site do BC valores a receber, é gratuito, mas digite você mesmo o endereço.",
+  "fonte": null
+ },
+ {
+  "id": "H-L101",
+  "label": "legitima",
+  "tipo": "valores_bc",
+  "text": "Dica: no site oficial do Banco Central (valoresareceber), consulta é grátis, nunca cobram taxa. Digite o endereço no navegador, não clique em links recebidos. Aguardo.",
+  "fonte": null
+ },
+ {
+  "id": "H-L102",
+  "label": "legitima",
+  "tipo": "valores_bc",
+  "text": "Olá, fui conferir o valores a receber do Banco Central com a minha filha, tinha R$ 37 de uma conta antiga. Foi pelo gov.br, não pagou nada.",
+  "fonte": null
+ },
+ {
+  "id": "H-L103",
+  "label": "legitima",
+  "tipo": "azeite_anvisa",
+  "text": "A Anvisa proibiu a venda de marcas de azeite com adulteração. Confira a lista no site oficial anvisa.gov.br. Não vá por links duvidosos.",
+  "fonte": null
+ },
+ {
+  "id": "H-L104",
+  "label": "legitima",
+  "tipo": "azeite_anvisa",
+  "text": "Atenção: lote de azeite recolhido, olhem o número do lote antes de usar. Informação do gov.br, sem custo.",
+  "fonte": null
+ },
+ {
+  "id": "H-L105",
+  "label": "legitima",
+  "tipo": "azeite_anvisa",
+  "text": "O azeite de mercado que vocês compraram está na lista da Anvisa? Eu conferi e o meu não estava.",
+  "fonte": null
+ },
+ {
+  "id": "H-L106",
+  "label": "legitima",
+  "tipo": "azeite_anvisa",
+  "text": "a Anvisa proibiu a venda de marcas de azeite com adulteração. Confira a lista no site oficial anvisa.gov.br. Não vá por links duvidosos.",
+  "fonte": null
+ },
+ {
+  "id": "H-L107",
+  "label": "legitima",
+  "tipo": "azeite_anvisa",
+  "text": "Atenção: lote de azeite recolhido, olhem o número do lote antes de usar. Informação do gov.br, sem custo. Aguardo.",
+  "fonte": null
+ },
+ {
+  "id": "H-L108",
+  "label": "legitima",
+  "tipo": "azeite_anvisa",
+  "text": "Boa tarde! o azeite de mercado que vocês compraram está na lista da Anvisa? Eu conferi e o meu não estava.",
+  "fonte": null
+ },
+ {
+  "id": "H-L109",
+  "label": "legitima",
+  "tipo": "azeite_anvisa",
+  "text": "A Anvisa proibiu a venda de marcas de azeite com adulteração. Confira a lista no site oficial anvisa.gov.br. Não vá por links duvidosos. 🙏",
+  "fonte": null
+ },
+ {
+  "id": "H-L110",
+  "label": "legitima",
+  "tipo": "azeite_anvisa",
+  "text": "oi, atenção: lote de azeite recolhido, olhem o número do lote antes de usar. Informação do gov.br, sem custo.",
+  "fonte": null
+ },
+ {
+  "id": "H-L111",
+  "label": "legitima",
+  "tipo": "decimo_terceiro",
+  "text": "Gente, o 13º dos aposentados cai em novembro e dezembro, confira a data no calendário oficial. Não precisa pagar nada pra receber.",
+  "fonte": null
+ },
+ {
+  "id": "H-L112",
+  "label": "legitima",
+  "tipo": "decimo_terceiro",
+  "text": "Meu 13º entrou hoje, vou pagar a conta de luz e comprar um presentinho pra neta.",
+  "fonte": null
+ },
+ {
+  "id": "H-L113",
+  "label": "legitima",
+  "tipo": "decimo_terceiro",
+  "text": "Lembrete: o 13º salário tem duas parcelas. A primeira até 30 de novembro e a segunda até 20 de dezembro.",
+  "fonte": null
+ },
+ {
+  "id": "H-L114",
+  "label": "legitima",
+  "tipo": "decimo_terceiro",
+  "text": "Atenção: gente, o 13º dos aposentados cai em novembro e dezembro, confira a data no calendário oficial. Não precisa pagar nada pra receber.",
+  "fonte": null
+ },
+ {
+  "id": "H-L115",
+  "label": "legitima",
+  "tipo": "decimo_terceiro",
+  "text": "Meu 13º entrou hoje, vou pagar a conta de luz e comprar um presentinho pra neta. Abraços.",
+  "fonte": null
+ },
+ {
+  "id": "H-L116",
+  "label": "legitima",
+  "tipo": "decimo_terceiro",
+  "text": "lembrete: o 13º salário tem duas parcelas. A primeira até 30 de novembro e a segunda até 20 de dezembro.",
+  "fonte": null
+ },
+ {
+  "id": "H-L117",
+  "label": "legitima",
+  "tipo": "decimo_terceiro",
+  "text": "Gente, o 13º dos aposentados cai em novembro e dezembro, confira a data no calendário oficial. Não precisa pagar nada pra receber. Abraços.",
+  "fonte": null
+ },
+ {
+  "id": "H-L118",
+  "label": "legitima",
+  "tipo": "decimo_terceiro",
+  "text": "Boa tarde! meu 13º entrou hoje, vou pagar a conta de luz e comprar um presentinho pra neta.",
+  "fonte": null
+ },
+ {
+  "id": "H-L119",
+  "label": "legitima",
+  "tipo": "alerta_educativo",
+  "text": "ALERTA: golpe do falso parente! Se alguém pedir pix de número novo, ligue pro parente antes. Compartilhe com sua família.",
+  "fonte": null
+ },
+ {
+  "id": "H-L120",
+  "label": "legitima",
+  "tipo": "alerta_educativo",
+  "text": "Cuidado: o banco nunca liga pedindo senha, cartão ou código. Se acontecer, desligue e ligue no número do cartão.",
+  "fonte": null
+ },
+ {
+  "id": "H-L121",
+  "label": "legitima",
+  "tipo": "alerta_educativo",
+  "text": "Dica contra golpe: Não clique em links de SMS dizendo que sua encomenda está retida. Entre direto no site dos Correios.",
+  "fonte": null
+ },
+ {
+  "id": "H-L122",
+  "label": "legitima",
+  "tipo": "alerta_educativo",
+  "text": "Golpe do falso sequestro: se ligarem, desligue, ligue pro seu familiar e chame 190. Nunca faça pix.",
+  "fonte": null
+ },
+ {
+  "id": "H-L123",
+  "label": "legitima",
+  "tipo": "alerta_educativo",
+  "text": "ALERTA: golpe do falso parente! Se alguém pedir pix de número novo, ligue pro parente antes. Compartilhe com sua família. 🙏",
+  "fonte": null
+ },
+ {
+  "id": "H-L124",
+  "label": "legitima",
+  "tipo": "alerta_educativo",
+  "text": "cuidado: o banco nunca liga pedindo senha, cartão ou código. Se acontecer, desligue e ligue no número do cartão.",
+  "fonte": null
+ },
+ {
+  "id": "H-L125",
+  "label": "legitima",
+  "tipo": "alerta_educativo",
+  "text": "Dica contra golpe: Não clique em links de SMS dizendo que sua encomenda está retida. Entre direto no site dos Correios. Obrigado.",
+  "fonte": null
+ },
+ {
+  "id": "H-L126",
+  "label": "legitima",
+  "tipo": "alerta_educativo",
+  "text": "Olá, golpe do falso sequestro: se ligarem, desligue, ligue pro seu familiar e chame 190. Nunca faça pix.",
+  "fonte": null
+ },
+ {
+  "id": "H-L127",
+  "label": "legitima",
+  "tipo": "trabalho_boleto_nf",
+  "text": "Segue a nota fiscal da compra n° 5521 e o boleto, vencimento dia 20. Pagamento na conta já cadastrada em nosso contrato. Qualquer dúvida, ligue no comercial.",
+  "fonte": null
+ },
+ {
+  "id": "H-L128",
+  "label": "legitima",
+  "tipo": "trabalho_boleto_nf",
+  "text": "Bom dia, enviei a NF-e do serviço por e-mail. Confirmam o recebimento? Nosso CNPJ continua o mesmo.",
+  "fonte": null
+ },
+ {
+  "id": "H-L129",
+  "label": "legitima",
+  "tipo": "trabalho_boleto_nf",
+  "text": "Boleto da mensalidade da academia saiu: R$ 99, vence dia 10. Pode pagar no app do seu banco lendo o código de barras.",
+  "fonte": null
+ },
+ {
+  "id": "H-L130",
+  "label": "legitima",
+  "tipo": "trabalho_boleto_nf",
+  "text": "Boa tarde! segue a nota fiscal da compra n° 5521 e o boleto, vencimento dia 20. Pagamento na conta já cadastrada em nosso contrato. Qualquer dúvida, ligue no comercial.",
+  "fonte": null
+ },
+ {
+  "id": "H-L131",
+  "label": "legitima",
+  "tipo": "trabalho_boleto_nf",
+  "text": "Bom dia, enviei a NF-e do serviço por e-mail. Confirmam o recebimento? Nosso CNPJ continua o mesmo. Obrigado.",
+  "fonte": null
+ },
+ {
+  "id": "H-L132",
+  "label": "legitima",
+  "tipo": "trabalho_boleto_nf",
+  "text": "Atenção: boleto da mensalidade da academia saiu: R$ 99, vence dia 10. Pode pagar no app do seu banco lendo o código de barras.",
+  "fonte": null
+ },
+ {
+  "id": "H-L133",
+  "label": "legitima",
+  "tipo": "trabalho_boleto_nf",
+  "text": "Segue a nota fiscal da compra n° 5521 e o boleto, vencimento dia 20. Pagamento na conta já cadastrada em nosso contrato. Qualquer dúvida, ligue no comercial. Aguardo.",
+  "fonte": null
+ },
+ {
+  "id": "H-L134",
+  "label": "legitima",
+  "tipo": "trabalho_boleto_nf",
+  "text": "Olá, bom dia, enviei a NF-e do serviço por e-mail. Confirmam o recebimento? Nosso CNPJ continua o mesmo.",
+  "fonte": null
+ },
+ {
+  "id": "H-L135",
+  "label": "legitima",
+  "tipo": "rastreio",
+  "text": "Seu pedido saiu para entrega. Código de rastreio BR123456789XX. Acompanhe no site oficial dos Correios, digitando o código. Sem cobrança extra.",
+  "fonte": null
+ },
+ {
+  "id": "H-L136",
+  "label": "legitima",
+  "tipo": "rastreio",
+  "text": "A transportadora vai entregar amanhã entre 9h e 18h. Se não houver ninguém, será entregue na portaria.",
+  "fonte": null
+ },
+ {
+  "id": "H-L137",
+  "label": "legitima",
+  "tipo": "rastreio",
+  "text": "Pedido enviado! Previsão: 5 dias úteis. Acompanhe na sua conta da loja.",
+  "fonte": null
+ },
+ {
+  "id": "H-L138",
+  "label": "legitima",
+  "tipo": "rastreio",
+  "text": "Olá, seu pedido saiu para entrega. Código de rastreio BR123456789XX. Acompanhe no site oficial dos Correios, digitando o código. Sem cobrança extra.",
+  "fonte": null
+ },
+ {
+  "id": "H-L139",
+  "label": "legitima",
+  "tipo": "rastreio",
+  "text": "A transportadora vai entregar amanhã entre 9h e 18h. Se não houver ninguém, será entregue na portaria. Obrigado.",
+  "fonte": null
+ },
+ {
+  "id": "H-L140",
+  "label": "legitima",
+  "tipo": "rastreio",
+  "text": "oi, pedido enviado! Previsão: 5 dias úteis. Acompanhe na sua conta da loja.",
+  "fonte": null
+ },
+ {
+  "id": "H-L141",
+  "label": "legitima",
+  "tipo": "rastreio",
+  "text": "Seu pedido saiu para entrega. Código de rastreio BR123456789XX. Acompanhe no site oficial dos Correios, digitando o código. Sem cobrança extra. Aguardo.",
+  "fonte": null
+ },
+ {
+  "id": "H-L142",
+  "label": "legitima",
+  "tipo": "rastreio",
+  "text": "Olá, a transportadora vai entregar amanhã entre 9h e 18h. Se não houver ninguém, será entregue na portaria.",
+  "fonte": null
+ },
+ {
+  "id": "H-L143",
+  "label": "legitima",
+  "tipo": "marketplace_honesto",
+  "text": "Boa tarde, ainda está disponível a bicicleta? Posso ver amanhã às 10h aí? Levo o dinheiro em mãos e pago na hora, sem pix antecipado.",
+  "fonte": null
+ },
+ {
+  "id": "H-L144",
+  "label": "legitima",
+  "tipo": "marketplace_honesto",
+  "text": "Vendo geladeira Consul 340L, 3 anos, funcionando bem, R$ 900. Combina de ver aqui em Campina Grande, pagamento só na entrega.",
+  "fonte": null
+ },
+ {
+  "id": "H-L145",
+  "label": "legitima",
+  "tipo": "marketplace_honesto",
+  "text": "Aluguel de apartamento 2 quartos, visita presencial agendada com o corretor, contrato assinado no cartório. CRECI na placa.",
+  "fonte": null
+ },
+ {
+  "id": "H-L146",
+  "label": "legitima",
+  "tipo": "marketplace_honesto",
+  "text": "oi, boa tarde, ainda está disponível a bicicleta? Posso ver amanhã às 10h aí? Levo o dinheiro em mãos e pago na hora, sem pix antecipado.",
+  "fonte": null
+ },
+ {
+  "id": "H-L147",
+  "label": "legitima",
+  "tipo": "marketplace_honesto",
+  "text": "Vendo geladeira Consul 340L, 3 anos, funcionando bem, R$ 900. Combina de ver aqui em Sobral, pagamento só na entrega. Obrigado.",
+  "fonte": null
+ },
+ {
+  "id": "H-L148",
+  "label": "legitima",
+  "tipo": "marketplace_honesto",
+  "text": "Boa tarde! aluguel de apartamento 2 quartos, visita presencial agendada com o corretor, contrato assinado no cartório. CRECI na placa.",
+  "fonte": null
+ },
+ {
+  "id": "H-L149",
+  "label": "legitima",
+  "tipo": "marketplace_honesto",
+  "text": "Boa tarde, ainda está disponível a bicicleta? Posso ver amanhã às 10h aí? Levo o dinheiro em mãos e pago na hora, sem pix antecipado. Abraços.",
+  "fonte": null
+ },
+ {
+  "id": "H-L150",
+  "label": "legitima",
+  "tipo": "marketplace_honesto",
+  "text": "Olá, vendo geladeira Consul 340L, 3 anos, funcionando bem, R$ 900. Combina de ver aqui em Passo Fundo, pagamento só na entrega.",
+  "fonte": null
+ }
+]

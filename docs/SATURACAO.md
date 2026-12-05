@@ -195,3 +195,7 @@ Pedimos a agentes separados, sem acesso ao repositório nem às regras, que escr
 - A metade B não subiu na última rodada, e os testes puros oscilam conforme o autor. Com 150 golpes, cada mensagem vale 0,7 ponto.
 - **A meta de 99% foi atingida no gerador próprio (99,4–99,9%), mas não em mensagens de outros autores.**
 - Para aproximar, o caminho é mais estilos de escrita no treino, de preferência mensagens reais denunciadas.
+
+**Confirmação (rodada 6, sem mudanças):** conjunto H, teste puro de outro autor, medido uma única vez. O resultado foi **98,0% de proteção e 1,3% de alarme falso**. Ressalva do próprio autor: o H foi montado a partir de 3 a 5 modelos por tipo, então é mais repetitivo e mais fácil que D, F e G.
+
+**Saturou:** a metade B ficou parada nas duas últimas rodadas e os testes puros oscilam entre 92,7% e 98,0% conforme o autor. Mais rodadas com mensagens escritas por modelos de linguagem não trazem ganho consistente. O próximo salto depende de mensagens reais.
