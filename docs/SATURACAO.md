@@ -35,3 +35,17 @@ Parar quando **duas rodadas seguidas** melhorarem menos de **1 ponto percentual*
 - Não quebrar as APIs já usadas pela interface (`CONTRACT.md`). `node --test "tests/*.test.mjs" "lab/test/*.test.mjs"` precisa continuar 100% verde.
 - Dados 100% fictícios, domínios `.example`, pt-BR, sem palavrões.
 - Cada frente mexe **só** nos seus arquivos.
+
+## Rodadas extras com golpes inéditos (05/12, mensagens)
+Depois de a frente de mensagens saturar na rodada 7, testamos se as regras generalizavam para golpes que o time ainda não tinha escrito. Para isso entraram dois pacotes novos de atacantes e de avisos legítimos sobre os mesmos temas (`scripts/synth/msg-packs.mjs`, pacotes 8 e 9).
+
+| Rodada | O que entrou | Lote reservado antes → depois | Alarme falso |
+|---|---|---|---|
+| 8 | Desconto indevido do INSS, valores a receber, mão fantasma com tela compartilhada, QR Code de boleto "reemitido", tarefas pagas, plataforma de dólar | 89,5% → 90,7% | 0% |
+| 9 | Permissão de acessibilidade, "conta de estorno", leilão do Detran, revogar token, adiantamento ao advogado, cooperativa | 90,0% → 90,5% | 0% |
+| 10 | Confirmação com sementes novas | 90,5% → 90,7% | 0% |
+
+- Cada medida usou 6.000 mensagens.
+- Os ganhos das rodadas 9 e 10 ficaram abaixo de 1 ponto, sem alarme falso, e a frente saturou de novo na rodada 10.
+- Duas correções reduziram alarme falso escondido: justificativas do golpista como "isso evita fraude" não tornam mais a frase educativa, e uma quebra de linha depois de vírgula ou dois-pontos não separa mais a frase, o que mantém a negação de "o banco nunca liga pedindo…".
+- O erro que resta é estrutural: o primeiro contato de romance e de pig butchering não traz pedido nenhum.

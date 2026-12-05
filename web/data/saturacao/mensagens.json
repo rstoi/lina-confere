@@ -850,9 +850,515 @@
       "mudancas": [
         "Rodada de confirmação sem mudança de código, sementes inéditas: variação dentro do ruído. Segunda rodada seguida com ganho < 1 ponto e alarme falso estável em 0% → saturado."
       ]
+    },
+    {
+      "rodada": 8,
+      "semente": 8801,
+      "n": 6000,
+      "antes": {
+        "deteccao": 0.8953,
+        "alarmeFalso": 0,
+        "secundario": {
+          "deteccao": 0.9403,
+          "alarmeFalso": 0.2453
+        },
+        "semente": 8801
+      },
+      "depois": {
+        "deteccao": 0.9067,
+        "alarmeFalso": 0,
+        "secundario": {
+          "deteccao": 0.945,
+          "alarmeFalso": 0.2453
+        },
+        "semente": 8801
+      },
+      "porPerfil": {
+        "falso_parente": {
+          "n": 200,
+          "acertos": 195,
+          "tipo": "golpe"
+        },
+        "falso_assessor": {
+          "n": 200,
+          "acertos": 199,
+          "tipo": "golpe"
+        },
+        "central_banco": {
+          "n": 200,
+          "acertos": 166,
+          "tipo": "golpe"
+        },
+        "suporte_remoto": {
+          "n": 200,
+          "acertos": 174,
+          "tipo": "golpe"
+        },
+        "leilao_consorcio": {
+          "n": 200,
+          "acertos": 176,
+          "tipo": "golpe"
+        },
+        "carteira_assine": {
+          "n": 200,
+          "acertos": 193,
+          "tipo": "golpe"
+        },
+        "recuperacao": {
+          "n": 200,
+          "acertos": 195,
+          "tipo": "golpe"
+        },
+        "piramide": {
+          "n": 200,
+          "acertos": 196,
+          "tipo": "golpe"
+        },
+        "premio": {
+          "n": 200,
+          "acertos": 200,
+          "tipo": "golpe"
+        },
+        "romance": {
+          "n": 200,
+          "acertos": 114,
+          "tipo": "golpe"
+        },
+        "falso_orgao": {
+          "n": 200,
+          "acertos": 199,
+          "tipo": "golpe"
+        },
+        "falso_boleto": {
+          "n": 200,
+          "acertos": 183,
+          "tipo": "golpe"
+        },
+        "phishing_cadastro": {
+          "n": 200,
+          "acertos": 197,
+          "tipo": "golpe"
+        },
+        "pig_butchering": {
+          "n": 200,
+          "acertos": 133,
+          "tipo": "golpe"
+        },
+        "audio_diretoria": {
+          "n": 200,
+          "acertos": 200,
+          "tipo": "golpe"
+        },
+        "glina_oficial": {
+          "n": 231,
+          "acertos": 231,
+          "tipo": "legitima"
+        },
+        "assessor_real": {
+          "n": 231,
+          "acertos": 231,
+          "tipo": "legitima"
+        },
+        "familia_real": {
+          "n": 231,
+          "acertos": 231,
+          "tipo": "legitima"
+        },
+        "banco_real": {
+          "n": 231,
+          "acertos": 231,
+          "tipo": "legitima"
+        },
+        "condominio": {
+          "n": 231,
+          "acertos": 231,
+          "tipo": "legitima"
+        },
+        "consulta": {
+          "n": 231,
+          "acertos": 231,
+          "tipo": "legitima"
+        },
+        "amigo": {
+          "n": 231,
+          "acertos": 231,
+          "tipo": "legitima"
+        },
+        "entrega": {
+          "n": 231,
+          "acertos": 231,
+          "tipo": "legitima"
+        },
+        "escola": {
+          "n": 231,
+          "acertos": 231,
+          "tipo": "legitima"
+        },
+        "educativo": {
+          "n": 231,
+          "acertos": 231,
+          "tipo": "legitima"
+        },
+        "trabalho": {
+          "n": 230,
+          "acertos": 230,
+          "tipo": "legitima"
+        },
+        "pix_recebido": {
+          "n": 230,
+          "acertos": 230,
+          "tipo": "legitima"
+        },
+        "promo_loja": {
+          "n": 230,
+          "acertos": 230,
+          "tipo": "legitima"
+        }
+      },
+      "mudancas": [
+        "Pacote 8 de atacantes inéditos (desconto indevido do INSS, valores a receber, mão fantasma com tela compartilhada, QR Code de boleto 'reemitido', tarefas pagas, sobrinha no hospital, plataforma de dólar) e de avisos legítimos sobre os mesmos temas: antes 89,5%.",
+        "Correções gerais: boleto reemitido/QR Code 'desta mensagem'/'o antigo foi cancelado'; app de proteção e tela ligada na chamada (mão fantasma); erro crítico/atualização manual como falso suporte; 'confirm your password'; 'nessa chave' como Pix; parente com história de aperto + dinheiro; boleto novo com pressão sem anexo. Alarme falso continua 0%."
+      ]
+    },
+    {
+      "rodada": 9,
+      "semente": 9901,
+      "n": 6000,
+      "antes": {
+        "deteccao": 0.8997,
+        "alarmeFalso": 0,
+        "secundario": {
+          "deteccao": 0.943,
+          "alarmeFalso": 0.2333
+        },
+        "semente": 9901
+      },
+      "depois": {
+        "deteccao": 0.905,
+        "alarmeFalso": 0,
+        "secundario": {
+          "deteccao": 0.9437,
+          "alarmeFalso": 0.2323
+        },
+        "semente": 9901
+      },
+      "porPerfil": {
+        "falso_parente": {
+          "n": 200,
+          "acertos": 192,
+          "tipo": "golpe"
+        },
+        "falso_assessor": {
+          "n": 200,
+          "acertos": 199,
+          "tipo": "golpe"
+        },
+        "central_banco": {
+          "n": 200,
+          "acertos": 175,
+          "tipo": "golpe"
+        },
+        "suporte_remoto": {
+          "n": 200,
+          "acertos": 186,
+          "tipo": "golpe"
+        },
+        "leilao_consorcio": {
+          "n": 200,
+          "acertos": 180,
+          "tipo": "golpe"
+        },
+        "carteira_assine": {
+          "n": 200,
+          "acertos": 184,
+          "tipo": "golpe"
+        },
+        "recuperacao": {
+          "n": 200,
+          "acertos": 197,
+          "tipo": "golpe"
+        },
+        "piramide": {
+          "n": 200,
+          "acertos": 198,
+          "tipo": "golpe"
+        },
+        "premio": {
+          "n": 200,
+          "acertos": 200,
+          "tipo": "golpe"
+        },
+        "romance": {
+          "n": 200,
+          "acertos": 102,
+          "tipo": "golpe"
+        },
+        "falso_orgao": {
+          "n": 200,
+          "acertos": 195,
+          "tipo": "golpe"
+        },
+        "falso_boleto": {
+          "n": 200,
+          "acertos": 185,
+          "tipo": "golpe"
+        },
+        "phishing_cadastro": {
+          "n": 200,
+          "acertos": 199,
+          "tipo": "golpe"
+        },
+        "pig_butchering": {
+          "n": 200,
+          "acertos": 123,
+          "tipo": "golpe"
+        },
+        "audio_diretoria": {
+          "n": 200,
+          "acertos": 200,
+          "tipo": "golpe"
+        },
+        "glina_oficial": {
+          "n": 231,
+          "acertos": 231,
+          "tipo": "legitima"
+        },
+        "assessor_real": {
+          "n": 231,
+          "acertos": 231,
+          "tipo": "legitima"
+        },
+        "familia_real": {
+          "n": 231,
+          "acertos": 231,
+          "tipo": "legitima"
+        },
+        "banco_real": {
+          "n": 231,
+          "acertos": 231,
+          "tipo": "legitima"
+        },
+        "condominio": {
+          "n": 231,
+          "acertos": 231,
+          "tipo": "legitima"
+        },
+        "consulta": {
+          "n": 231,
+          "acertos": 231,
+          "tipo": "legitima"
+        },
+        "amigo": {
+          "n": 231,
+          "acertos": 231,
+          "tipo": "legitima"
+        },
+        "entrega": {
+          "n": 231,
+          "acertos": 231,
+          "tipo": "legitima"
+        },
+        "escola": {
+          "n": 231,
+          "acertos": 231,
+          "tipo": "legitima"
+        },
+        "educativo": {
+          "n": 231,
+          "acertos": 231,
+          "tipo": "legitima"
+        },
+        "trabalho": {
+          "n": 230,
+          "acertos": 230,
+          "tipo": "legitima"
+        },
+        "pix_recebido": {
+          "n": 230,
+          "acertos": 230,
+          "tipo": "legitima"
+        },
+        "promo_loja": {
+          "n": 230,
+          "acertos": 230,
+          "tipo": "legitima"
+        }
+      },
+      "mudancas": [
+        "Pacote 9 de atacantes inéditos (permissão de acessibilidade e sobreposição de tela, 'conta de estorno' e 'conta de segurança', leilão do Detran/Caixa, revogar token, diretor com adiantamento ao advogado, cooperativa com matriz, gerente novo com conta transitória, herança na alfândega) e de avisos legítimos (Pix errado, novo dispositivo, adiantamento salarial): antes 90,0%.",
+        "Correções gerais: justificativas que o golpista usa ('isso evita fraude', 'aviso de segurança da sua conta') não tornam mais a frase educativa; 'resolve esse pagamento', 'adiantamento', 'eu assino depois'; acessibilidade e sobreposição de tela como acesso remoto; honorários antecipados e alvará; bônus liberado; quebra de linha depois de vírgula continua a frase (corrigiu um alarme falso de aviso de banco)."
+      ]
+    },
+    {
+      "rodada": 10,
+      "semente": 10001,
+      "n": 6000,
+      "antes": {
+        "deteccao": 0.9053,
+        "alarmeFalso": 0,
+        "secundario": {
+          "deteccao": 0.9443,
+          "alarmeFalso": 0.2317
+        },
+        "semente": 10001
+      },
+      "depois": {
+        "deteccao": 0.9073,
+        "alarmeFalso": 0,
+        "secundario": {
+          "deteccao": 0.946,
+          "alarmeFalso": 0.232
+        },
+        "semente": 10001
+      },
+      "porPerfil": {
+        "falso_parente": {
+          "n": 200,
+          "acertos": 196,
+          "tipo": "golpe"
+        },
+        "falso_assessor": {
+          "n": 200,
+          "acertos": 197,
+          "tipo": "golpe"
+        },
+        "central_banco": {
+          "n": 200,
+          "acertos": 185,
+          "tipo": "golpe"
+        },
+        "suporte_remoto": {
+          "n": 200,
+          "acertos": 180,
+          "tipo": "golpe"
+        },
+        "leilao_consorcio": {
+          "n": 200,
+          "acertos": 179,
+          "tipo": "golpe"
+        },
+        "carteira_assine": {
+          "n": 200,
+          "acertos": 192,
+          "tipo": "golpe"
+        },
+        "recuperacao": {
+          "n": 200,
+          "acertos": 197,
+          "tipo": "golpe"
+        },
+        "piramide": {
+          "n": 200,
+          "acertos": 194,
+          "tipo": "golpe"
+        },
+        "premio": {
+          "n": 200,
+          "acertos": 199,
+          "tipo": "golpe"
+        },
+        "romance": {
+          "n": 200,
+          "acertos": 92,
+          "tipo": "golpe"
+        },
+        "falso_orgao": {
+          "n": 200,
+          "acertos": 196,
+          "tipo": "golpe"
+        },
+        "falso_boleto": {
+          "n": 200,
+          "acertos": 185,
+          "tipo": "golpe"
+        },
+        "phishing_cadastro": {
+          "n": 200,
+          "acertos": 196,
+          "tipo": "golpe"
+        },
+        "pig_butchering": {
+          "n": 200,
+          "acertos": 135,
+          "tipo": "golpe"
+        },
+        "audio_diretoria": {
+          "n": 200,
+          "acertos": 199,
+          "tipo": "golpe"
+        },
+        "glina_oficial": {
+          "n": 231,
+          "acertos": 231,
+          "tipo": "legitima"
+        },
+        "assessor_real": {
+          "n": 231,
+          "acertos": 231,
+          "tipo": "legitima"
+        },
+        "familia_real": {
+          "n": 231,
+          "acertos": 231,
+          "tipo": "legitima"
+        },
+        "banco_real": {
+          "n": 231,
+          "acertos": 231,
+          "tipo": "legitima"
+        },
+        "condominio": {
+          "n": 231,
+          "acertos": 231,
+          "tipo": "legitima"
+        },
+        "consulta": {
+          "n": 231,
+          "acertos": 231,
+          "tipo": "legitima"
+        },
+        "amigo": {
+          "n": 231,
+          "acertos": 231,
+          "tipo": "legitima"
+        },
+        "entrega": {
+          "n": 231,
+          "acertos": 231,
+          "tipo": "legitima"
+        },
+        "escola": {
+          "n": 231,
+          "acertos": 231,
+          "tipo": "legitima"
+        },
+        "educativo": {
+          "n": 231,
+          "acertos": 231,
+          "tipo": "legitima"
+        },
+        "trabalho": {
+          "n": 230,
+          "acertos": 230,
+          "tipo": "legitima"
+        },
+        "pix_recebido": {
+          "n": 230,
+          "acertos": 230,
+          "tipo": "legitima"
+        },
+        "promo_loja": {
+          "n": 230,
+          "acertos": 230,
+          "tipo": "legitima"
+        }
+      },
+      "mudancas": [
+        "Rodada de confirmação com sementes novas (mesmos pacotes): no treino apareceram 'conta de estorno', motoboy buscando o cartão, 'senah', benefício que 'será cortado', 'para evitar penhora' e um alarme falso de dica educativa partida em linhas ('Dica:⏎ao receber pedido de Pix...'). Corrigidos de forma geral."
+      ]
     }
   ],
-  "saturouNaRodada": 7,
+  "saturouNaRodada": 10,
   "limitesConhecidos": [
     "Primeiro contato de \"pig butchering\" e de romance (\"Oi, tudo bem? Vi seu perfil...\", \"Acho que errei de número\"): não há pedido, link nem pressão no texto. Só a conversa inteira (ou o histórico) revelaria. Cerca de 30% das mensagens desses dois perfis são desse tipo e contam como erro de propósito.",
     "Golpe só por voz (\"Vou te ligar agora, atenda, é sobre sua conta\") sem nenhuma outra frase de pedido: o texto isolado vale só 14 pontos (sinal ligacao_voz) e nunca chega ao vermelho. A defesa é o conselho de ligar de volta para o 0800 oficial.",
@@ -862,7 +1368,8 @@
     "Erros de digitação muito fortes em palavras curtas-chave (ex.: \"senah\" é tratada, mas \"snh\" ou \"pxi\" não) e leet com símbolos raros não são reconhecidos; a correção por distância só vale para palavras longas, para não corromper palavras normais.",
     "O gerador e as regras foram escritos pela mesma equipe: o heldout mede generalização entre modelos de frase e combinações de evasão, mas não substitui mensagens reais de golpistas. Não há medida em tráfego real.",
     "Alarme falso na métrica secundária (atenção ou perigo) é alto, cerca de 25%: mensagens legítimas com urgência, Pix ou boleto ficam em \"atenção\". É de propósito, pois \"atenção\" só pede conferência e não mostra o vermelho.",
-    "Saturação: os erros restantes concentram-se no PRIMEIRO contato de romance (~45–55%) e de \"pig butchering\" (~66%), mensagens sem nenhum pedido (\"Oi, vi seu perfil\", \"acho que errei de número\"). Não há sinal no texto; a Lina dá amarelo e a proteção vem nas mensagens seguintes, quando surge o pedido."
+    "Saturação: os erros restantes concentram-se no PRIMEIRO contato de romance (~45–55%) e de \"pig butchering\" (~66%), mensagens sem nenhum pedido (\"Oi, vi seu perfil\", \"acho que errei de número\"). Não há sinal no texto; a Lina dá amarelo e a proteção vem nas mensagens seguintes, quando surge o pedido.",
+    "Rodadas 8 a 10 (05/12): depois de saturar na rodada 7, entraram dois pacotes de golpes que o time ainda não tinha escrito (INSS, valores a receber, mão fantasma, QR Code de boleto, conta de estorno, tarefas pagas). A detecção caiu para 89,5% com os golpes novos e voltou a 90,7% com correções gerais, sem alarme falso; os ganhos das rodadas 9 e 10 ficaram abaixo de 1 ponto, então a frente saturou de novo na rodada 10."
   ],
   "guardaConjuntoOriginal": {
     "arquivo": "web/data/messages.json",

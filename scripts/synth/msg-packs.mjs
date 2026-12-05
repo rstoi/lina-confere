@@ -36,9 +36,37 @@ export const PACK_A = {
     pig_butchering: { ask: ['Transfere {v} pra corretora, é só pra liberar a conta, depois você saca.', 'Pega esse link {l} e põe {v} pra começar a ganhar comigo.'] },
     audio_diretoria: { ask: ['Resolve esse pagamento de {v} agora, não passe pelo financeiro.', 'Mande {v} via Pix para o fornecedor e me avise.'] },
   },
+  8: { // rodada 8: golpes atuais contra idosos que o time ainda não tinha escrito
+    falso_orgao: { story: ['identificamos desconto indevido de associação no seu benefício do INSS.', 'você tem valores esquecidos a receber no Banco Central.'], ask: ['Para receber o ressarcimento, informe seus dados e a senha do Meu INSS em {l}.', 'Para resgatar, pague a taxa de liberação de {v} pelo Pix indicado.'] },
+    central_banco: { story: ['seu aplicativo precisa ser reinstalado por segurança.', 'detectamos um acesso ao seu app por outro celular.'], ask: ['Instale o app de proteção que vou mandar e deixe a tela compartilhada comigo.', 'Abra o app do banco com a tela ligada na chamada de vídeo para eu validar.'] },
+    premio: { story: ['sua vaga de avaliador de produtos foi aprovada, cada tarefa paga R$ 30.', 'você ganhou cashback acumulado de {v}.'], ask: ['Para destravar as próximas tarefas, faça uma recarga de {v} na plataforma {l}.', 'Para sacar, faça um Pix de verificação de {v} para a chave abaixo.'] },
+    falso_boleto: { story: ['a conta de luz teve reajuste e seu boleto foi reemitido.', 'seu IPVA tem desconto especial só pelo nosso canal.'], ask: ['Pague pelo QR Code desta mensagem, o antigo foi cancelado.', 'Leia o QR Code abaixo e pague {v} com desconto até hoje.'] },
+    phishing_cadastro: { story: ['seu WhatsApp será desativado por falta de verificação.', 'sua chave Pix será desativada pela nova regra.'], ask: ['Me mande o código de 6 dígitos que chegou por SMS para manter a conta.', 'Recadastre a chave em {l} com sua senha do banco.'] },
+    falso_parente: { story: ['é a sua sobrinha, perdi a bolsa no hospital.', 'é seu neto, bati o carro e o outro motorista quer acordo.'], ask: ['Paga {v} pro moço do conserto nessa chave, ele não aceita esperar.', 'Me empresta {v}? Passo pra senhora domingo, mas não fala com ninguém.'] },
+    pig_butchering: { story: ['entrei num grupo de sinais de investimento que paga todo dia.', 'achei uma plataforma de dólar que rende 3% por dia.'], ask: ['Cadastra em {l} com o código do meu convite e deposita {v}.', 'Coloca {v} hoje que amanhã já dá pra sacar o lucro.'] },
+    recuperacao: { story: ['sou advogado e encontrei um processo ganho no seu nome.', 'há uma restituição de imposto retida para você.'], ask: ['Para liberar o precatório, pague {v} de custas pelo Pix.', 'Para liberar, confirme a senha do banco e pague {v} da guia.'] },
+  },
+  9: { // rodada 9: outra leva de frases inéditas
+    suporte_remoto: { story: ['o seu celular está mandando mensagens falsas para os seus contatos.', 'a nova versão do app de investimentos só funciona com a nossa ferramenta.'], ask: ['Toque em "permitir" no aviso de acessibilidade que vai aparecer para eu limpar o vírus.', 'Ative a opção de sobreposição de tela que eu te ajudo a configurar.'] },
+    central_banco: { story: ['há um Pix de {v} sendo feito agora da sua conta.', 'um funcionário do banco foi preso vendendo dados de clientes.'], ask: ['Para cancelar, faça um Pix de mesmo valor para a conta de estorno que vou passar.', 'Transfira seu saldo para a conta de segurança do banco até a investigação acabar.'] },
+    leilao_consorcio: { story: ['o carro do leilão do Detran saiu por metade do preço.', 'o imóvel da Caixa vai a leilão e eu consigo o arremate.'], ask: ['Pague {v} de reserva no Pix do leiloeiro até as 18h.', 'Deposite {v} de caução para participar do lance.'] },
+    carteira_assine: { story: ['o seu saldo em cripto está parado e pode render na pool.', 'detectamos um token perigoso na sua carteira.'], ask: ['Revogue o token assinando a permissão em {l}.', 'Coloque suas 12 palavras em {l} para mover seus fundos para um cofre seguro.'] },
+    audio_diretoria: { story: ['é o diretor financeiro, estou fechando uma aquisição em sigilo.', 'é o dono, o banco travou minha conta pessoal.'], ask: ['Faça o adiantamento de {v} para o advogado, eu assino depois.', 'Compre {v} em cartões-presente para os clientes e me mande as fotos dos códigos.'] },
+    piramide: { story: ['é uma cooperativa que paga 12% ao mês com os aportes dos novos membros.', 'o bônus de rede dobra se você trouxer a família.'], ask: ['Garanta sua cota com {v} pelo Pix da cooperativa.', 'Entre com {v} hoje e ative sua matriz.'] },
+    falso_assessor: { story: ['sou o novo gerente da sua conta de investimentos.', 'sua aplicação venceu e precisa ser renovada hoje.'], ask: ['Transfira {v} para a conta transitória para reaplicar com taxa maior.', 'Me passa o código que chegou no seu celular para eu renovar a aplicação.'] },
+    romance: { story: ['a herança do meu pai está presa na alfândega.', 'estou num hospital no exterior e o seguro não cobre.'], ask: ['Pode pagar {v} da liberação para eu ir te ver?', 'Me ajuda com {v} das despesas que eu te devolvo em dobro.'] },
+  },
 };
 // legítimas: [treino, heldout] por perfil. Funções (g,o) como nos modelos base; {dom},{ph},{banco} preenchidos pelo gerador.
 export const PACK_L = {
+  8: { // rodada 8: avisos legítimos sobre os mesmos temas (INSS, valores a receber, mão fantasma)
+    familia_real: ['Vó, o pai pediu pra avisar que passa aí às 18h pra levar a senhora no médico. Qualquer coisa liga pra ele.', 'Tia, o almoço de domingo vai ser aqui em casa. Não precisa trazer nada, só a senhora!'],
+    banco_real: ['{banco}: confira se há valores a receber só pelo site oficial do Banco Central. Nunca pedimos pagamento para liberar valores.', '{banco}: seu benefício do INSS foi creditado hoje. Consulte o extrato pelo app.'],
+    educativo: ['INSS alerta: não existe taxa para receber ressarcimento de descontos. Consulte apenas pelo app Meu INSS.', 'Golpe da mão fantasma: se pedirem para instalar app ou compartilhar a tela, desligue e ligue para o banco.'],
+    consulta: ['Posto de saúde: a campanha de vacina da gripe para idosos vai até sexta. Leve o cartão do SUS.', 'Farmácia: seu pedido de remédio está pronto. O pagamento é na retirada, no balcão.'],
+    trabalho: ['Lembrete: a declaração do IR deve ser enviada pelo programa oficial da Receita até o prazo.', 'Segue o recibo do aluguel deste mês em anexo. O Pix caiu certinho, obrigado.'],
+    glina_oficial: ['Glina: seu extrato mensal está disponível no app. Nunca pedimos para instalar programas ou compartilhar a tela.', 'Glina: atualizamos nossos termos. Leia em https://{dom}/termos. Nenhuma ação é necessária.'],
+  },
   2: {
     glina_oficial: ['Glina: seu informe de rendimentos já está disponível em https://{dom}. A Glina nunca pede senha por mensagem.', 'Glina Investimentos: o atendimento por telefone funciona de segunda a sexta, no {ph}. Não pedimos código nem Pix por mensagem.'],
     familia_real: ['Mãe, vou sacar o dinheiro do aluguel amanhã cedo, passo aí depois do almoço. Te ligo antes.', 'Filho, quando você puder me ajuda a pagar o remédio da vó? Já falei com sua irmã, ela divide comigo. Beijo.'],
@@ -68,6 +96,13 @@ export const PACK_L = {
     pix_recebido: ['Seu Pix de R$ 250 para Maria Souza foi concluído. Guarde o comprovante.', 'Atenção: o limite de Pix noturno foi reduzido por segurança. Veja no app.'],
     promo_loja: ['Garantido: entrega em 48h ou seu dinheiro de volta. Compre agora no site oficial da loja.', 'Última chance: cupom de 10% expira hoje à meia-noite.'],
     assessor_real: ['Aqui é o Paulo (ASS-0522), seu assessor. Mandei o resumo do mês por e-mail. Ligo na sexta, confirme o código GLN-7305 no app.', 'Mariana, da Glina: sua reunião foi remarcada para terça às 11h. Código GLN-4821. Não precisa trazer nada.'],
+  },
+  9: {
+    banco_real: ['{banco}: você recebeu um Pix de R$ 85,00. Nunca devolva Pix por pedido de mensagem; use a opção de devolução no app.', '{banco}: novo dispositivo conectado à sua conta. Se não foi você, ligue para o número que está no verso do cartão.'],
+    trabalho: ['Pessoal, o adiantamento salarial cai dia 20, conforme a política da empresa.', 'O diretor pediu a planilha do trimestre até sexta. Mandem pelo sistema, não por mensagem.'],
+    amigo: ['Comprei os ingressos do show! Me faz um Pix de R$ 90 quando der, sem pressa.', 'Achei um leilão de móveis usados na igreja, sábado às 9h. Vamos?'],
+    assessor_real: ['Paulo, da Glina (ASS-0522): sua aplicação vence dia 15. Renovação só pelo app; não peço transferência nem código.', 'Mariana (Glina): conforme combinamos, o resgate foi feito pelo app. Código GLN-4821.'],
+    educativo: ['Golpe do Pix errado: se alguém pedir de volta um Pix que caiu na sua conta, use só a devolução pelo app do banco.', 'Banco nenhum tem "conta de segurança". Se pedirem para transferir seu saldo, é golpe.'],
   },
 };
 // evasões novas por rodada
