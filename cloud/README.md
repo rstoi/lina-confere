@@ -9,14 +9,14 @@ O gerente de produto (`/gerente-produto`) roda como **Cloud Run Job** no projeto
 4. Faz commit e push **só** na branch `gerente-produto`. Merge no `main` continua sendo decisão sua, no PR.
 
 ## Segurança
-- O token do GitHub não entra no ambiente do Claude: só o script `ciclo.sh` o usa, no push final, e o script recusa `BRANCH=main`.
+- A chave de deploy do GitHub não entra no ambiente do Claude: só o script `ciclo.sh` a usa, no push final, e o script recusa `BRANCH=main`.
 - A chave da Anthropic fica no Secret Manager. Recomenda-se teto de gasto mensal na chave.
 - O job usa uma conta de serviço própria (`gerente-produto@`), com acesso só aos dois segredos.
 - `--max-turns` e `--task-timeout 2h` limitam cada ciclo.
 
 ## Pré-requisitos (feitos por quem tem admin no projeto)
 - Segredo com a chave da Anthropic (já existe; passe o nome em `SECRET_ANTHROPIC`).
-- Segredo `lina-github-token`: token *fine-grained* do GitHub só para `rstoi/lina-confere`, permissão *Contents: read and write*. Recomenda-se proteger o `main` no GitHub (*branch protection*).
+- Segredo `lina-github-deploy-key`: chave SSH privada cuja parte pública está em *Settings → Deploy keys* de `rstoi/lina-confere`, com *Allow write access*. Recomenda-se proteger o `main` no GitHub (*branch protection*).
 
 ## Comandos
 ```

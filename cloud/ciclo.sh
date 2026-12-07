@@ -2,7 +2,7 @@
 # Um ciclo do gerente de produto, sem ninguém olhando.
 # Segredos (injetados pelo Cloud Run a partir do Secret Manager):
 #   ANTHROPIC_API_KEY  chave da API da Anthropic (só o Claude a vê)
-#   GITHUB_TOKEN       token com escrita no repositório (só este script o usa, no push)
+#   GITHUB_DEPLOY_KEY  chave SSH privada de deploy com escrita só neste repositório (só este script a usa, no push)
 # Variáveis: REPO (owner/nome), BRANCH (padrão gerente-produto), OBJETIVO (opcional), MAX_TURNS (padrão 200)
 set -euo pipefail
 REPO="${REPO:?defina REPO}"; BRANCH="${BRANCH:-gerente-produto}"; MAX_TURNS="${MAX_TURNS:-200}"
@@ -21,8 +21,8 @@ MODO NUVEM, SEM HUMANO PRESENTE ($DATA):
 - Não mude o padrão publicado (limiar, modelo) nem docs/produto/conjuntos.json para tirar conjuntos dos lacrados sem registrar o motivo em DECISOES.md.
 - Termine com a entrada do ciclo em docs/produto/CICLOS.md."
 
-# O token do GitHub não entra no ambiente do Claude.
-env -u GITHUB_TOKEN claude -p "$PROMPT" --max-turns "$MAX_TURNS" --permission-mode bypassPermissions --output-format text | tee "/tmp/ciclo-$DATA.log"
+# A chave de deploy do GitHub não entra no ambiente do Claude.
+env -u GITHUB_DEPLOY_KEY claude -p "$PROMPT" --max-turns "$MAX_TURNS" --permission-mode bypassPermissions --output-format text | tee "/tmp/ciclo-$DATA.log"
 
 # Rede de segurança: testes verdes ou nada sobe.
 if ! node --test "tests/*.test.mjs" "lab/test/*.test.mjs" > /tmp/testes.log 2>&1; then
@@ -31,5 +31,7 @@ fi
 git add -A
 if git diff --cached --quiet; then echo "ciclo sem mudanças"; exit 0; fi
 git commit --quiet -m "Ciclo do gerente de produto em $DATA (Cloud Run)" -m "${OBJETIVO:-item mais valioso do backlog}"
-git push --quiet "https://x-access-token:${GITHUB_TOKEN}@github.com/$REPO.git" "HEAD:refs/heads/$BRANCH"
+K=$(mktemp); printf '%s\n' "$GITHUB_DEPLOY_KEY" > "$K"; chmod 600 "$K"
+GIT_SSH_COMMAND="ssh -i $K -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new" git push --quiet "git@github.com:$REPO.git" "HEAD:refs/heads/$BRANCH"
+rm -f "$K"
 echo "enviado: $(git log --oneline "$INICIO"..HEAD | head -5)"
