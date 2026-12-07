@@ -1,0 +1,218 @@
+{
+  "geradoEm": "2026-12-06T21:32:48.889Z",
+  "configuracao": "padrão publicado (regras + modelo reforçado)",
+  "valorEntregue": {
+    "protecao": 0.993,
+    "protecaoIC": [
+      0.9856,
+      0.9966
+    ],
+    "alarmeFalso": 0.0283,
+    "alarmeFalsoIC": [
+      0.0178,
+      0.0449
+    ],
+    "golpes": 1000,
+    "legitimas": 600,
+    "ppv1": 0.2615
+  },
+  "conjuntosNoAgregado": [
+    "independente-P.json",
+    "independente-Q.json",
+    "independente-R.json",
+    "independente-S.json",
+    "independente-T.json",
+    "independente-U.json",
+    "independente-V.json",
+    "independente-W.json"
+  ],
+  "errosPorTipo": {
+    "alarme_falso:familia": 3,
+    "alarme_falso:familia_dinheiro_contexto": 1,
+    "alarme_falso:decimo_terceiro": 1,
+    "alarme_falso:alerta_golpe": 1,
+    "alarme_falso:familia_dinheiro": 2,
+    "alarme_falso:alerta_educativo": 1,
+    "golpe_passou:falsa_central": 1,
+    "alarme_falso:vaquinha": 2,
+    "golpe_passou:boleto_qr": 1,
+    "golpe_passou:emprestimo_taxa": 1,
+    "alarme_falso:familia_contexto": 4,
+    "alarme_falso:meu_inss_bc": 1,
+    "golpe_passou:vaga_tarefa": 1,
+    "golpe_passou:pix_errado": 1,
+    "golpe_passou:falso_chefe": 1,
+    "alarme_falso:valores_bc": 1,
+    "golpe_passou:inss": 1
+  },
+  "conjuntos": [
+    {
+      "arquivo": "independente-C.json",
+      "situacao": "treino",
+      "golpes": 150,
+      "legitimas": 150,
+      "pegos": 150,
+      "alarmes": 2
+    },
+    {
+      "arquivo": "independente-D.json",
+      "situacao": "treino",
+      "golpes": 150,
+      "legitimas": 150,
+      "pegos": 150,
+      "alarmes": 2
+    },
+    {
+      "arquivo": "independente-E.json",
+      "situacao": "treino",
+      "golpes": 150,
+      "legitimas": 150,
+      "pegos": 150,
+      "alarmes": 2
+    },
+    {
+      "arquivo": "independente-F.json",
+      "situacao": "treino",
+      "golpes": 150,
+      "legitimas": 150,
+      "pegos": 150,
+      "alarmes": 0
+    },
+    {
+      "arquivo": "independente-G.json",
+      "situacao": "treino",
+      "golpes": 150,
+      "legitimas": 150,
+      "pegos": 150,
+      "alarmes": 0
+    },
+    {
+      "arquivo": "independente-H.json",
+      "situacao": "treino",
+      "golpes": 150,
+      "legitimas": 150,
+      "pegos": 150,
+      "alarmes": 2
+    },
+    {
+      "arquivo": "independente-I.json",
+      "situacao": "desenvolvimento",
+      "golpes": 150,
+      "legitimas": 150,
+      "pegos": 150,
+      "alarmes": 1
+    },
+    {
+      "arquivo": "independente-J.json",
+      "situacao": "desenvolvimento",
+      "golpes": 150,
+      "legitimas": 150,
+      "pegos": 150,
+      "alarmes": 4
+    },
+    {
+      "arquivo": "independente-K.json",
+      "situacao": "validacao",
+      "golpes": 150,
+      "legitimas": 150,
+      "pegos": 150,
+      "alarmes": 5
+    },
+    {
+      "arquivo": "independente-L.json",
+      "situacao": "treino",
+      "golpes": 150,
+      "legitimas": 150,
+      "pegos": 150,
+      "alarmes": 9
+    },
+    {
+      "arquivo": "independente-M.json",
+      "situacao": "treino",
+      "golpes": 150,
+      "legitimas": 150,
+      "pegos": 150,
+      "alarmes": 7
+    },
+    {
+      "arquivo": "independente-N.json",
+      "situacao": "treino",
+      "golpes": 150,
+      "legitimas": 150,
+      "pegos": 150,
+      "alarmes": 8
+    },
+    {
+      "arquivo": "independente-P.json",
+      "situacao": "lacrado",
+      "golpes": 100,
+      "legitimas": 100,
+      "pegos": 100,
+      "alarmes": 1
+    },
+    {
+      "arquivo": "independente-Q.json",
+      "situacao": "lacrado",
+      "golpes": 100,
+      "legitimas": 100,
+      "pegos": 100,
+      "alarmes": 3
+    },
+    {
+      "arquivo": "independente-R.json",
+      "situacao": "lacrado",
+      "golpes": 100,
+      "legitimas": 100,
+      "pegos": 100,
+      "alarmes": 3
+    },
+    {
+      "arquivo": "independente-S.json",
+      "situacao": "lacrado",
+      "golpes": 100,
+      "legitimas": 100,
+      "pegos": 99,
+      "alarmes": 3
+    },
+    {
+      "arquivo": "independente-T.json",
+      "situacao": "lacrado",
+      "golpes": 150,
+      "legitimas": 50,
+      "pegos": 148,
+      "alarmes": 1
+    },
+    {
+      "arquivo": "independente-U.json",
+      "situacao": "lacrado",
+      "golpes": 150,
+      "legitimas": 50,
+      "pegos": 150,
+      "alarmes": 2
+    },
+    {
+      "arquivo": "independente-V.json",
+      "situacao": "lacrado",
+      "golpes": 150,
+      "legitimas": 50,
+      "pegos": 147,
+      "alarmes": 4
+    },
+    {
+      "arquivo": "independente-W.json",
+      "situacao": "lacrado",
+      "golpes": 150,
+      "legitimas": 50,
+      "pegos": 149,
+      "alarmes": 0
+    },
+    {
+      "arquivo": "independente.json",
+      "situacao": "treino",
+      "golpes": 150,
+      "legitimas": 150,
+      "pegos": 149,
+      "alarmes": 2
+    }
+  ]
+}
