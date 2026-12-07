@@ -1,12 +1,17 @@
 # Gerente de produto no Google Cloud
 
-O gerente de produto (`/gerente-produto`) roda como **Cloud Run Job** no projeto `baitaos` (us-central1), disparado pelo **Cloud Scheduler** uma vez por dia, às 06:00 de Brasília.
+O gerente de produto (`/gerente-produto`) roda como **Cloud Run Job** no projeto `baitaos` (us-central1) em **ciclos contínuos**: cada execução, ao terminar com mudanças enviadas, dispara a próxima, sem agenda nem intervalo.
 
 ## O que cada execução faz
 1. Clona a branch `gerente-produto` (nunca o `main`).
 2. Roda o Claude Code sem interface com a skill `/gerente-produto` em **modo nuvem**: sem perguntas; o que precisa de você vai para `docs/produto/DECISOES.md`.
 3. Roda os testes. Se falharem, nada é enviado.
 4. Faz commit e push **só** na branch `gerente-produto`. Merge no `main` continua sendo decisão sua, no PR.
+5. Dispara a próxima execução (`proximo.mjs`).
+
+## Como parar
+A cadeia para sozinha se os testes falharem, se um ciclo não mudar nada ou se o push falhar. Para parar de propósito, crie `docs/produto/PARAR` na branch `gerente-produto`: o ciclo em curso termina e não dispara o próximo. Para parar na hora: `gcloud run jobs executions cancel <execução> --region us-central1`.
+
 
 ## Segurança
 - A chave de deploy do GitHub não entra no ambiente do Claude: só o script `ciclo.sh` a usa, no push final, e o script recusa `BRANCH=main`.

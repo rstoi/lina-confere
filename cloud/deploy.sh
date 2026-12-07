@@ -23,19 +23,10 @@ done
 gcloud builds submit --tag "$IMG" --project "$PROJECT" .
 gcloud run jobs deploy "$JOB" --image "$IMG" --region "$REGION" --project "$PROJECT" --service-account "$SA" \
   --cpu 2 --memory 4Gi --task-timeout 2h --max-retries 0 \
-  --set-env-vars "REPO=rstoi/lina-confere,BRANCH=gerente-produto" \
+  --set-env-vars "REPO=rstoi/lina-confere,BRANCH=gerente-produto,CONTINUO=1,PROJECT=$PROJECT,REGION=$REGION,JOB=$JOB" \
   --set-secrets "ANTHROPIC_API_KEY=$SECRET_ANTHROPIC:latest,GITHUB_DEPLOY_KEY=$SECRET_GITHUB:latest"
 
-# Agendamento: um ciclo por dia, 06:00 de Brasília.
-INVOKER="$JOB-scheduler@$PROJECT.iam.gserviceaccount.com"
-gcloud iam service-accounts describe "$INVOKER" --project "$PROJECT" >/dev/null 2>&1 \
-  || gcloud iam service-accounts create "$JOB-scheduler" --display-name "Dispara o gerente de produto" --project "$PROJECT"
-gcloud run jobs add-iam-policy-binding "$JOB" --region "$REGION" --project "$PROJECT" --member "serviceAccount:$INVOKER" --role roles/run.invoker >/dev/null
-URI="https://run.googleapis.com/v2/projects/$PROJECT/locations/$REGION/jobs/$JOB:run"
-if gcloud scheduler jobs describe "$JOB-diario" --location "$REGION" --project "$PROJECT" >/dev/null 2>&1; then
-  gcloud scheduler jobs update http "$JOB-diario" --location "$REGION" --project "$PROJECT" --schedule "0 6 * * *" --time-zone "America/Sao_Paulo"
-else
-  gcloud scheduler jobs create http "$JOB-diario" --location "$REGION" --project "$PROJECT" --schedule "0 6 * * *" --time-zone "America/Sao_Paulo" \
-    --http-method POST --uri "$URI" --oauth-service-account-email "$INVOKER"
-fi
-echo "pronto: gcloud run jobs execute $JOB --region $REGION --project $PROJECT   (rodar um ciclo agora)"
+# Ciclos contínuos: o próprio job dispara a próxima execução (sem Cloud Scheduler).
+gcloud run jobs add-iam-policy-binding "$JOB" --region "$REGION" --project "$PROJECT" --member "serviceAccount:$SA" --role roles/run.invoker >/dev/null
+echo "pronto: gcloud run jobs execute $JOB --region $REGION --project $PROJECT   (inicia a cadeia de ciclos)"
+echo "parar: criar docs/produto/PARAR na branch gerente-produto (o ciclo em curso termina e não dispara o próximo)"

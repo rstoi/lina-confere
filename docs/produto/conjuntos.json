@@ -1,7 +1,33 @@
 {
   "_leia": "Situação de cada conjunto independente (web/data/independente*.json). Um conjunto só conta como TESTE enquanto ninguém ajustou regra, modelo ou limiar olhando para ele. Ao usar um conjunto para ajustar qualquer coisa, mova-o para 'desenvolvimento' ANTES do ajuste. Arquivo que não aparece aqui é tratado como lacrado e inédito.",
-  "treino": ["independente.json", "independente-C.json", "independente-D.json", "independente-E.json", "independente-F.json", "independente-G.json", "independente-H.json", "independente-L.json", "independente-M.json", "independente-N.json"],
-  "desenvolvimento": ["independente-I.json", "independente-J.json"],
-  "validacao": ["independente-K.json"],
-  "lacrado": ["independente-P.json", "independente-Q.json", "independente-R.json", "independente-S.json", "independente-T.json", "independente-U.json", "independente-V.json", "independente-W.json", "independente-X.json"]
+  "treino": [
+    "independente.json",
+    "independente-C.json",
+    "independente-D.json",
+    "independente-E.json",
+    "independente-F.json",
+    "independente-G.json",
+    "independente-H.json",
+    "independente-L.json",
+    "independente-M.json",
+    "independente-N.json"
+  ],
+  "desenvolvimento": [
+    "independente-I.json",
+    "independente-J.json",
+    "independente-X.json"
+  ],
+  "validacao": [
+    "independente-K.json"
+  ],
+  "lacrado": [
+    "independente-P.json",
+    "independente-Q.json",
+    "independente-R.json",
+    "independente-S.json",
+    "independente-T.json",
+    "independente-U.json",
+    "independente-V.json",
+    "independente-W.json"
+  ]
 }
