@@ -17,7 +17,7 @@ A cadeia para sozinha se os testes falharem, se um ciclo não mudar nada ou se o
 - A chave de deploy do GitHub não entra no ambiente do Claude: só o script `ciclo.sh` a usa, no push final, e o script recusa `BRANCH=main`.
 - A chave da Anthropic fica no Secret Manager. Recomenda-se teto de gasto mensal na chave.
 - O job usa uma conta de serviço própria (`gerente-produto@`), com acesso só aos dois segredos.
-- `--max-turns` e `--task-timeout 2h` limitam cada ciclo.
+- `--max-turns` e `--task-timeout 4h` limitam cada ciclo. `CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0` faz o Claude esperar os agentes em paralelo até o fim (sem isso, ele os interrompe 10 min depois do último turno).
 
 ## Pré-requisitos (feitos por quem tem admin no projeto)
 - Segredo com a chave da Anthropic (já existe; passe o nome em `SECRET_ANTHROPIC`).

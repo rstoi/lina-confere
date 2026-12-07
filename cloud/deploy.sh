@@ -22,8 +22,8 @@ done
 
 gcloud builds submit --tag "$IMG" --project "$PROJECT" .
 gcloud run jobs deploy "$JOB" --image "$IMG" --region "$REGION" --project "$PROJECT" --service-account "$SA" \
-  --cpu 2 --memory 4Gi --task-timeout 2h --max-retries 0 \
-  --set-env-vars "REPO=rstoi/lina-confere,BRANCH=gerente-produto,CONTINUO=1,PROJECT=$PROJECT,REGION=$REGION,JOB=$JOB" \
+  --cpu 2 --memory 4Gi --task-timeout 4h --max-retries 0 \
+  --set-env-vars "REPO=rstoi/lina-confere,BRANCH=gerente-produto,CONTINUO=1,PROJECT=$PROJECT,REGION=$REGION,JOB=$JOB,CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0" \
   --set-secrets "ANTHROPIC_API_KEY=$SECRET_ANTHROPIC:latest,GITHUB_DEPLOY_KEY=$SECRET_GITHUB:latest"
 
 # Ciclos contínuos: o próprio job dispara a próxima execução (sem Cloud Scheduler).
