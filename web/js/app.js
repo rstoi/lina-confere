@@ -359,7 +359,7 @@ async function boot() {
     const t = $('#confereInput')?.value; if (t && t.trim()) renderConfere(t);
     const n = document.createElement('div'); n.setAttribute('role', 'status'); n.className = 'small';
     n.style.cssText = 'position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--card);color:var(--ink);border:1px solid currentColor;border-radius:10px;padding:10px 14px;max-width:520px;z-index:50';
-    n.textContent = state.reforcado ? 'Proteção reforçada LIGADA: a Lina pega mais golpes escritos de jeitos novos (99 em cada 100 nos nossos testes), com um pouco mais de alarme falso (cerca de 1 em cada 80 mensagens normais).' : 'Proteção reforçada desligada: só as regras da Lina (cerca de 96 em cada 100 golpes, sem alarme falso nos nossos testes).';
+    n.textContent = state.reforcado ? 'Proteção reforçada LIGADA: a Lina pega a grande maioria dos golpes (cerca de 97 em cada 100 nos nossos testes). Às vezes dá alarme falso: cerca de 1 em cada 25 mensagens normais, mais em conversas de família sobre dinheiro.' : 'Proteção reforçada desligada: a Lina usa só as regras básicas e pode deixar passar golpes escritos de jeitos novos.';
     document.body.appendChild(n); setTimeout(() => n.remove(), 5000);
   };
   document.querySelectorAll('.tabs button').forEach((b) => (b.onclick = () => showTab(b.dataset.tab)));

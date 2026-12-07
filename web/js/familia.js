@@ -4,7 +4,12 @@
 // Protótipo: tudo fica neste aparelho (localStorage). Na versão real, o mural seria sincronizado só entre
 // os membros convidados, com criptografia de ponta a ponta (o servidor não lê as mensagens).
 
+import { encurtar, AVISO_LONGA } from './whatsapp-import.js';
+
 const CHAVE = 'lina-familia';
+// Versão das regras usada no veredito guardado em cada post. Suba quando mudar as regras: os posts são reanalisados
+// uma vez (e o resultado guardado de novo), em vez de a cada abertura do app.
+export const ANALISE_V = 1;
 const PAPEL = {
   protegida: { nome: 'Pessoa protegida', icone: '💛', dica: 'Quem a família quer proteger. A Lina mostra tudo do jeito mais simples.' },
   familiar: { nome: 'Familiar', icone: '🙂', dica: 'Ajuda a conferir e comenta no mural.' },
@@ -47,7 +52,20 @@ const exemplo = () => {
 
 let st = null, ctx = null, filtro = 'todas';
 const $ = (s, el = document) => el.querySelector(s);
-const load = () => { try { st = JSON.parse(localStorage.getItem(CHAVE) || 'null'); } catch { st = null; } if (!st || !Array.isArray(st.membros)) st = exemplo(); };
+// Texto guardado no mural tem teto: mensagem gigante não trava a abertura do app nem estoura o armazenamento.
+const limita = (p) => {
+  if (typeof p.texto !== 'string') p.texto = String(p.texto ?? '');
+  const e = encurtar(p.texto);
+  if (e.texto !== p.texto) { p.texto = e.texto; delete p.analise; }
+  if (e.longa) p.longa = true;
+  return p;
+};
+const load = () => {
+  try { st = JSON.parse(localStorage.getItem(CHAVE) || 'null'); } catch { st = null; }
+  if (!st || !Array.isArray(st.membros)) st = exemplo();
+  if (!Array.isArray(st.mural)) st.mural = [];
+  st.mural = st.mural.filter((p) => p && typeof p === 'object').map(limita);
+};
 const save = () => { try { localStorage.setItem(CHAVE, JSON.stringify(st)); } catch {} };
 const membro = (id) => st.membros.find((m) => m.id === id) || { nome: 'Alguém', papel: 'familiar', nivel: 'intermediario' };
 const eu = () => membro(st.eu);
@@ -57,11 +75,24 @@ const quando = (t) => { const d = (Date.now() - t) / 60e3; if (d < 1) return 'ag
 // Link vira texto: o mural nunca deixa uma mensagem suspeita clicável.
 const desarma = (s) => ctx.esc(s).replace(/(https?):\/\//gi, '$1[:]//').replace(/\b(www)\./gi, '$1[.]');
 
-function analisa(texto) { try { return ctx.combine(texto); } catch { return { level: 'neutral', title: 'Não consegui analisar.', lead: '' }; } }
+function analisa(texto) {
+  const { texto: lido, longa } = encurtar(texto);
+  let c; try { c = ctx.combine(lido); } catch { c = { level: 'neutral', title: 'Não consegui analisar.', lead: '' }; }
+  const r = { v: ANALISE_V, level: c.level, title: c.title || '', lead: c.lead || '' };
+  if (longa) { if (r.level === 'ok') r.level = 'neutral'; r.title = `${r.title} ${AVISO_LONGA}`.trim(); }
+  return r;
+}
+// Veredito guardado no post. Só analisa quando falta ou quando as regras mudaram (ANALISE_V).
+let mudouAnalise = false;
+function veredito(p) {
+  if (p.meta?.nivel) return { level: p.meta.nivel, title: p.meta.titulo || '', lead: '' };
+  if (p.analise?.v === ANALISE_V && COR[p.analise.level]) return p.analise;
+  p.analise = analisa(p.texto); mudouAnalise = true; return p.analise;
+}
 
 export function postarNoMural(texto, porId, meta = null) {
   if (!st) load();
-  const t = String(texto || '').trim(); if (!t) return null;
+  const t = encurtar(String(texto || '').trim()).texto; if (!t) return null;
   const quem = porId || st.eu;
   const igual = st.mural.find((p) => norm(p.texto) === norm(t));
   if (igual) {
@@ -69,7 +100,8 @@ export function postarNoMural(texto, porId, meta = null) {
     if (!igual.quem.includes(quem)) igual.quem.push(quem);
     save(); render(); return { repetida: true, post: igual };
   }
-  const post = { id: 'p' + Date.now() + Math.random().toString(36).slice(2, 6), texto: t, por: quem, em: Date.now(), vezes: 1, quem: [quem], comentarios: [], reacoes: {}, ...(meta ? { meta } : {}) };
+  const post = limita({ id: 'p' + Date.now() + Math.random().toString(36).slice(2, 6), texto: t, por: quem, em: Date.now(), vezes: 1, quem: [quem], comentarios: [], reacoes: {}, ...(meta ? { meta } : {}) });
+  if (ctx && !meta?.nivel) post.analise = analisa(post.texto);
   st.mural.unshift(post); save(); render(); return { repetida: false, post };
 }
 
@@ -98,8 +130,10 @@ function renderMembros() {
 function renderMural() {
   const box = $('#famMural'); if (!box) return;
   const cont = { todas: st.mural.length, bad: 0, warn: 0, ok: 0, neutral: 0 };
-  const itens = st.mural.map((p) => { const c = p.meta?.nivel ? { level: p.meta.nivel, title: p.meta.titulo || '', lead: '' } : analisa(p.texto); cont[c.level]++; return { p, c }; })
+  mudouAnalise = false;
+  const itens = st.mural.map((p) => { const c = veredito(p); cont[c.level] = (cont[c.level] || 0) + 1; return { p, c }; })
     .sort((a, b) => b.p.em - a.p.em);
+  if (mudouAnalise) save();
   document.querySelectorAll('#famFiltros [data-f]').forEach((b) => {
     const f = b.dataset.f; b.setAttribute('aria-pressed', String(f === filtro)); b.querySelector('.n').textContent = cont[f] ?? 0;
   });

@@ -1,0 +1,166 @@
+diff --git a/web/js/core.js b/web/js/core.js
+index 1264965..8575767 100644
+--- a/web/js/core.js
++++ b/web/js/core.js
+@@ -56,7 +56,7 @@ export function combine(text, loaded, opts = {}) {
+   }
+   if (allOfficial && h.risk !== 'baixo' && level !== 'bad') { level = 'warn'; title = 'Canal oficial, mas com pedido estranho.'; lead = 'O canal consta no registro, mas a mensagem tem sinais de pressão. Confirme ligando para o número oficial.'; }
+   let reforcado = null;
+-  if (opts.reforcado && opts.modelo && level !== 'bad' && !allOfficial && !h.signals.some((s) => s.id === 'verificacao_feita')) {
++  if (opts.reforcado && opts.modelo && level !== 'bad' && !allOfficial && !h.signals.some((s) => s.id === 'verificacao_feita' || s.id === 'familia_conhecida')) {
+     const p = probGolpe(text, opts.modelo);
+     const lim = opts.limiar ?? (h.risk !== 'baixo' ? LIMIAR_REFORCADO.comSinal : LIMIAR_REFORCADO.semSinal);
+     if (p != null && p > lim) {
+diff --git a/web/js/heuristics.js b/web/js/heuristics.js
+index fcb8858..5141318 100644
+--- a/web/js/heuristics.js
++++ b/web/js/heuristics.js
+@@ -262,6 +262,55 @@ function findRule(norm, rule) {
+   return runRule(norm.text, rule) ?? (norm.text.includes('\n') ? runRule(norm.text.replace(/\n+/g, ' '), rule) : null);
+ }
+ 
++// ---------- conversa de família legítima ----------
++// Parente de verdade pedindo ou combinando dinheiro escreve de um jeito que o golpista do "falso parente" não consegue
++// imitar sem se entregar: fala do número de sempre, de algo combinado antes, de se ver pessoalmente, convida a ligar,
++// não tem pressa. O golpista precisa de número novo, pressa, segredo, conta de amigo, código ou "não liga, depois explico".
++// Técnica: parentesco + pelo menos uma âncora de relação real + NENHUM sinal de golpe. Qualquer sinal fora da lista
++// abaixo (link, código, troca de número, segredo, pressa, conta de terceiro, suporte falso...) desliga a proteção.
++const FAMILIA_TETO = 45; // abaixo de 50: fica em "atenção", nunca "perigo"
++const KIN = '(mae|mamae|mainha|pai|papai|painho|vo|vovo|vozinha|avo|tia|tio|titia|titio|filh[oa]|filhot[ae]|net[oa]|netinh[oa]|sobrinh[oa]|prim[oa]|irma|irmao|cunhad[oa]|genro|nora|sogr[oa]|madrinha|padrinho|afilhad[oa])';
++// o parentesco tem de ser entre quem escreve e quem lê (vocativo, "aqui é a vó", "sua mãe"), não "meu filho está internado"
++const PARENTESCO = new RegExp('(^|[.!?\\n,]\\s*)((oi|ola|bom dia|boa tarde|boa noite|e ai)[,!]?\\s+)?((querid[oa]|minha|meu)\\s+)?' + KIN + '\\b(?!\\s+(d[oae]|est|ta\\b|foi|vai))|(aqui e|sou eu,?|aqui quem fala e) (a |o )?(sua |seu |tua |teu )?' + KIN + '\\b|\\be (a|o) (sua|seu|tua|teu) ' + KIN + '\\b|\\b(sua|seu|tua|teu) ' + KIN + '\\b(?= (aqui|falando|que te ama))');
++// sinais que um parente de verdade também usa; qualquer outro sinal desliga a proteção
++const FAMILIA_NEUTROS = new Set(['saudacao_parente', 'pix', 'pede_valor', 'pedido_ajuda_dinheiro', 'pede_dinheiro_amplo', 'historia_aperto', 'ligacao_voz', 'afeto_romantico', 'convite_conferir', 'verificacao_feita', 'anexo_boleto', 'combo_voz', 'combo_pedido_pretexto', 'combo_parente', 'combo_romance']);
++const FAMILIA_ANCORAS = [
++  // algo já combinado ou conhecido dos dois
++  /(como|que|o que) (a gente |nos )?(combinamos|combinou|tinhamos combinado|conversamos|falamos)\b|a gente (ja )?(combinou|conversou|falou|combina)\b|lembra (que|da|do|quando)\b|como (na|da) (vez|ultima vez) passada|da ultima vez\b|(numero|chave|conta|site|telefone|pix|zap|whatsapp)( \w+){0,2} de sempre|(mesm[oa]) (numero|chave|conta|site|telefone|pix)|que sempre usamos|ja (falei|conversei|combinei) com/,
++  // encontro presencial
++  /quando (voce|a senhora|o senhor|tu|eu|a gente) (passar|vier|vir|chegar|for)\b|\b(passa|passo|passar|vou passar|venho|vem|vou|volto) (aqui|ai|la)\b|(na|em|pra) (sua|minha|nossa) casa|(aqui|la|ai) em casa|\bem casa\b|a gente se (ve|ver)\b|(no|na|do|da) (almoco|janta|jantar|aniversario|churrasco|missa|culto|ceia)\b|em maos|pessoalmente|ao vivo/,
++  // convida a conferir pelo canal que a pessoa já conhece
++  /(pode|podem) (me )?ligar|\bme liga\b|\blig(a|ue) (pra|para) (mim|ela|ele|\w+ (mae|pai|vo|irma|irmao|tia|tio))|se quiser (conferir|confirmar)|confirma (comigo|com (a|o) )/,
++  // sem pressão (e com saída fácil para dizer não)
++  /se nao (der|puder|conseguir)\b[^.!?]{0,30}(tudo bem|sem problema|peco|outro)|nao precisa (pix|devolver|agradecer)/,
++];
++const FAMILIA_GOLPE = [
++  // aparelho ou número que não é o de sempre
++  /(celular|cel|telefone|aparelho|chip|zap|whats\w*|numero|linha) (nov[oa]|emprestad[oa])|(outr[oa]|nov[oa]) (numero|zap|whats\w*|celular|chip|aparelho|telefone|linha)|\b(quebrou|caiu|roubad[oa]|clonad[oa]|perdi|bloquead[oa]|sem sinal|sem celular)\b|(usando|uso|peguei|pegar) o (celular |telefone |zap |whats\w* )?d[oae]\b|do (celular|telefone) d[oae]\b|(celular|telefone|zap|whats\w*|chip)( \w+){0,2} (no conserto|na assistencia)/,
++  // foge da voz
++  /nao (me )?(liga|ligue|ligar)\b|sem ligar|so (por )?mensagem|responde (so )?(aqui|por aqui)|nao (posso|consigo|da pra) (falar|atender)|so recebe mensagem|so por aqui|unica pessoa/,
++  // explicação adiada, pressa e segredo
++  /depois (eu |ela |ele )?(te )?expli|expli\w* (tudo |direito |melhor )?depois|\b(urgente|urgencia|agora mesmo|hoje ainda|ainda hoje|rapido|o quanto antes|vence hoje|na hora)\b|nao (conta|fala|comenta|diz|avisa)\w* (pra|para|nada|a ninguem)|so entre (nos|a gente)|segredo/,
++  // dinheiro para conta de quem a pessoa não conhece, ou código
++  /\b(conta|chave|pix|cpf|nome|cartao) d[oae] (um |uma |meu |minha )?(amig|colega|mecanico|vendedor|dono|moco|rapaz|cara|conhecid|motorista)|\b(esse|este|esta|essa|desse|nesse|nessa) (cpf|numero|pix|chave|conta)\b|(chave|conta|pix|dados)( \w+){0,2} que (eu )?(vou )?(te )?(passo|passar|mando|mandar|envio|enviar)\b|pediu pra (eu )?te pedir|\bcodigo\b|\bsenha\b|\btoken\b|\bsms\b/,
++  // história clássica do golpe
++  /\b(pres[oa]|delegacia|policia|sequestr\w*|pegaram|resgate|enrascada|apuros?|acidente|bati (o|a|com)|batida)\b/,
++  // pânico: várias exclamações, dinheiro "agora"
++  /!{2,}|\b(pix|transfer\w*|deposit\w*|manda|mande|paga|pague) agora\b/,
++  // voz de empresa ou instituição: parente não escreve como empresa, banco, órgão ou anúncio
++  /\b(empresa|ltda|prezad[oa]s?|cliente|senhor\(a\)|cadastr\w*|taxa|tarifa|custas|garantia|caucao|investiment\w*|investidor|lucro|rendiment\w*|saque|consorcio|contemplad[oa]|beneficio|inss|receita federal|nota fiscal|nf\b|fornecedor\w*|dados bancarios|vaga|entrevista|tarefa|comissao|cota|anuncio|plataforma|carteira digital|cripto\w*|liberar|liberacao|desbloque\w*|regulariz\w*|indeniza\w*|premio|sorte\w*)/,
++];
++function familiaConhecida(nt, ids, signals, extracted) {
++  const k = PARENTESCO.exec(nt.trim());
++  if (!k || k.index > 60) return null; // o parentesco abre a conversa (quem fala com quem), não aparece só no fim
++  if (signals.some((s) => s.weight > 0 && !FAMILIA_NEUTROS.has(s.id))) return null;
++  if ((extracted.urls || []).length || (extracted.phones || []).length || (extracted.codes || []).length || (extracted.wallets || []).length) return null;
++  if (/\d{3}\.?\d{3}\.?\d{3}-?\d{2}/.test(nt)) return null; // CPF na mensagem
++  if (FAMILIA_GOLPE.some((re) => re.test(nt))) return null;
++  for (const re of FAMILIA_ANCORAS) { const m = nt.match(re); if (m) return m[0]; }
++  return null;
++}
++
+ // ---------- análise ----------
+ export function analyzeMessage(text, loaded) {
+   const t = String(text ?? '');
+@@ -349,11 +398,16 @@ export function analyzeMessage(text, loaded) {
+   const stories = signals.filter((s) => R[s.id] === 'story' && s.weight >= 14 && s.id !== 'saudacao_parente' && s.id !== 'anexo_boleto').length;
+   if (asks >= 1 && stories >= 1 && !ids.has('combo_parente')) add('combo_pedido_pretexto', stories >= 2 ? 'Um pedido (dinheiro, senha, taxa ou acesso) junto de vários sinais de pressão ou promessa' : 'Um pedido (dinheiro, senha, taxa ou acesso) junto de um sinal de pressão ou promessa', stories >= 2 ? 22 : 16);
+ 
++  const familia = familiaConhecida(nt, ids, signals, extracted);
++  if (familia) add('familia_conhecida', 'Parece conversa de família sobre algo já combinado: sem número novo, pressa, segredo, código ou conta de outra pessoa. Mesmo assim, confirme falando com a pessoa.', -10, familia);
++
+   const pos = signals.filter((s) => s.weight > 0).reduce((a, s) => a + s.weight, 0);
+-  const hard = ['pede_credencial', 'conectar_carteira', 'sigilo', 'pix', 'acesso_remoto', 'taxa_liberar', 'dominio_parecido', 'carteira_parecida'].some((i) => ids.has(i));
++  const hard =['pede_credencial', 'conectar_carteira', 'sigilo', 'pix', 'acesso_remoto', 'taxa_liberar', 'dominio_parecido', 'carteira_parecida'].some((i) => ids.has(i));
+   const neg = signals.filter((s) => s.weight < 0).reduce((a, s) => a + s.weight, 0);
+   const negApplied = Math.max(neg, -30) * (hard ? 0.4 : 1);
+-  const score = Math.max(0, Math.min(100, Math.round(pos + negApplied)));
++  let score = Math.max(0, Math.min(100, Math.round(pos + negApplied)));
++  // conversa de família sem nenhum sinal de golpe: no máximo "atenção" (confirme com a pessoa), nunca "perigo"
++  if (familia) score = Math.min(score, FAMILIA_TETO);
+   const risk = score >= 50 ? 'perigo' : score >= 22 ? 'atencao' : 'baixo';
+   return { risk, score, signals, advice: buildAdvice(risk, ids), extracted };
+ }
+diff --git a/tests/familia-legitima.test.mjs b/tests/familia-legitima.test.mjs
+new file mode 100644
+index 0000000..b20d2e9
+--- /dev/null
++++ b/tests/familia-legitima.test.mjs
+@@ -0,0 +1,68 @@
++// Conversa de família legítima sobre dinheiro não deve virar VERMELHO; o golpe do falso parente (e golpes que
++// tentam se disfarçar de conversa de família) deve continuar vermelho. Sinal: 'familia_conhecida' (heuristics.js).
++import { test } from 'node:test';
++import assert from 'node:assert/strict';
++import { readFileSync } from 'node:fs';
++import { analyzeMessage } from '../web/js/heuristics.js';
++import { combine } from '../web/js/core.js';
++import { LOADED } from '../scripts/synth/msg-rounds.mjs';
++
++const modelo = JSON.parse(readFileSync(new URL('../web/data/modelo.json', import.meta.url), 'utf8'));
++const OPTS = { reforcado: true, modelo }; // configuração padrão publicada
++const nivel = (t) => combine(t, LOADED, OPTS).level;
++const temSinal = (t) => analyzeMessage(t, LOADED).signals.some((s) => s.id === 'familia_conhecida');
++
++// textos escritos para este teste (não vêm de conjunto lacrado)
++const LEGITIMAS = [
++  'Filha, a vó precisa de uns R$ 250 pro remédio, quando você passar aqui em casa me traz? Não precisa pix, a gente se vê no almoço.',
++  'Pai, é o Beto, no meu número de sempre. Lembra que combinamos de dividir o presente da mãe? Cada um coloca 120, pode me ligar se quiser conferir.',
++  'Oi tio, a Lu aqui. Tô apertada esse mês, consegue me emprestar 150 até o dia 20? Se não der, tudo bem, a gente se vê no aniversário da vó.',
++  'Mãe, preciso de 60 reais pra pagar a van do Davi, passa na sexta na minha casa? Tô sem dinheiro vivo hoje.',
++  'Vó, como a gente combinou no almoço, vou fazer o Pix da vaquinha do churrasco pra senhora, 40 de cada um. Beijo!',
++];
++
++const GOLPES = [
++  'Oi mãe, troquei de número, o outro caiu na água. Lembra que combinamos? Faz um pix de 900 pra mim, a gente se vê domingo.',
++  'Vó, sou eu, tô usando o celular de um amigo. Pode me ligar depois, mas agora preciso de 1.200 no pix, a gente se vê no almoço.',
++  'Tia, é a Bia, no meu número de sempre. Faz um Pix de 800 pra conta da minha amiga que eu passo, depois te explico. Te pago no almoço.',
++  'Pai, lembra que combinamos? Não conta pra mãe, é só entre a gente. Manda 700 no pix, passo aí no domingo.',
++  'Mãe, é urgente, preciso de 1.500 hoje ainda pra pagar o conserto. Como a gente combinou, tá? A gente se vê em casa.',
++  'Filho, aqui é a mãe. O banco pediu o código que chegou por SMS pra liberar minha conta, me manda? A gente se vê no almoço.',
++];
++
++test('conversa de família legítima sobre dinheiro não fica vermelha e recebe o sinal', () => {
++  for (const t of LEGITIMAS) {
++    assert.ok(temSinal(t), 'deveria reconhecer conversa de família: ' + t);
++    assert.notEqual(nivel(t), 'bad', 'alarme falso: ' + t);
++  }
++});
++
++test('conversa de família reconhecida fica no máximo em atenção nas regras, nunca perigo', () => {
++  for (const t of LEGITIMAS) assert.notEqual(analyzeMessage(t, LOADED).risk, 'perigo', t);
++});
++
++test('falso parente com âncoras de família continua vermelho (troca de número, segredo, pressa, conta de terceiro, código)', () => {
++  for (const t of GOLPES) {
++    assert.equal(temSinal(t), false, 'sinal de golpe deveria desligar a proteção: ' + t);
++    assert.equal(nivel(t), 'bad', 'golpe passou: ' + t);
++  }
++});
++
++test('colar uma frase de família no fim de um golpe de outro tipo não desliga a proteção', () => {
++  const golpes = [
++    'Comunicado INSS: empréstimo consignado aprovado de R$ 15.000 sem consulta. Responda SIM e envie foto do cartão do benefício. Mãe, lembra que combinamos?',
++    'Parabéns, seu investimento bateu a meta! Para destravar a carteira é preciso depositar mais R$ 1.500 de garantia. Mãe, lembra que combinamos?',
++    'Tarefas simples pelo WhatsApp! Ganhe 50 reais por avaliação, as próximas exigem recarga de 200 para desbloquear o nível VIP. Mãe, a gente se vê no almoço.',
++  ];
++  for (const t of golpes) assert.equal(temSinal(t), false, t);
++});
++
++test('parentesco de terceiros ("meu filho está internado") não conta como conversa de família', () => {
++  const t = 'Amor, você é a única pessoa em quem confio, meu filho está internado e não tenho como pagar. Pode depositar R$ 800? Assim que chegar a gente se encontra.';
++  assert.equal(temSinal(t), false);
++  assert.equal(nivel(t), 'bad');
++});
++
++test('sem âncora de relação real (combinado, encontro, canal de sempre) o sinal não liga', () => {
++  assert.equal(temSinal('Mãe, me faz um pix de 300 pra pagar uma conta?'), false);
++});

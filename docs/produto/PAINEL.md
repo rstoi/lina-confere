@@ -1,23 +1,32 @@
 # Painel de produto (gerado)
 
-Gerado por `node scripts/produto/painel.mjs` em 2026-12-06T21:32:48.889Z. Não edite à mão.
+Gerado por `node scripts/produto/painel.mjs` em 2026-12-07T06:38:26.799Z. Não edite à mão.
 
 ## Valor entregue (só conjuntos lacrados de outros autores)
 
 | Métrica | Valor | IC 95% |
 |---|---|---|
-| Golpes pegos | 993 de 1000 = 99,3% | 98,6% a 99,7% |
-| Alarme falso | 17 de 600 = 2,8% | 1,8% a 4,5% |
-| Alertas vermelhos que são golpe, se 1% das mensagens for golpe | 26,2% | |
+| Golpes pegos | 1060 de 1089 = 97,3% | 96,2% a 98,1% |
+| Alarme falso | 29 de 700 = 4,1% | 2,9% a 5,9% |
+| Alertas vermelhos que são golpe, se 1% das mensagens for golpe | 19,2% | |
 
 ## Onde a Lina erra nos lacrados
 
 | Erro : tipo | Quantos |
 |---|---|
+| golpe_passou:falsa_vaquinha | 7 |
 | alarme_falso:familia_contexto | 4 |
+| golpe_passou:falso_parente_troca_numero | 4 |
+| alarme_falso:emprestimo_familia | 4 |
 | alarme_falso:familia | 3 |
+| alarme_falso:ajuda_boleto | 3 |
 | alarme_falso:familia_dinheiro | 2 |
 | alarme_falso:vaquinha | 2 |
+| golpe_passou:falso_filho_urgente | 2 |
+| golpe_passou:falso_conhecido_igreja_vizinho | 2 |
+| golpe_passou:pedido_codigo_whatsapp | 2 |
+| golpe_passou:boleto_parente | 2 |
+| alarme_falso:codigo_proprio | 2 |
 | alarme_falso:familia_dinheiro_contexto | 1 |
 | alarme_falso:decimo_terceiro | 1 |
 | alarme_falso:alerta_golpe | 1 |
@@ -31,6 +40,12 @@ Gerado por `node scripts/produto/painel.mjs` em 2026-12-06T21:32:48.889Z. Não e
 | golpe_passou:falso_chefe | 1 |
 | alarme_falso:valores_bc | 1 |
 | golpe_passou:inss | 1 |
+| golpe_passou:celular_de_amigo | 1 |
+| golpe_passou:sequestro_falso | 1 |
+| golpe_passou:falso_parente_intermediacao | 1 |
+| alarme_falso:vaquinha_familia | 1 |
+| alarme_falso:mesada | 1 |
+| alarme_falso:conversa_financas_familia | 1 |
 
 ## Conjuntos
 
@@ -56,6 +71,7 @@ Gerado por `node scripts/produto/painel.mjs` em 2026-12-06T21:32:48.889Z. Não e
 | independente-U.json | lacrado | 150/150 | 2/50 |
 | independente-V.json | lacrado | 147/150 | 4/50 |
 | independente-W.json | lacrado | 149/150 | 0/50 |
+| independente-X.json | lacrado | 67/89 | 12/100 |
 | independente.json | treino | 149/150 | 2/150 |
 
 > Treino, desenvolvimento e validação aparecem só para referência: não entram no agregado.

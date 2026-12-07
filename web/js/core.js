@@ -63,7 +63,7 @@ export function combine(text, loaded, opts = {}) {
       reforcado = { p };
       level = 'bad'; pose = 'lina-alerta.png';
       title = 'Pare! A proteção reforçada achou cara de golpe.';
-      lead = 'O jeito como esta mensagem foi escrita se parece muito com golpes conhecidos. Pode ser alarme falso (nos nossos testes, cerca de 1 em cada 80 mensagens normais), então não precisa entrar em pânico: só não pague, não clique e não passe dados antes de confirmar pelo canal oficial ou com alguém de confiança.';
+      lead = 'O jeito como esta mensagem foi escrita se parece muito com golpes conhecidos. Pode ser alarme falso: nos nossos testes, isso acontece em cerca de 1 em cada 25 mensagens normais, mais em conversas de família sobre dinheiro. Não precisa entrar em pânico: só não pague, não clique e não passe dados antes de confirmar pelo canal oficial ou com alguém de confiança.';
     }
   }
   return { level, title, lead, pose, h, items, loaded, reforcado };
